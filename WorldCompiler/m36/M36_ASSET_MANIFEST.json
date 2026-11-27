@@ -1,0 +1,159 @@
+{
+ "schema": "tricity-m36-asset-manifest-v1",
+ "milestone": "M3.6",
+ "map": "/Game/Tricity_UT/Experiments/M36/LV_RoadFactoryV4_Pilot",
+ "content_root": "/Game/Tricity_UT/Experiments/M36",
+ "used_assets": [
+  {
+   "use": "asphalt (MI_RoadV4_Asphalt_ChdAged)",
+   "assets": [
+    "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_{D,N}",
+    "T_FineRoad_vgdlejpew_2K_ORDp"
+   ],
+   "source": "Quixel Megascans (Fab/Epic licence, already in project)",
+   "quality": "acceptable base; aged-Chandigarh look comes from the M_RoadV4_Surface masks (wear/dust/patch/age), not a surveyed texture"
+  },
+  {
+   "use": "gutter (MI_RoadV4_Gutter)",
+   "assets": [
+    "/Game/Megascans/Surfaces/Concrete_Pavement_wfxjchj/*_2K_{D,N,ORDp}"
+   ],
+   "source": "Quixel Megascans",
+   "quality": "acceptable"
+  },
+  {
+   "use": "outer kerb (MI_RoadV4_Kerb)",
+   "assets": [
+    "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_concrete_v01"
+   ],
+   "source": "TricityAssetExchange batch exp01_m06_street_edge (Antigravity, project-owned)",
+   "quality": "acceptable"
+  },
+  {
+   "use": "median kerb paint BW 500 mm (MI_RoadV4_Kerb_BW)",
+   "assets": [
+    "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_painted_chd_v01"
+   ],
+   "source": "TricityAssetExchange exp01_m06_street_edge",
+   "quality": "acceptable texture; COLOUR SCHEME confidence C (black-white vs yellow-black on Purv Marg unverified)"
+  },
+  {
+   "use": "footpath (MI_RoadV4_Footpath)",
+   "assets": [
+    "/Game/Tricity_UT/Shared/Exchange/material_set/mat_footpath_concrete_worn_v01"
+   ],
+   "source": "TricityAssetExchange exp01_m06_street_edge",
+   "quality": "acceptable; Chandigarh footpaths are often paver blocks - unverified for this segment"
+  },
+  {
+   "use": "median soil (MI_RoadV4_MedianSoil)",
+   "assets": [
+    "/Game/Tricity_UT/Shared/Exchange/material_set/mat_roadside_dirt_v01"
+   ],
+   "source": "TricityAssetExchange exp01_m06_street_edge",
+   "quality": "acceptable"
+  },
+  {
+   "use": "lane paint (MI_RoadV4_Paint_White)",
+   "assets": [
+    "procedural (M_RoadV4_Paint: noise chipping, dirt, wetness)"
+   ],
+   "source": "project",
+   "quality": "acceptable; no retro-reflective bead response"
+  },
+  {
+   "use": "median hedge",
+   "assets": [
+    "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_MedianHedge_B"
+   ],
+   "source": "project kit",
+   "quality": "PLACEHOLDER (generic hedge block)"
+  },
+  {
+   "use": "median twin-arm lamps",
+   "assets": [
+    "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_TwinArmLamp",
+    "SpotLight x2 per lamp (placeholder photometry)"
+   ],
+   "source": "project kit",
+   "quality": "PLACEHOLDER (no emissive head, lumen values not surveyed)"
+  },
+  {
+   "use": "drain grates",
+   "assets": [
+    "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_DrainGrate"
+   ],
+   "source": "project kit",
+   "quality": "acceptable placeholder"
+  },
+  {
+   "use": "avenue trees",
+   "assets": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree01/SM_green-tree01",
+    ".../tree02/SM_green-tree02"
+   ],
+   "source": "STF LandscapePro (marketplace, in project)",
+   "quality": "PLACEHOLDER (not Chandigarh species)"
+  },
+  {
+   "use": "legacy v3 context (approach roads, props, OBB buildings)",
+   "assets": [
+    "copies of v3 corridor chunk data clipped by the v4 footprint -> /Game/Tricity_UT/Experiments/M36/Meshes/Legacy"
+   ],
+   "source": "project (road_solver_v3 outputs, read-only)",
+   "quality": "context only (not part of the factory)"
+  }
+ ],
+ "exchange_requests_file": "D:/uegame/TricityAssetExchange/requests/m36_road_factory_v4_requests.json",
+ "requests": [
+  {
+   "request_id": "m36_req_tree_neem_v01",
+   "prefix": "tree",
+   "what": "Neem (Azadirachta indica) avenue tree, mature 10-14 m, near/mid/far (mesh ref + silhouette cards)",
+   "why": "Purv Marg/V2 avenue planting; replaces STF green tree"
+  },
+  {
+   "request_id": "m36_req_tree_arjun_or_peepal_v01",
+   "prefix": "tree",
+   "what": "Arjun / Peepal alternative avenue tree, mature, same LOD set",
+   "why": "species mix along V2 roads (confidence C, needs own photos)"
+  },
+  {
+   "request_id": "m36_req_mat_median_hedge_chd_v01",
+   "prefix": "mat",
+   "what": "clipped median hedge material set (basecolor/normal/orm/opacity), 1.2 m tall box hedge, dusty leaves",
+   "why": "replaces generic hedge"
+  },
+  {
+   "request_id": "m36_req_mat_paint_thermoplastic_v01",
+   "prefix": "mat",
+   "what": "aged thermoplastic road paint (white + yellow), chipped edges, tyre-smudged, 2 m tile along line",
+   "why": "replaces procedural paint chipping"
+  },
+  {
+   "request_id": "m36_req_mat_kerb_painted_yb_v01",
+   "prefix": "mat",
+   "what": "yellow-black 500 mm painted kerb variant matching mat_kerb_painted_chd_v01 layout (2048x1024, 4 blocks)",
+   "why": "rotary/approach kerb scheme reported in Chandigarh; needed if own photos show Y/B on Purv Marg"
+  },
+  {
+   "request_id": "m36_req_mat_paver_footpath_chd_v01",
+   "prefix": "mat",
+   "what": "interlocking concrete paver footpath (grey/red), 2 m tile",
+   "why": "if site photos show pavers instead of cast concrete"
+  },
+  {
+   "request_id": "m36_req_prop_lamp_chd_twinarm_v01",
+   "prefix": "prop",
+   "what": "Chandigarh median twin-arm streetlight reference (photo-based ortho reference sheet, head + arm dimensions, LED colour temp)",
+   "why": "replace kit lamp + placeholder spotlights"
+  },
+  {
+   "request_id": "m36_req_site_photos_purv_marg",
+   "prefix": "ref",
+   "what": "USER-OWNED photos of Purv Marg window (kerb paint, median hedge, footpath surface, lamps, trees) - the licence-clean reference that is missing",
+   "why": "lifts confidence C items to A; Street View imagery is not used"
+  }
+ ],
+ "rule": "nothing flagged PLACEHOLDER is claimed as final visual quality"
+}

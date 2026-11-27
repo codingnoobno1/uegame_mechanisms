@@ -1,0 +1,87 @@
+{
+  "schema": "tricity-road-profile",
+  "version": "4.0.0",
+  "notes": [
+    "Profiles are geography-free: no coordinates. Geography (centrelines, Z, chainage, lane counts from OSM) lives in the segment registry.",
+    "A divided road is two one-way carriageways (as OSM maps it) + a median filled between their median edges. Each carriageway is swept from its own centreline with the 'carriageway' half-section below, listed from the MEDIAN side outward.",
+    "Lateral coordinate t is measured from the MEDIAN-SIDE kerb face outward (t >= 0); the generator converts to world using the carriageway's driving direction (left-hand traffic: the median is on the right of travel).",
+    "confidence: A = standard, B = standard + interpretation / measured project data, C = visual estimate or convention (to be confirmed with reference photos)."
+  ],
+  "kerb_catalogue": {
+    "KB_BARRIER_150": {"height_m": 0.15, "face": "near_vertical", "face_batter_m": 0.02, "top_width_m": 0.20, "radius_m": 0.02, "drivable": false, "confidence": "C", "source": "typical urban barrier kerb; IRC:86 range 150-225 mm (not transcribed)"},
+    "KB_SEMI_MOUNT_100": {"height_m": 0.10, "face": "battered", "face_batter_m": 0.08, "top_width_m": 0.20, "drivable": true, "confidence": "C"},
+    "KB_MOUNTABLE_070": {"height_m": 0.07, "face": "bevel", "face_batter_m": 0.35, "top_width_m": 0.0, "drivable": true, "confidence": "B", "source": "existing road_solver_v3 contract (Chaos-drivable)"}
+  },
+  "kerb_paint": {
+    "NONE": {},
+    "BW_500": {"colours": ["black", "white"], "block_length_m": 0.5, "confidence": "C", "source": "UTTIPEC/DDA guideline: kerbs of islands in the line of traffic flow, alternating 500 mm black/white"},
+    "YB_500": {"colours": ["yellow", "black"], "block_length_m": 0.5, "confidence": "C", "source": "Tribune report: remodelled Chandigarh rotary berms painted yellow-black"}
+  },
+  "profiles": {
+    "CHD_V2_BOULEVARD": {
+      "status": "pilot_validated_candidate",
+      "description": "Chandigarh V2 avenue (e.g. Purv Marg): divided, 2 lanes per direction, raised planted median, gutter + barrier kerb, footpath and green verge",
+      "road_classes": ["RC04_ChandigarhCeremonialV2", "RC05_UrbanArterial"],
+      "traffic": {"driving_side": "left", "divided": true, "default_lanes_per_direction": 2, "speed_kph": 50, "speed_source": "C - posted limit not verified"},
+      "carriageway": {
+        "lane_width_m": 3.5, "lane_width_confidence": "B (IRC urban lane 3.5 m; compiled v3 corridor asphalt measured 6.75 m per direction)",
+        "median_marginal_strip_m": 0.30,
+        "cross_slope": {"type": "unidirectional_to_outer_edge", "pct": 2.5, "confidence": "C (IRC bituminous 2.0-2.5 %; not surveyed)"}
+      },
+      "bands_from_median_outward": [
+        {"band": "median_kerb", "kerb": "KB_BARRIER_150", "paint": "BW_500", "material": "kerb_painted", "collision": true},
+        {"band": "marginal_strip", "width_m": 0.30, "material": "asphalt", "collision": true},
+        {"band": "lanes", "material": "asphalt", "collision": true},
+        {"band": "gutter", "width_m": 0.45, "depth_m": 0.03, "material": "gutter_concrete", "collision": true, "confidence": "C"},
+        {"band": "outer_kerb", "kerb": "KB_BARRIER_150", "paint": "NONE", "material": "kerb_concrete", "collision": true},
+        {"band": "footpath", "width_m": 2.0, "height_m": 0.15, "cross_slope_pct": 2.0, "material": "footpath", "collision": true, "confidence": "C"},
+        {"band": "verge", "width_m": 3.0, "material": "landscape_blend", "collision": false, "confidence": "C", "note": "terrain is blended to the footpath edge; trees planted here"}
+      ],
+      "median": {"surface": "planted_soil", "material": "median_soil", "top_height_m": 0.15, "collision": true, "min_width_m": 1.0, "planting": "hedge_and_trees", "confidence": "C"},
+      "markings": {"rule": "R_DIVIDED_URBAN_4_6_LANE", "section": "normal", "lane_line": "LM02", "shoulder_edge": "LM24", "median_edge": "LM24",
+                   "edge_offset_rule": "LM24 placed >= 0.20 m from the vertical kerb face (cl. 4.5.4)", "surface_offset_m": 0.012},
+      "materials": {"asphalt": "MI_RoadV4_Asphalt_ChdAged", "gutter_concrete": "MI_RoadV4_Gutter", "kerb_concrete": "MI_RoadV4_Kerb", "kerb_painted": "MI_RoadV4_Kerb_BW",
+                    "footpath": "MI_RoadV4_Footpath", "median_soil": "MI_RoadV4_MedianSoil", "marking_white": "MI_RoadV4_Paint_White"},
+      "collision": {"mode": "complex_as_simple_per_chunk", "include": ["median_kerb", "median", "marginal_strip", "lanes", "gutter", "outer_kerb", "footpath"], "exclude": ["markings", "verge"]},
+      "lod": {"lod1": "drop gutter/kerb fillets, keep bands", "lod2": "asphalt + median + footpath only, markings culled > 300 m", "screen_sizes": [1.0, 0.35, 0.12]},
+      "roadside": {"environment_id": "ENV_CHD_V2_AVENUE"},
+      "uv": {"asphalt_tile_m": 8.0, "kerb_tile_m": 1.0, "footpath_tile_m": 2.0, "u": "global chainage metres", "v": "lateral metres from the median-side edge"}
+    },
+    "CHD_V3_ARTERIAL": {"status": "preliminary", "description": "V3 sector-dividing road: divided, 2 lanes/dir, narrower median, cycle track", "road_classes": ["RC06_ChandigarhSectorBoundaryV3"],
+      "traffic": {"driving_side": "left", "divided": true, "default_lanes_per_direction": 2},
+      "carriageway": {"lane_width_m": 3.5, "median_marginal_strip_m": 0.25, "cross_slope": {"type": "unidirectional_to_outer_edge", "pct": 2.5}},
+      "bands_from_median_outward": [{"band": "median_kerb", "kerb": "KB_BARRIER_150", "paint": "NONE"}, {"band": "marginal_strip", "width_m": 0.25}, {"band": "lanes"}, {"band": "gutter", "width_m": 0.45, "depth_m": 0.03},
+        {"band": "outer_kerb", "kerb": "KB_BARRIER_150"}, {"band": "cycle_track", "width_m": 2.5, "height_m": 0.15}, {"band": "footpath", "width_m": 1.65, "height_m": 0.15}, {"band": "verge", "width_m": 2.5}],
+      "median": {"surface": "planted_soil", "top_height_m": 0.15, "min_width_m": 1.0}, "markings": {"rule": "R_DIVIDED_URBAN_4_6_LANE"}},
+    "MOHALI_AIRPORT_ROAD": {"status": "preliminary", "description": "PR-7: 3 lanes/dir divided (6-8 lane by segment), paved shoulder, service roads", "road_classes": ["RC03_UrbanHighwayServiceLanes"],
+      "traffic": {"driving_side": "left", "divided": true, "default_lanes_per_direction": 3, "lanes_source": "C - reports conflict (6 vs 8 lanes); per-segment OSM tags"},
+      "carriageway": {"lane_width_m": 3.5, "median_marginal_strip_m": 0.5, "cross_slope": {"type": "unidirectional_to_outer_edge", "pct": 2.5}},
+      "bands_from_median_outward": [{"band": "median_kerb", "kerb": "KB_BARRIER_150", "paint": "BW_500"}, {"band": "marginal_strip", "width_m": 0.5}, {"band": "lanes"}, {"band": "paved_shoulder", "width_m": 1.5},
+        {"band": "outer_kerb", "kerb": "KB_SEMI_MOUNT_100"}, {"band": "verge", "width_m": 2.5}, {"band": "service_road_link", "profile": "CHD_SERVICE_ROAD"}],
+      "median": {"surface": "planted_soil", "top_height_m": 0.15, "min_width_m": 4.0}, "markings": {"rule": "R_DIVIDED_URBAN_4_6_LANE"}},
+    "CHD_SERVICE_ROAD": {"status": "preliminary", "description": "one-way or two-way service lane parallel to an arterial", "road_classes": ["RC12_IndustrialServiceRoad"],
+      "traffic": {"driving_side": "left", "divided": false, "default_lanes_per_direction": 1}, "carriageway": {"lane_width_m": 3.25, "cross_slope": {"type": "crown", "pct": 2.5}},
+      "bands_from_median_outward": [{"band": "lanes"}, {"band": "outer_kerb", "kerb": "KB_SEMI_MOUNT_100"}, {"band": "footpath", "width_m": 1.5, "height_m": 0.12}], "markings": {"rule": "R_SLIP_ONEWAY_URBAN"}},
+    "CHD_SECTOR_COLLECTOR": {"status": "preliminary", "description": "V5 sector collector, undivided 2-lane", "road_classes": ["RC09_NeighbourhoodCollectorV5"],
+      "traffic": {"driving_side": "left", "divided": false, "default_lanes_per_direction": 1}, "carriageway": {"lane_width_m": 3.5, "cross_slope": {"type": "crown", "pct": 2.5}},
+      "bands_from_median_outward": [{"band": "lanes"}, {"band": "gutter", "width_m": 0.3, "depth_m": 0.03}, {"band": "outer_kerb", "kerb": "KB_BARRIER_150"}, {"band": "footpath", "width_m": 1.8, "height_m": 0.15}, {"band": "verge", "width_m": 2.0}],
+      "markings": {"rule": "R_UNDIVIDED_2LANE"}},
+    "CHD_RESIDENTIAL_ROAD": {"status": "preliminary", "description": "V6 residential street, undivided, usually unmarked", "road_classes": ["RC10_ResidentialStreetV6", "RC11_NarrowResidentialLane"],
+      "traffic": {"driving_side": "left", "divided": false, "default_lanes_per_direction": 1}, "carriageway": {"lane_width_m": 3.0, "cross_slope": {"type": "crown", "pct": 3.0}},
+      "bands_from_median_outward": [{"band": "lanes"}, {"band": "outer_kerb", "kerb": "KB_SEMI_MOUNT_100"}, {"band": "footpath", "width_m": 1.5, "height_m": 0.10}], "markings": {"rule": "none_below_5_5m (cl. 4.1.1)"}},
+    "CHD_MARKET_ACCESS": {"status": "preliminary", "description": "V4 market access + parking aprons", "road_classes": ["RC07_TraditionalMarketV4"],
+      "traffic": {"driving_side": "left", "divided": false, "default_lanes_per_direction": 1}, "carriageway": {"lane_width_m": 3.5, "cross_slope": {"type": "crown", "pct": 2.5}},
+      "bands_from_median_outward": [{"band": "lanes"}, {"band": "parking_apron", "width_m": 5.0, "markings": "PK_BAY"}, {"band": "outer_kerb", "kerb": "KB_BARRIER_150"}, {"band": "footpath", "width_m": 3.0, "height_m": 0.15}],
+      "markings": {"rule": "R_UNDIVIDED_2LANE"}}
+  },
+  "environments": {
+    "ENV_CHD_V2_AVENUE": {"status": "pilot", "confidence": "C (species/spacing to be confirmed with own photos)",
+      "layers": [
+        {"layer": "median_hedge", "anchor": "median_centre", "spacing_m": 2.0, "asset": "hedge", "min_median_width_m": 1.5},
+        {"layer": "median_lights", "anchor": "median_centre", "spacing_m": 33.0, "asset": "twin_arm_lamp", "min_median_width_m": 1.0, "phase_m": 10.0},
+        {"layer": "avenue_trees", "anchor": "verge_centre", "spacing_m": 9.0, "jitter_m": 1.0, "asset": "avenue_tree", "skip_probability": 0.08},
+        {"layer": "footpath_lights", "anchor": "none"},
+        {"layer": "drain_grates", "anchor": "gutter", "spacing_m": 15.0, "asset": "drain_grate"}
+      ]}
+  }
+}

@@ -1,0 +1,78 @@
+{
+ "source": "Epic AutomotiveBridgeScene T_Asphalt_Cracked_{A,N,R,AO} 8192^2 (Epic sample content, UE-project licence)",
+ "size": 4096,
+ "params": {
+  "strong_t": 6.0,
+  "weak_t": 2.5,
+  "long_px": 60,
+  "band": [
+   2.5,
+   18.0,
+   0.85
+  ],
+  "offsets": [
+   [
+    1371,
+    911
+   ],
+   [
+    2203,
+    -1517
+   ],
+   [
+    -977,
+    2551
+   ],
+   [
+    601,
+    -2833
+   ],
+   [
+    -1789,
+    -1203
+   ],
+   [
+    3001,
+    1777
+   ],
+   [
+    -2477,
+    389
+   ],
+   [
+    1109,
+    3203
+   ]
+  ]
+ },
+ "before": {
+  "crack_components": 75,
+  "crack_pixel_fraction": 0.01128,
+  "paint_line_score": 2.416
+ },
+ "after": {
+  "crack_components": 0,
+  "crack_pixel_fraction": 0.0,
+  "paint_line_score": 0.4,
+  "unfilled_pixels": 0
+ },
+ "albedo_mean_srgb": [
+  63.99,
+  60.76,
+  54.66
+ ],
+ "outputs": {
+  "T_M37_AsphaltClean_D": {
+   "path": "D:\\uegame\\amityhorror_build\\M37\\textures\\T_M37_AsphaltClean_D.png",
+   "sha256": "8de7e9f1c91c548f0b4c8efdc33be895edfa02ec1beddcced0c932c969a935b8"
+  },
+  "T_M37_AsphaltClean_N": {
+   "path": "D:\\uegame\\amityhorror_build\\M37\\textures\\T_M37_AsphaltClean_N.png",
+   "sha256": "bf889b3f9cb53426722fdad3418c59af24f565ce5c6b4c7f24007f9d3c7eb9cf"
+  },
+  "T_M37_AsphaltClean_ORM": {
+   "path": "D:\\uegame\\amityhorror_build\\M37\\textures\\T_M37_AsphaltClean_ORM.png",
+   "sha256": "c0d10522574c4d54f5a70c3adc6d3f7e58d6bc6c3d6d6f1496ac895bba5e7e14"
+  }
+ }
+}

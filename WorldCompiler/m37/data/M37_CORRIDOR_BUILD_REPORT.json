@@ -1,0 +1,957 @@
+{
+ "schema": "tricity-m37-build-v1",
+ "config": "corridor",
+ "map": "/Game/Tricity_UT/Experiments/M37/LV_PurvMarg_ProductionCorridor",
+ "segments": [
+  "PURV_M37_S",
+  "PURV_M37_N"
+ ],
+ "material_stats": {
+  "M_M37_RoadSurface": {
+   "ps": 498,
+   "samples": 5
+  },
+  "M_M37_RoadSurface_V2": {
+   "ps": 498,
+   "samples": 5
+  },
+  "M_M37_Landscape_V2": {
+   "ps": 255,
+   "vs": 134,
+   "samples": 5
+  },
+  "M_M37_Facade": {
+   "ps": 348,
+   "vs": 145,
+   "samples": 3
+  },
+  "M_M37_SimpleSurface": {
+   "ps": 341,
+   "vs": 139,
+   "samples": 3
+  },
+  "M_M37_LampEmissive": {
+   "ps": 250,
+   "vs": 134,
+   "samples": 3
+  }
+ },
+ "landscape": {
+  "components": 99,
+  "vertices": [
+   1387,
+   1135
+  ],
+  "actor": "M37_Landscape_V2"
+ },
+ "legacy": {
+  "visual": 25,
+  "collision": 25,
+  "props": 1248
+ },
+ "segments_built": [
+  {
+   "segment": "PURV_M37_S",
+   "sha": "8001e009622d9e4355dbf916aabaf7d1916019b27c1a02b575469eb825915934",
+   "chunks": [
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_A_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 106,
+     "tris_col": 80,
+     "origin": [
+      3855,
+      6273
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_A_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 302,
+     "tris_col": 220,
+     "origin": [
+      3860,
+      6278
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_A_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 142,
+     "tris_col": 100,
+     "origin": [
+      3900,
+      6308
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_A_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 170,
+     "tris_col": 120,
+     "origin": [
+      3939,
+      6339
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_A_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 144,
+     "tris_col": 100,
+     "origin": [
+      3979,
+      6370
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_A_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 174,
+     "tris_col": 120,
+     "origin": [
+      4018,
+      6400
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_A_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 150,
+     "tris_col": 100,
+     "origin": [
+      4058,
+      6430
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_A_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 364,
+     "tris_col": 260,
+     "origin": [
+      4098,
+      6460
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_B_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 248,
+     "tris_col": 180,
+     "origin": [
+      4139,
+      6484
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_B_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 156,
+     "tris_col": 108,
+     "origin": [
+      4124,
+      6472
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_B_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 130,
+     "tris_col": 90,
+     "origin": [
+      4084,
+      6442
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_B_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 184,
+     "tris_col": 126,
+     "origin": [
+      4044,
+      6411
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_B_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 156,
+     "tris_col": 108,
+     "origin": [
+      4005,
+      6380
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_B_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 160,
+     "tris_col": 108,
+     "origin": [
+      3967,
+      6348
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_B_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 134,
+     "tris_col": 90,
+     "origin": [
+      3928,
+      6316
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W1_B_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 300,
+     "tris_col": 216,
+     "origin": [
+      3889,
+      6285
+     ]
+    }
+   ]
+  },
+  {
+   "segment": "PURV_M37_N",
+   "sha": "052d9e706d8d93af1b99a4bf5dbff1768bc5a359beb618035562ffb8199c7246",
+   "chunks": [
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 298,
+     "tris_col": 220,
+     "origin": [
+      4278,
+      6595
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 144,
+     "tris_col": 100,
+     "origin": [
+      4298,
+      6610
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 144,
+     "tris_col": 100,
+     "origin": [
+      4338,
+      6640
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 142,
+     "tris_col": 100,
+     "origin": [
+      4378,
+      6670
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 146,
+     "tris_col": 100,
+     "origin": [
+      4418,
+      6700
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 140,
+     "tris_col": 100,
+     "origin": [
+      4458,
+      6730
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 146,
+     "tris_col": 100,
+     "origin": [
+      4498,
+      6760
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 170,
+     "tris_col": 120,
+     "origin": [
+      4538,
+      6791
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c008",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 204,
+     "tris_col": 140,
+     "origin": [
+      4578,
+      6821
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c009",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 258,
+     "tris_col": 180,
+     "origin": [
+      4618,
+      6850
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_A_c010",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 164,
+     "tris_col": 120,
+     "origin": [
+      4659,
+      6878
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 324,
+     "tris_col": 234,
+     "origin": [
+      4676,
+      6875
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 156,
+     "tris_col": 108,
+     "origin": [
+      4649,
+      6854
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 180,
+     "tris_col": 126,
+     "origin": [
+      4609,
+      6824
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 156,
+     "tris_col": 108,
+     "origin": [
+      4568,
+      6796
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 130,
+     "tris_col": 90,
+     "origin": [
+      4527,
+      6767
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 136,
+     "tris_col": 90,
+     "origin": [
+      4486,
+      6739
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 130,
+     "tris_col": 90,
+     "origin": [
+      4444,
+      6711
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 214,
+     "tris_col": 144,
+     "origin": [
+      4403,
+      6683
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c008",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 140,
+     "tris_col": 90,
+     "origin": [
+      4362,
+      6654
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c009",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 312,
+     "tris_col": 216,
+     "origin": [
+      4323,
+      6623
+     ]
+    },
+    {
+     "chunk": "COR_CHD_PURV_MARG_W2_B_c010",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 52,
+     "tris_col": 36,
+     "origin": [
+      4283,
+      6593
+     ]
+    }
+   ]
+  }
+ ],
+ "furniture": {
+  "PURV_M37_S": {
+   "median_lamps": 11,
+   "lamp_lights": 22,
+   "lamp_heads": 22,
+   "drain_grates": 47
+  },
+  "PURV_M37_N": {
+   "median_lamps": 15,
+   "lamp_lights": 30,
+   "lamp_heads": 30,
+   "drain_grates": 66
+  }
+ },
+ "buildings": {
+  "chunk_meshes": 118,
+  "tris": 8902,
+  "buildings": 147,
+  "by_grammar": {
+   "CHD_APARTMENT": 45,
+   "CHD_INDUSTRIAL": 73,
+   "CHD_HOUSE": 29
+  }
+ },
+ "vegetation": {
+  "cells": 307,
+  "instances": {
+   "GR_DRY_TUSSOCK": 9314,
+   "SH_ROADSIDE": 5906,
+   "TR_GROVE": 1073,
+   "GC_BROADLEAF_WEEDS": 20637,
+   "GC_SPARSE_SOIL": 34107,
+   "GC_WILDFLOWERS": 8120,
+   "GR_ROADSIDE": 465770,
+   "GR_TALL": 43084,
+   "SH_FLOWERING": 963,
+   "GC_LOW_CLOVER": 12277,
+   "GR_MAINTAINED": 145943,
+   "TR_AVENUE": 129,
+   "MEDIAN_HEDGE_CORE": 339,
+   "MEDIAN_HEDGE_SHELL": 2677,
+   "MEDIAN_FLOWERING": 37
+  },
+  "total": 750376
+ },
+ "grass_material_params": {
+  "textures": {},
+  "vectors": {
+   "Subsurface Color": "<Struct 'LinearColor' (0x0000016A218F1BE0) {r: 0.051764, g: 0.276042, b: 0.038144, a: 0.000000}>",
+   "AdditionalWPO": "<Struct 'LinearColor' (0x0000016A218F11A0) {r: 1.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+   "Color Tint": "<Struct 'LinearColor' (0x0000016A218F12A0) {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}>"
+  },
+  "scalars": {
+   "Roughness": 0.5,
+   "Subsurface Fraction": 0.20000000298023224,
+   "Subsurface Strengh": 0.800000011920929,
+   "Specular": 0.699999988079071,
+   "Color Brightness": 0.800000011920929,
+   "Color Fraction": 0.0,
+   "ColorVariation": 0.019999999552965164,
+   "Subsurface ColorVariation": 0.10000000149011612,
+   "AO Amount": 2.0758678913116455
+  },
+  "dry_changed": [
+   "Subsurface Color",
+   "Color Tint"
+  ]
+ },
+ "player_starts": {
+  "M37_S_A": [
+   3859.205,
+   6283.86,
+   25.185,
+   -37.8096521178265
+  ],
+  "M37_S_B": [
+   4134.295,
+   6473.178,
+   27.956,
+   142.5571636564746
+  ],
+  "M37_N_A": [
+   4283.006,
+   6605.452,
+   28.441,
+   -36.82177497708682
+  ],
+  "M37_N_B": [
+   4671.526,
+   6864.296,
+   30.949,
+   143.0476030886151
+  ]
+ },
+ "verify": {
+  "lane_points": 2704,
+  "lane_hits_v4": 2695,
+  "lane_max_dz_m": 0.0104,
+  "lane_failures": [
+   [
+    "LN_COR_CHD_PURV_MARG_W1_A_K1",
+    3853.45,
+    6274.96,
+    "M37_LegacyCol_C252_p0015_p0024"
+   ],
+   [
+    "LN_COR_CHD_PURV_MARG_W1_A_K1",
+    3854.44,
+    6275.73,
+    "M37_LegacyCol_C252_p0015_p0024"
+   ],
+   [
+    "LN_COR_CHD_PURV_MARG_W1_A_K0",
+    3851.3,
+    6277.73,
+    "M37_LegacyCol_C252_p0015_p0024"
+   ],
+   [
+    "LN_COR_CHD_PURV_MARG_W1_A_K0",
+    3852.29,
+    6278.5,
+    "M37_LegacyCol_C252_p0015_p0024"
+   ],
+   [
+    "LN_COR_CHD_PURV_MARG_W1_B_K1",
+    4140.11,
+    6482.04,
+    "M37_LegacyCol_C252_p0016_p0025"
+   ],
+   [
+    "LN_COR_CHD_PURV_MARG_W1_B_K0",
+    4142.23,
+    6479.26,
+    "M37_LegacyCol_C252_p0016_p0025"
+   ],
+   [
+    "LN_COR_CHD_PURV_MARG_W2_A_K1",
+    4277.1,
+    6596.66,
+    "M37_LegacyCol_C252_p0016_p0026"
+   ],
+   [
+    "LN_COR_CHD_PURV_MARG_W2_A_K0",
+    4275.0,
+    6599.46,
+    "M37_LegacyCol_C252_p0016_p0026"
+   ],
+   [
+    "LN_COR_CHD_PURV_MARG_W2_B_K1",
+    4677.41,
+    6873.11,
+    "M37_LegacyCol_C252_p0018_p0027"
+   ]
+  ],
+  "paths": {
+   "PURV_M37_S_A_K0": {
+    "samples": 665,
+    "misses": 0,
+    "max_step_m_per_0.5m": 0.0129,
+    "max_step_at": [
+     3975.1,
+     6373.8,
+     "M36_RoadCol_COR_CHD_PURV_MARG_W1_A_c003"
+    ],
+    "hit_owners": {
+     "M37_LegacyCol": 4,
+     "M36_RoadCol": 661
+    }
+   },
+   "PURV_M37_S_B_K0": {
+    "samples": 663,
+    "misses": 0,
+    "max_step_m_per_0.5m": 0.0137,
+    "max_step_at": [
+     4089.7,
+     6439.1,
+     "M36_RoadCol_COR_CHD_PURV_MARG_W1_B_c001"
+    ],
+    "hit_owners": {
+     "M37_LegacyCol": 1,
+     "M36_RoadCol": 662
+    }
+   },
+   "PURV_M37_N_A_K0": {
+    "samples": 931,
+    "misses": 0,
+    "max_step_m_per_0.5m": 0.015,
+    "max_step_at": [
+     4665.0,
+     6889.0,
+     "M36_RoadCol_COR_CHD_PURV_MARG_W2_A_c010"
+    ],
+    "hit_owners": {
+     "M37_LegacyCol": 1,
+     "M36_RoadCol": 930
+    }
+   },
+   "PURV_M37_N_B_K0": {
+    "samples": 939,
+    "misses": 0,
+    "max_step_m_per_0.5m": 0.0191,
+    "max_step_at": [
+     4284.6,
+     6586.8,
+     "M36_RoadCol_COR_CHD_PURV_MARG_W2_B_c010"
+    ],
+    "hit_owners": {
+     "M36_RoadCol": 939
+    }
+   }
+  }
+ },
+ "warnings": [],
+ "log": [
+  "clean asphalt textures imported",
+  "road materials: 2 masters, 11 MIs",
+  "material M_M37_Landscape_V2: PS=255 VS=134 samples=5",
+  "material M_M37_Facade: PS=348 VS=145 samples=3",
+  "material M_M37_SimpleSurface: PS=341 VS=139 samples=3",
+  "material M_M37_LampEmissive: PS=250 VS=134 samples=3",
+  "legacy context: {'visual': 25, 'collision': 25, 'props': 1248}",
+  "buildings: 118 chunk meshes, 8902 tris, 147 buildings",
+  "grass dry MI from ['Subsurface Color', 'Color Tint']",
+  "vegetation: 307 cells, {'GR_DRY_TUSSOCK': 9314, 'SH_ROADSIDE': 5906, 'TR_GROVE': 1073, 'GC_BROADLEAF_WEEDS': 20637, 'GC_SPARSE_SOIL': 34107, 'GC_WILDFLOWERS': 8120, 'GR_ROADSIDE': 465770, 'GR_TALL': 43084, 'SH_FLOWERING': 963, 'GC_LOW_CLOVER': 12277, 'GR_MAINTAINED': 145943, 'TR_AVENUE': 129, 'MEDIAN_HEDGE_CORE': 339, 'MEDIAN_HEDGE_SHELL': 2677, 'MEDIAN_FLOWERING': 37}"
+ ],
+ "elapsed_s": 316.1
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "tricity-road-segments",
+ "version": "1.0.0",
+ "milestone": "M3.7",
+ "notes": "Geography only. M3.7 Purv Marg production corridor near Tribune Chowk. Windows are junction-free spans between OSM junction nodes (>= 25 m clearance) found by WorldCompiler/m37/m37_corridor.py; the junctions between/after them stay legacy road_solver_v3 (traversable, not regenerated). A-chainage below is measured along the aliased chain (Purv Marg + its OSM spelling variant Parv Marg) and is NOT the M3.6 chainage origin. id_namespace (W0 slice, W1 south window, W2 north window) makes chunk/lane/interface IDs globally unique across windows.",
+ "segments": {
+  "PURV_M37_SLICE": {
+   "road_id": "COR_CHD_PURV_MARG",
+   "profile_id": "CHD_V2_BOULEVARD",
+   "geography": {
+    "kind": "osm",
+    "osm_name": "Purv Marg",
+    "osm_name_aliases": [
+     "Parv Marg"
+    ],
+    "window_centre_local_m": [
+     4388.08,
+     6682.02
+    ],
+    "length_m": 250.0,
+    "primary_bearing_deg": 34.3,
+    "lanes_fallback": 2,
+    "window_note": "M3.7 visual calibration slice: aliased A-chainage 2790-3040 (overlaps the M3.6 pilot window, for before/after comparison)"
+   },
+   "legacy_interfaces": {
+    "ends": "both carriageways, both ends",
+    "crossfall_runoff_m": 20.0,
+    "z_pin_m": 15.0,
+    "why": "same validated M3.6 seam method (v3 neighbours are flat)"
+   },
+   "chunk_length_m": 50.0,
+   "marking_sections": [
+    {
+     "carriageway": "B",
+     "last_m": 120.0,
+     "section": "warning",
+     "why": "SW-bound approach to the sector-road crossing (aliased A-s ~2650-2743); IRC:35 Table 4.1 warning section 120 m (85th pct speed <= 50 km/h assumed, not surveyed - confidence C)"
+    }
+   ],
+   "id_namespace": "W0",
+   "snap_marking_sections": true
+  },
+  "PURV_M37_N": {
+   "road_id": "COR_CHD_PURV_MARG",
+   "profile_id": "CHD_V2_BOULEVARD",
+   "geography": {
+    "kind": "osm",
+    "osm_name": "Purv Marg",
+    "osm_name_aliases": [
+     "Parv Marg"
+    ],
+    "window_centre_local_m": [
+     4470.66,
+     6744.41
+    ],
+    "length_m": 487.0,
+    "primary_bearing_deg": 34.3,
+    "lanes_fallback": 2,
+    "window_note": "aliased A-chainage 2775-3262: from 32 m after the sector-road crossing (B trunk_link node at 2742.9) to 25 m before the Tribune Chowk slip roads (B trunk_link 3286.8)"
+   },
+   "legacy_interfaces": {
+    "ends": "both carriageways, both ends",
+    "crossfall_runoff_m": 20.0,
+    "z_pin_m": 15.0,
+    "why": "legacy v3 junctions at both ends"
+   },
+   "chunk_length_m": 50.0,
+   "marking_sections": [
+    {
+     "carriageway": "A",
+     "last_m": 120.0,
+     "section": "warning",
+     "why": "NE-bound approach to the Tribune Chowk slip roads/roundabout; IRC:35 Table 4.1 warning section 120 m (85th pct speed <= 50 km/h assumed, not surveyed - confidence C)"
+    },
+    {
+     "carriageway": "B",
+     "last_m": 120.0,
+     "section": "warning",
+     "why": "SW-bound approach to the sector-road crossing; IRC:35 Table 4.1 warning section 120 m (85th pct speed <= 50 km/h assumed, not surveyed - confidence C)"
+    }
+   ],
+   "id_namespace": "W2",
+   "snap_marking_sections": true
+  },
+  "PURV_M37_S": {
+   "road_id": "COR_CHD_PURV_MARG",
+   "profile_id": "CHD_V2_BOULEVARD",
+   "geography": {
+    "kind": "osm",
+    "osm_name": "Purv Marg",
+    "osm_name_aliases": [
+     "Parv Marg"
+    ],
+    "window_centre_local_m": [
+     3991.82,
+     6384.55
+    ],
+    "length_m": 353.0,
+    "primary_bearing_deg": 34.3,
+    "lanes_fallback": 2,
+    "window_note": "aliased A-chainage 2243-2596: 25 m after the B-side tertiary road (2217.8) to 25 m before the trunk_link of the sector-road crossing (2621.2)"
+   },
+   "legacy_interfaces": {
+    "ends": "both carriageways, both ends",
+    "crossfall_runoff_m": 20.0,
+    "z_pin_m": 15.0,
+    "why": "legacy v3 junctions at both ends"
+   },
+   "chunk_length_m": 50.0,
+   "marking_sections": [
+    {
+     "carriageway": "A",
+     "last_m": 120.0,
+     "section": "warning",
+     "why": "NE-bound approach to the sector-road crossing (trunk_link at A-s 2621); IRC:35 Table 4.1 warning section 120 m (85th pct speed <= 50 km/h assumed, not surveyed - confidence C)"
+    }
+   ],
+   "id_namespace": "W1",
+   "snap_marking_sections": true
+  }
+ }
+}

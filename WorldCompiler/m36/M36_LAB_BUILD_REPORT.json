@@ -1,0 +1,1001 @@
+{
+ "schema": "tricity-m36-build-v1",
+ "mode": "lab",
+ "map": "/Game/Tricity_UT/Experiments/M36/LV_RoadFactoryV4_Lab",
+ "materials": {
+  "asphalt": "/Game/Tricity_UT/Experiments/M36/Materials/MI_RoadV4_Asphalt_ChdAged.MI_RoadV4_Asphalt_ChdAged",
+  "gutter_concrete": "/Game/Tricity_UT/Experiments/M36/Materials/MI_RoadV4_Gutter.MI_RoadV4_Gutter",
+  "kerb_concrete": "/Game/Tricity_UT/Experiments/M36/Materials/MI_RoadV4_Kerb.MI_RoadV4_Kerb",
+  "kerb_painted": "/Game/Tricity_UT/Experiments/M36/Materials/MI_RoadV4_Kerb_BW.MI_RoadV4_Kerb_BW",
+  "footpath": "/Game/Tricity_UT/Experiments/M36/Materials/MI_RoadV4_Footpath.MI_RoadV4_Footpath",
+  "median_soil": "/Game/Tricity_UT/Experiments/M36/Materials/MI_RoadV4_MedianSoil.MI_RoadV4_MedianSoil",
+  "marking_white": "/Game/Tricity_UT/Experiments/M36/Materials/MI_RoadV4_Paint_White.MI_RoadV4_Paint_White"
+ },
+ "masters": [
+  "/Game/Tricity_UT/Experiments/M36/Materials/M_RoadV4_Surface.M_RoadV4_Surface"
+ ],
+ "segments": [
+  {
+   "segment": "LAB_STRAIGHT",
+   "sha": "7a47fff0871b318968ce2271dc10cf95b6b1d97262937a96836bb2947588af51",
+   "chunks": [
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_A_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 88,
+     "tris_col": 60,
+     "origin": [
+      0,
+      -4
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_A_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 84,
+     "tris_col": 60,
+     "origin": [
+      25,
+      -4
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_A_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 84,
+     "tris_col": 60,
+     "origin": [
+      50,
+      -4
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_A_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 296,
+     "tris_col": 220,
+     "origin": [
+      75,
+      -4
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_A_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 296,
+     "tris_col": 220,
+     "origin": [
+      100,
+      -4
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_A_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 86,
+     "tris_col": 60,
+     "origin": [
+      125,
+      -3
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_A_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 90,
+     "tris_col": 60,
+     "origin": [
+      150,
+      -3
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_A_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 88,
+     "tris_col": 60,
+     "origin": [
+      175,
+      -3
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_B_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 82,
+     "tris_col": 54,
+     "origin": [
+      200,
+      -10
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_B_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 78,
+     "tris_col": 54,
+     "origin": [
+      175,
+      -10
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_B_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 78,
+     "tris_col": 54,
+     "origin": [
+      150,
+      -10
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_B_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 274,
+     "tris_col": 198,
+     "origin": [
+      125,
+      -10
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_B_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 274,
+     "tris_col": 198,
+     "origin": [
+      100,
+      -10
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_B_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 80,
+     "tris_col": 54,
+     "origin": [
+      75,
+      -11
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_B_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 78,
+     "tris_col": 54,
+     "origin": [
+      50,
+      -11
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_STRAIGHT_B_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 78,
+     "tris_col": 54,
+     "origin": [
+      25,
+      -11
+     ]
+    }
+   ]
+  },
+  {
+   "segment": "LAB_DIAGONAL",
+   "sha": "cffd276d4aa6d0b2067c73be962795b3439e5a3fd7001cdd39e88072fc3b8df4",
+   "chunks": [
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_A_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 88,
+     "tris_col": 60,
+     "origin": [
+      2,
+      57
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_A_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 84,
+     "tris_col": 60,
+     "origin": [
+      22,
+      72
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_A_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 84,
+     "tris_col": 60,
+     "origin": [
+      42,
+      87
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_A_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 84,
+     "tris_col": 60,
+     "origin": [
+      62,
+      102
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_A_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 86,
+     "tris_col": 60,
+     "origin": [
+      82,
+      117
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_A_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 86,
+     "tris_col": 60,
+     "origin": [
+      102,
+      132
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_A_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 84,
+     "tris_col": 60,
+     "origin": [
+      122,
+      147
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_A_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 84,
+     "tris_col": 60,
+     "origin": [
+      142,
+      162
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_B_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 82,
+     "tris_col": 54,
+     "origin": [
+      166,
+      172
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_B_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 78,
+     "tris_col": 54,
+     "origin": [
+      146,
+      157
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_B_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 78,
+     "tris_col": 54,
+     "origin": [
+      126,
+      142
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_B_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 78,
+     "tris_col": 54,
+     "origin": [
+      106,
+      127
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_B_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 80,
+     "tris_col": 54,
+     "origin": [
+      86,
+      112
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_B_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 80,
+     "tris_col": 54,
+     "origin": [
+      66,
+      97
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_B_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 78,
+     "tris_col": 54,
+     "origin": [
+      46,
+      82
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_DIAGONAL_B_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 78,
+     "tris_col": 54,
+     "origin": [
+      26,
+      67
+     ]
+    }
+   ]
+  },
+  {
+   "segment": "LAB_CURVE",
+   "sha": "62743ab2f842f41dfedc58011e25ccce56a6a142abe6db3c8dc70a9773a880bb",
+   "chunks": [
+    {
+     "chunk": "LAB_SYNTH_CURVE_A_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 350,
+     "tris_col": 260,
+     "origin": [
+      0,
+      256
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_A_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 350,
+     "tris_col": 260,
+     "origin": [
+      26,
+      259
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_A_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 350,
+     "tris_col": 260,
+     "origin": [
+      50,
+      267
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_A_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 348,
+     "tris_col": 260,
+     "origin": [
+      72,
+      280
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_A_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 352,
+     "tris_col": 260,
+     "origin": [
+      92,
+      297
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_A_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 354,
+     "tris_col": 260,
+     "origin": [
+      107,
+      318
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_A_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 356,
+     "tris_col": 260,
+     "origin": [
+      117,
+      341
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_A_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "median_soil",
+      "marking_white"
+     ],
+     "tris_vis": 82,
+     "tris_col": 60,
+     "origin": [
+      123,
+      366
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_B_c000",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 276,
+     "tris_col": 198,
+     "origin": [
+      130,
+      371
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_B_c001",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 300,
+     "tris_col": 216,
+     "origin": [
+      126,
+      347
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_B_c002",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 300,
+     "tris_col": 216,
+     "origin": [
+      118,
+      324
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_B_c003",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 298,
+     "tris_col": 216,
+     "origin": [
+      105,
+      303
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_B_c004",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 274,
+     "tris_col": 198,
+     "origin": [
+      89,
+      285
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_B_c005",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 276,
+     "tris_col": 198,
+     "origin": [
+      70,
+      270
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_B_c006",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 300,
+     "tris_col": 216,
+     "origin": [
+      48,
+      259
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_B_c007",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 300,
+     "tris_col": 216,
+     "origin": [
+      25,
+      252
+     ]
+    },
+    {
+     "chunk": "LAB_SYNTH_CURVE_B_c008",
+     "sections": [
+      "kerb_painted",
+      "asphalt",
+      "gutter_concrete",
+      "kerb_concrete",
+      "footpath",
+      "marking_white"
+     ],
+     "tris_vis": 26,
+     "tris_col": 18,
+     "origin": [
+      1,
+      250
+     ]
+    }
+   ]
+  }
+ ],
+ "roadside": {
+  "LAB_STRAIGHT": {
+   "median_hedge": 101,
+   "median_lights": 6,
+   "lamp_lights": 12,
+   "drain_grates": 28,
+   "avenue_trees": 43,
+   "placeholder_quality": "hedge/lamp/grate = SukhnaLakeRealism kit, trees = STF green trees (not neem/peepal/arjun); see M36_ASSET_MANIFEST.json for the requested replacements"
+  },
+  "LAB_DIAGONAL": {
+   "median_hedge": 101,
+   "median_lights": 6,
+   "lamp_lights": 12,
+   "drain_grates": 28,
+   "avenue_trees": 41,
+   "placeholder_quality": "hedge/lamp/grate = SukhnaLakeRealism kit, trees = STF green trees (not neem/peepal/arjun); see M36_ASSET_MANIFEST.json for the requested replacements"
+  },
+  "LAB_CURVE": {
+   "median_hedge": 90,
+   "median_lights": 6,
+   "lamp_lights": 12,
+   "drain_grates": 26,
+   "avenue_trees": 41,
+   "placeholder_quality": "hedge/lamp/grate = SukhnaLakeRealism kit, trees = STF green trees (not neem/peepal/arjun); see M36_ASSET_MANIFEST.json for the requested replacements"
+  }
+ },
+ "embankment_blocks": 44,
+ "verify": {
+  "lane_points": 1896,
+  "lane_hits_v4": 1893,
+  "lane_max_dz_m": 0.0011,
+  "lane_failures": [
+   [
+    "LN_LAB_SYNTH_DIAGONAL_A_K1",
+    1.05,
+    58.6,
+    "M36Lab_Ground"
+   ],
+   [
+    "LN_LAB_SYNTH_CURVE_A_K0",
+    -0.01,
+    261.75,
+    "M36Lab_Ground"
+   ],
+   [
+    "LN_LAB_SYNTH_CURVE_B_K1",
+    131.91,
+    370.54,
+    "Cube35"
+   ]
+  ],
+  "paths": {
+   "LAB_STRAIGHT_A_K0": {
+    "samples": 400,
+    "misses": 0,
+    "max_step_m_per_0.5m": 0.0001,
+    "max_step_at": [
+     102.0,
+     1.6,
+     "M36_RoadCol_LAB_SYNTH_STRAIGHT_A_c004"
+    ],
+    "hit_owners": {
+     "M36_RoadCol": 400
+    }
+   },
+   "LAB_DIAGONAL_A_K0": {
+    "samples": 370,
+    "misses": 0,
+    "max_step_m_per_0.5m": 0.0167,
+    "max_step_at": [
+     18.5,
+     76.1,
+     "M36_RoadCol_LAB_SYNTH_DIAGONAL_A_c000"
+    ],
+    "hit_owners": {
+     "M36_RoadCol": 370
+    }
+   },
+   "LAB_CURVE_A_K0": {
+    "samples": 324,
+    "misses": 0,
+    "max_step_m_per_0.5m": 0.3643,
+    "max_step_at": [
+     0.5,
+     261.8,
+     "M36_RoadCol_LAB_SYNTH_CURVE_A_c000"
+    ],
+    "hit_owners": {
+     "M36Lab_Ground": 1,
+     "M36_RoadCol": 323
+    }
+   }
+  }
+ },
+ "warnings": [],
+ "log": [
+  "master M_RoadV4_Surface: PS=498 VS=141 samples=5",
+  "materials: 1 masters, 7 MIs",
+  "v4 LAB_STRAIGHT: 16 chunks",
+  "roadside LAB_STRAIGHT: {'median_hedge': 101, 'median_lights': 6, 'lamp_lights': 12, 'drain_grates': 28, 'avenue_trees': 43, 'placeholder_quality': 'hedge/lamp/grate = SukhnaLakeRealism kit, trees = STF green trees (not neem/peepal/arjun); see M36_ASSET_MANIFEST.json for the requested replacements'}",
+  "v4 LAB_DIAGONAL: 16 chunks",
+  "roadside LAB_DIAGONAL: {'median_hedge': 101, 'median_lights': 6, 'lamp_lights': 12, 'drain_grates': 28, 'avenue_trees': 41, 'placeholder_quality': 'hedge/lamp/grate = SukhnaLakeRealism kit, trees = STF green trees (not neem/peepal/arjun); see M36_ASSET_MANIFEST.json for the requested replacements'}",
+  "v4 LAB_CURVE: 17 chunks",
+  "roadside LAB_CURVE: {'median_hedge': 90, 'median_lights': 6, 'lamp_lights': 12, 'drain_grates': 26, 'avenue_trees': 41, 'placeholder_quality': 'hedge/lamp/grate = SukhnaLakeRealism kit, trees = STF green trees (not neem/peepal/arjun); see M36_ASSET_MANIFEST.json for the requested replacements'}",
+  "verify: lanes 1893/1896 max dz 0.0011; paths {'LAB_STRAIGHT_A_K0': (0, 0.0001), 'LAB_DIAGONAL_A_K0': (0, 0.0167), 'LAB_CURVE_A_K0': (0, 0.3643)}"
+ ],
+ "elapsed_s": 85.3
+}

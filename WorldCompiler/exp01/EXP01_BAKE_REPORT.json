@@ -1,0 +1,40 @@
+{
+ "schema": "exp01-bake-v1",
+ "stages": {
+  "EXP01_TribuneMarket": {
+   "mid": [
+    "EXP01_Mid_EXP01_TribuneMarket_row0",
+    "EXP01_Mid_EXP01_TribuneMarket_row1",
+    "EXP01_Mid_EXP01_TribuneMarket_row2",
+    "EXP01_Mid_EXP01_TribuneMarket_row3",
+    "EXP01_Mid_houses"
+   ],
+   "far": [
+    "EXP01_Far_EXP01_TribuneMarket_row0",
+    "EXP01_Far_EXP01_TribuneMarket_row1",
+    "EXP01_Far_EXP01_TribuneMarket_row2",
+    "EXP01_Far_EXP01_TribuneMarket_row3",
+    "EXP01_Far_houses"
+   ]
+  },
+  "EXP01_Site2": {
+   "mid": [
+    "EXP01_Mid_EXP01_Site2_row0"
+   ],
+   "far": [
+    "EXP01_Far_EXP01_Site2_row0"
+   ]
+  }
+ },
+ "log": [
+  "waiting 150 s for shaders",
+  "prestreaming textures on 165 components",
+  "row EXP01_TribuneMarket_row0: 26 bays, 156 m, bake T_Bake_EXP01_TribuneMarket_row0",
+  "row EXP01_TribuneMarket_row1: 26 bays, 156 m, bake T_Bake_EXP01_TribuneMarket_row1",
+  "row EXP01_TribuneMarket_row2: 26 bays, 156 m, bake T_Bake_EXP01_TribuneMarket_row2",
+  "row EXP01_TribuneMarket_row3: 26 bays, 156 m, bake T_Bake_EXP01_TribuneMarket_row3",
+  "houses: 6 archetype bakes, 168 houses in stage A/B meshes",
+  "row EXP01_Site2_row0: 21 bays, 126 m, bake T_Bake_EXP01_Site2_row0"
+ ],
+ "elapsed_s": 41.1
+}

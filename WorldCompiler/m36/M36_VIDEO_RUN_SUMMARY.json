@@ -1,0 +1,50 @@
+{
+ "schema": "m36-drive-summary-v1",
+ "scenarios": [
+  {
+   "name": "video_ne_060",
+   "target_kph": 60.0,
+   "path_completed": true,
+   "duration_s": 52.7,
+   "kph_max": 59.1,
+   "kph_cruise_mean": 58.7,
+   "chassis_hits": 0,
+   "collision_events": 0,
+   "max_abs_vz_mps_whole_run": 0.656,
+   "max_vz_where": {
+    "t": 3.81,
+    "kph": 58.7,
+    "nearest_seam": "IF_COR_CHD_PURV_MARG_A_start",
+    "dist_to_seam_m": 123.3,
+    "surface_actor": "M36_LegacyCol_C252_p0016_p0025"
+   },
+   "min_wheels_in_contact_run": 4,
+   "seams": {
+    "IF_COR_CHD_PURV_MARG_A_start": {
+     "samples": 60,
+     "max_abs_vz_mps": 0.319,
+     "min_wheels_in_contact": 4,
+     "kph_at_seam": 58.6
+    },
+    "IF_COR_CHD_PURV_MARG_A_end": {
+     "samples": 46,
+     "max_abs_vz_mps": 0.063,
+     "min_wheels_in_contact": 4,
+     "kph_at_seam": 58.9
+    }
+   },
+   "hitches_total": 110,
+   "hitches_not_screenshot": 0,
+   "frame": {
+    "frame_ms_p50": 3.85,
+    "frame_ms_p95": 6.22,
+    "frame_ms_p99": 200.25,
+    "game_ms_avg": 4.74,
+    "render_ms_avg": 3.55,
+    "gpu_ms_avg": 3.15,
+    "gpu_ms_p95": 3.65,
+    "avg_fps": 134.58
+   }
+  }
+ ]
+}

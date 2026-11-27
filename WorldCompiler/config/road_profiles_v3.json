@@ -1,0 +1,136 @@
+{
+  "schema": "tricity-road-profiles-v3",
+  "schema_version": "3.0.0",
+  "ue_target_version": "5.3.2",
+  "chunking_policy": {
+    "configurable_chunk_size_m": true,
+    "default_chunk_size_m": 252.0,
+    "macro_tile_size_m": 1008.0,
+    "supported_chunk_sizes_m": [128.0, 252.0, 256.0, 504.0],
+    "chunks_per_macro_tile_axis_at_default": 4,
+    "note": "Chunk size is parameterized at compile time (--chunk-size-m) and never hardcoded in geometry or contract builders."
+  },
+  "layer_separation_contract": {
+    "visual_layers": [
+      "asphalt",
+      "kerb",
+      "pavement",
+      "marking",
+      "footpath",
+      "cycleway",
+      "visual_skirt",
+      "bridge_deck",
+      "bridge_parapet",
+      "bridge_pier",
+      "retaining_wall"
+    ],
+    "collision_layers": [
+      "asphalt",
+      "kerb",
+      "pavement",
+      "bridge_deck"
+    ],
+    "non_colliding_layers": [
+      "marking",
+      "visual_skirt",
+      "footpath",
+      "cycleway",
+      "roadside_anchors"
+    ],
+    "navigation_streams": [
+      "lanes_3d",
+      "junction_connectors",
+      "ped_graph",
+      "cycle_graph",
+      "parking_slots"
+    ],
+    "roadside_anchor_stream": "street_prop_anchors",
+    "ue53_collision_policy": {
+      "colliding_complexity": "CTF_USE_COMPLEX_AS_SIMPLE",
+      "double_sided": true,
+      "profile": "BlockAll",
+      "ue53_physics_cook_requirement": "Toggle StaticMeshEditorSubsystem.enable_section_collision(sm, False, 0, 0) then True so UE 5.3.2 cooks the Chaos ComplexAsSimple TriMesh.",
+      "ue53_landscape_lwc_culling_requirement": "Keep landscape.SupportGPUCulling=0 and landscape.EnableGPUCulling=0."
+    }
+  },
+  "grading_and_kerb_contract": {
+    "bare_earth_road_ref_sigma_m": 20.0,
+    "under_asphalt_subbase_offset_m": -0.11,
+    "bilinear_2x2_asphalt_ceiling_offset_m": -0.070,
+    "divided_carriageway_max_cross_slope": 0.025,
+    "roundabout_max_plane_tilt": 0.020,
+    "standard_junction_max_plane_tilt": 0.030,
+    "arterial_grade_cap": 0.060,
+    "local_grade_cap": 0.080,
+    "roundabout_grade_cap": 0.035,
+    "kerb_profile": "drivable_beveled_mountable",
+    "kerb_bevel_width_m": 0.35,
+    "kerb_top_rise_m": 0.07,
+    "kerb_bevel_angle_deg": 11.31,
+    "pavement_width_m": 1.65,
+    "pavement_outer_taper_m": 0.75,
+    "kerb_end_taper_m": 2.5,
+    "kerb_min_edge_m": 12.0,
+    "kerb_junction_setback_m": 2.5,
+    "marking_z_offset_m": 0.020,
+    "footpath_z_offset_m": 0.035,
+    "cycleway_z_offset_m": 0.035,
+    "verge_batter_width_m": 10.0,
+    "spatial_overlap_suppression_enabled": true
+  },
+  "bridge_and_retaining_wall_contract": {
+    "vehicular_deck_thickness_m": 0.65,
+    "vehicular_parapet_height_m": 0.90,
+    "vehicular_parapet_width_m": 0.35,
+    "vehicular_approach_ramp_m": 24.0,
+    "waterway_freeboard_m": 2.20,
+    "osm_vehicular_bridge_clearance_m": 1.60,
+    "footbridge_deck_thickness_m": 0.35,
+    "footbridge_railing_height_m": 1.05,
+    "footbridge_railing_width_m": 0.14,
+    "footbridge_clearance_m": 1.10,
+    "retaining_wall_drop_threshold_m": 1.80,
+    "retaining_wall_width_m": 0.30,
+    "skip_terrain_grading_under_bridge_spans": true
+  },
+  "junction_curb_fillet_contract": {
+    "replace_legacy_plus_1m_fan_patch": true,
+    "junction_triangulation": "exact_concave_ear_clip",
+    "fillet_arc_segments": 4,
+    "max_trim_ratio_of_edge": 0.42,
+    "max_seam_tolerance_m": 0.001,
+    "roundabout_radius_mode": "preserve_exact_osm_ring_geometry",
+    "roundabout_circulation": "clockwise_lht"
+  },
+  "transition_rules": {
+    "taper_curve": "C1_cubic_hermite",
+    "min_taper_length_m": 20.0,
+    "taper_speed_factor": 0.6,
+    "marking_uv_rule": "world_space_chainage_u = cumulative_s_m / tile_length_m"
+  },
+  "performance_targets_unbenchmarked_until_m2": {
+    "status": "TARGET_ONLY_NOT_MEASURED_IN_M1",
+    "road_gpu_frame_budget_ms_target": 0.5,
+    "active_road_draw_calls_target": 250,
+    "active_road_memory_mb_target": 80.0,
+    "verification_milestone": "M2_Tricity_RoadLab_UE532"
+  },
+  "profiles_m": {
+    "RC01_Expressway": {"carriageway_m": 21.0, "lane_width_m": 3.5, "median_m": 4.0, "kerb_m": 0.35, "pavement_m": 0.0, "shoulder_m": 2.5, "cycle_track_m": 0.0, "verge_m": 3.0, "crossfall_pct": 2.0, "provenance": "IRC:86 + CMP2031"},
+    "RC02_DividedRegionalHighway": {"carriageway_m": 14.0, "lane_width_m": 3.5, "median_m": 3.0, "kerb_m": 0.35, "pavement_m": 0.0, "shoulder_m": 2.0, "cycle_track_m": 0.0, "verge_m": 2.5, "crossfall_pct": 2.0, "provenance": "IRC:86 + NHAI"},
+    "RC03_UrbanHighwayServiceLanes": {"carriageway_m": 21.0, "lane_width_m": 3.5, "median_m": 4.5, "kerb_m": 0.35, "pavement_m": 1.65, "shoulder_m": 1.5, "cycle_track_m": 0.0, "verge_m": 2.5, "crossfall_pct": 2.0, "provenance": "GMADA PR-7"},
+    "RC04_ChandigarhCeremonialV2": {"carriageway_m": 21.0, "lane_width_m": 3.5, "median_m": 4.0, "kerb_m": 0.35, "pavement_m": 1.65, "shoulder_m": 0.5, "cycle_track_m": 2.5, "verge_m": 3.0, "crossfall_pct": 2.0, "provenance": "CMP2031 V2"},
+    "RC05_UrbanArterial": {"carriageway_m": 14.0, "lane_width_m": 3.5, "median_m": 2.0, "kerb_m": 0.35, "pavement_m": 1.65, "shoulder_m": 0.5, "cycle_track_m": 0.0, "verge_m": 2.0, "crossfall_pct": 2.0, "provenance": "IRC:86 + GMADA/HSVP"},
+    "RC06_ChandigarhSectorBoundaryV3": {"carriageway_m": 14.0, "lane_width_m": 3.5, "median_m": 1.8, "kerb_m": 0.35, "pavement_m": 1.65, "shoulder_m": 0.5, "cycle_track_m": 2.5, "verge_m": 2.5, "crossfall_pct": 2.0, "provenance": "CMP2031 V3"},
+    "RC07_TraditionalMarketV4": {"carriageway_m": 7.5, "lane_width_m": 3.75, "median_m": 0.0, "kerb_m": 0.35, "pavement_m": 1.65, "shoulder_m": 2.5, "cycle_track_m": 0.0, "verge_m": 1.5, "crossfall_pct": 2.0, "provenance": "CMP2031 V4"},
+    "RC08_ModernCommercialAvenue": {"carriageway_m": 9.0, "lane_width_m": 3.5, "median_m": 1.5, "kerb_m": 0.35, "pavement_m": 1.65, "shoulder_m": 2.0, "cycle_track_m": 0.0, "verge_m": 2.0, "crossfall_pct": 2.0, "provenance": "GMADA estimate"},
+    "RC09_NeighbourhoodCollectorV5": {"carriageway_m": 7.5, "lane_width_m": 3.75, "median_m": 0.0, "kerb_m": 0.35, "pavement_m": 1.65, "shoulder_m": 0.5, "cycle_track_m": 0.0, "verge_m": 1.5, "crossfall_pct": 2.0, "provenance": "CMP2031 V5"},
+    "RC10_ResidentialStreetV6": {"carriageway_m": 6.0, "lane_width_m": 3.0, "median_m": 0.0, "kerb_m": 0.0, "pavement_m": 0.0, "shoulder_m": 0.55, "cycle_track_m": 0.0, "verge_m": 1.5, "crossfall_pct": 2.0, "provenance": "CMP2031 V6"},
+    "RC11_NarrowResidentialLane": {"carriageway_m": 4.2, "lane_width_m": 4.2, "median_m": 0.0, "kerb_m": 0.0, "pavement_m": 0.0, "shoulder_m": 0.4, "cycle_track_m": 0.0, "verge_m": 1.0, "crossfall_pct": 1.5, "provenance": "IRC:86 + M1 calibrated"},
+    "RC12_IndustrialServiceRoad": {"carriageway_m": 8.0, "lane_width_m": 4.0, "median_m": 0.0, "kerb_m": 0.0, "pavement_m": 0.0, "shoulder_m": 1.5, "cycle_track_m": 0.0, "verge_m": 2.0, "crossfall_pct": 2.0, "provenance": "Industrial estimate"},
+    "RC13_DevelopingConstructionRoad": {"carriageway_m": 6.0, "lane_width_m": 3.0, "median_m": 0.0, "kerb_m": 0.0, "pavement_m": 0.0, "shoulder_m": 1.5, "cycle_track_m": 0.0, "verge_m": 2.0, "crossfall_pct": 2.0, "provenance": "Mohali 82A audit estimate"},
+    "RC14_FoothillForestRoad": {"carriageway_m": 6.0, "lane_width_m": 3.0, "median_m": 0.0, "kerb_m": 0.0, "pavement_m": 0.0, "shoulder_m": 1.0, "cycle_track_m": 0.0, "verge_m": 2.0, "crossfall_pct": 2.0, "provenance": "Foothill estimate"},
+    "RC15_LakesideRecreationalV7": {"carriageway_m": 2.4, "lane_width_m": 0.0, "median_m": 0.0, "kerb_m": 0.0, "pavement_m": 2.4, "shoulder_m": 0.5, "cycle_track_m": 0.0, "verge_m": 1.5, "crossfall_pct": 1.5, "provenance": "CMP2031 V7"},
+    "RC16_DedicatedCycleTrackV8": {"carriageway_m": 2.5, "lane_width_m": 1.25, "median_m": 0.0, "kerb_m": 0.0, "pavement_m": 0.0, "shoulder_m": 0.4, "cycle_track_m": 2.5, "verge_m": 1.0, "crossfall_pct": 2.0, "provenance": "Chandigarh V8 standard"}
+  }
+}

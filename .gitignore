@@ -1,0 +1,11 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+.venv/
+__pycache__/
+*.pyc
+*.uasset
+*.umap
+WorldCompiler/WorldData/

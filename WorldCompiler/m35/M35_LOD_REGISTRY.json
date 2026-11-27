@@ -1,0 +1,25 @@
+{
+ "schema": "m35-lod-registry-v1",
+ "lod_screen_sizes": [
+  3.5,
+  1.4,
+  0.72
+ ],
+ "lod1_layers": [
+  "asphalt",
+  "bridge_deck",
+  "bridge_parapet",
+  "kerb",
+  "median_cap",
+  "median_kerb",
+  "pavement",
+  "retaining_wall"
+ ],
+ "lod2_layers": [
+  "asphalt",
+  "bridge_deck",
+  "median_cap"
+ ],
+ "collision": "separate collision chunks on CollisionGrid (independent of visual LODs)",
+ "visual_chunks": []
+}

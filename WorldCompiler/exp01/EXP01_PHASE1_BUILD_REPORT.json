@@ -1,0 +1,95 @@
+{
+ "schema": "tricity-exp01-phase1-build-v1",
+ "ue_version": "5.3.2",
+ "map_src": "/Game/Tricity_UT/GameplayLabs/EXP01/LV_EXP01_SectorStreaming_Src",
+ "kit_dir": "/Game/Tricity_UT/Shared/SectorKit/Modules",
+ "sector_dir": "/Game/Tricity_UT/Chandigarh/Sectors/EXP01_TribuneMarket",
+ "kit_modules": [
+  "BoundaryFront",
+  "EndWall_G",
+  "EndWall_U",
+  "Ground_Glass",
+  "Ground_Shutter",
+  "House_G1",
+  "House_G2",
+  "Roof_Parapet",
+  "Sign_Band",
+  "Sign_Big",
+  "StairCore",
+  "Upper_Blank",
+  "Upper_Strip",
+  "Upper_Window",
+  "WaterTank"
+ ],
+ "layout_counts": {
+  "road_quads": 27,
+  "foot_boxes": 24,
+  "bays": 104,
+  "houses": 168,
+  "trees": 116,
+  "lamps": 26,
+  "chunks_visual": 46,
+  "chunks_collision": 46,
+  "chunks_excluded": 5,
+  "context_buildings": 211,
+  "real_buildings_replaced_by_sector": 32
+ },
+ "context": {
+  "road_visual_chunks": 46,
+  "road_visual_chunks_clipped_at_sector": [],
+  "road_collision_chunks": 46,
+  "roadside_props": 9285,
+  "roadside_props_dropped_in_sector": 42,
+  "context_buildings": 211
+ },
+ "sector": {
+  "Ground_Shutter": 48,
+  "Upper_Window": 88,
+  "Roof_Parapet": 104,
+  "Sign_Big": 52,
+  "WaterTank": 47,
+  "EndWall_G": 8,
+  "EndWall_U": 14,
+  "Ground_Glass": 56,
+  "Upper_Strip": 80,
+  "StairCore": 20,
+  "Sign_Band": 52,
+  "Upper_Blank": 8,
+  "House_G1": 91,
+  "House_G2": 77,
+  "collision_boxes": 758
+ },
+ "verify_ok_fail": {
+  "road_down": [
+   27,
+   0
+  ],
+  "entrance_down": [
+   51,
+   0
+  ],
+  "bay_body": [
+   104,
+   0
+  ],
+  "house_body": [
+   168,
+   0
+  ],
+  "start_down": [
+   2,
+   0
+  ]
+ },
+ "verify_failures": [],
+ "warnings": [],
+ "log": [
+  "SectorKit: 15 reusable modules in /Game/Tricity_UT/Shared/SectorKit/Modules",
+  "landscape: 442 verts/side, crop [3440.0, 5804.0, 5204.0, 7568.0]",
+  "context: {'road_visual_chunks': 46, 'road_visual_chunks_clipped_at_sector': [], 'road_collision_chunks': 46, 'roadside_props': 9285, 'roadside_props_dropped_in_sector': 42, 'context_buildings': 211}",
+  "sector ground: 27 road strips, 24 footpath boxes, 4 verandahs, entrance 50 m, 574 markings",
+  "sector buildings: {'Ground_Shutter': 48, 'Upper_Window': 88, 'Roof_Parapet': 104, 'Sign_Big': 52, 'WaterTank': 47, 'EndWall_G': 8, 'EndWall_U': 14, 'Ground_Glass': 56, 'Upper_Strip': 80, 'StairCore': 20, 'Sign_Band': 52, 'Upper_Blank': 8, 'House_G1': 91, 'House_G2': 77, 'collision_boxes': 758}",
+  "verify (ok, fail): {'road_down': [27, 0], 'entrance_down': [51, 0], 'bay_body': [104, 0], 'house_body': [168, 0], 'start_down': [2, 0]}"
+ ],
+ "elapsed_s": 19.5
+}

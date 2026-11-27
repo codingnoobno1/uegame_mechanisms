@@ -1,0 +1,1164 @@
+{
+ "schema": "tricity-vegetation-profile",
+ "id": "VEG_CHD_V2_AVENUE_ROADSIDE",
+ "version": "1.1.0",
+ "notes": "Deterministic, world-anchored vegetation grammar for a Chandigarh V2 avenue. Distances are measured from the actual paved envelope (V4 road meshes + kept legacy roads), never from a fixed radius. Heights are ARTISTIC targets (not surveyed). Species are NOT Chandigarh species unless stated: every tree/shrub below is a stand-in from assets already in the project (see asset_library) and is labelled PLACEHOLDER_SPECIES in the manifest.",
+ "cell_m": 64.0,
+ "seed": 3710,
+ "zones": {
+  "verge": "0-3 m beyond the nearest paved edge, outside OSM parks",
+  "park": "inside OSM leisure=park/garden or landuse=grass (Chandigarh green belts)",
+  "roadside": "3-40 m from paving, not park",
+  "far": "40-100 m from paving (mid tier: sparse, larger clumps only)",
+  "median": "V4 median soil between the carriageways"
+ },
+ "environment_bands_m": {
+  "infrastructure": [
+   0,
+   15
+  ],
+  "detailed_vegetation": [
+   15,
+   40
+  ],
+  "building_exteriors": [
+   40,
+   100
+  ],
+  "simplified": [
+   100,
+   300
+  ],
+  "distant": [
+   300,
+   1000
+  ],
+  "skyline": [
+   1000,
+   null
+  ],
+  "note": "measured from the road envelope; used to select archetype density/cull tiers and the building LOD policy"
+ },
+ "exclusion": {
+  "buildings_buffer_m": 0.4,
+  "water": true,
+  "legacy_prop_radius_m": 0.6,
+  "why": "every instance is tested against the exact paved polygons (asphalt, gutter, kerbs, footpath, legacy paving, median kerbs) grown by the archetype clearance"
+ },
+ "archetypes": [
+  {
+   "id": "GR_MAINTAINED",
+   "class": "grass",
+   "zones": [
+    "verge",
+    "park",
+    "median"
+   ],
+   "band_m": [
+    0.0,
+    40.0
+   ],
+   "meshes": [
+    "PN_grass_02_01_01",
+    "PN_grass_02_01_02",
+    "PN_grass_02_01_03",
+    "PN_grass_02_01_04",
+    "PN_grass_02_02_01",
+    "PN_grass_02_02_03"
+   ],
+   "density_per_m2": 2.6,
+   "clearance_m": 0.12,
+   "scale_xy": [
+    0.85,
+    1.25
+   ],
+   "scale_z": [
+    0.18,
+    0.34
+   ],
+   "target_height_m": [
+    0.05,
+    0.15
+   ],
+   "cluster": {
+    "wavelength_m": 3.0,
+    "strength": 0.35
+   },
+   "colour": "by_dry_weight",
+   "cull_cm": [
+    0,
+    7000
+   ],
+   "shadow": false
+  },
+  {
+   "id": "GR_ROADSIDE",
+   "class": "grass",
+   "zones": [
+    "roadside"
+   ],
+   "band_m": [
+    2.0,
+    40.0
+   ],
+   "meshes": [
+    "PN_grass_01_01_01",
+    "PN_grass_01_01_03",
+    "PN_grass_01_02_01",
+    "PN_grass_01_02_03",
+    "PN_grass_02_02_02",
+    "PN_grass_02_02_04"
+   ],
+   "density_per_m2": 1.7,
+   "clearance_m": 0.15,
+   "scale_xy": [
+    0.8,
+    1.3
+   ],
+   "scale_z": [
+    0.3,
+    0.6
+   ],
+   "target_height_m": [
+    0.1,
+    0.35
+   ],
+   "cluster": {
+    "wavelength_m": 5.0,
+    "strength": 0.55
+   },
+   "colour": "by_dry_weight",
+   "cull_cm": [
+    0,
+    8000
+   ],
+   "shadow": false
+  },
+  {
+   "id": "GR_TALL",
+   "class": "grass",
+   "zones": [
+    "roadside",
+    "far"
+   ],
+   "band_m": [
+    4.0,
+    70.0
+   ],
+   "meshes": [
+    "PN_grass_01_03_01",
+    "PN_grass_01_03_03",
+    "PN_grass_02_03_01",
+    "STF_GrassGroup03"
+   ],
+   "density_per_m2": 0.1,
+   "clearance_m": 0.4,
+   "scale_xy": [
+    0.8,
+    1.2
+   ],
+   "scale_z": [
+    0.45,
+    0.75
+   ],
+   "target_height_m": [
+    0.3,
+    0.6
+   ],
+   "cluster": {
+    "wavelength_m": 9.0,
+    "strength": 0.8
+   },
+   "colour": "by_dry_weight",
+   "cull_cm": [
+    0,
+    12000
+   ],
+   "shadow": false
+  },
+  {
+   "id": "GR_DRY_TUSSOCK",
+   "class": "grass",
+   "zones": [
+    "roadside",
+    "far"
+   ],
+   "band_m": [
+    10.0,
+    100.0
+   ],
+   "meshes": [
+    "STF_grass_bush01",
+    "STF_grass_bush02",
+    "STF_grass_bush03",
+    "STF_grass_bush04"
+   ],
+   "density_per_m2": 0.018,
+   "clearance_m": 0.8,
+   "scale_xy": [
+    0.5,
+    0.8
+   ],
+   "scale_z": [
+    0.45,
+    0.65
+   ],
+   "target_height_m": [
+    0.45,
+    0.65
+   ],
+   "cluster": {
+    "wavelength_m": 14.0,
+    "strength": 0.9
+   },
+   "colour": "native",
+   "cull_cm": [
+    0,
+    22000
+   ],
+   "shadow": true,
+   "why": "mid tier: few large unmaintained tussocks carry the grass read beyond the near grass cull distance"
+  },
+  {
+   "id": "GC_SPARSE_SOIL",
+   "class": "ground_cover",
+   "zones": [
+    "roadside",
+    "verge"
+   ],
+   "band_m": [
+    0.5,
+    40.0
+   ],
+   "on_layers": [
+    "Soil",
+    "CompactDirt",
+    "RoadsideDust"
+   ],
+   "meshes": [
+    "STF_GrassGroup01",
+    "STF_GrassGroup02"
+   ],
+   "density_per_m2": 0.35,
+   "clearance_m": 0.15,
+   "scale_xy": [
+    0.8,
+    1.2
+   ],
+   "scale_z": [
+    0.5,
+    0.9
+   ],
+   "target_height_m": [
+    0.15,
+    0.3
+   ],
+   "cluster": {
+    "wavelength_m": 4.0,
+    "strength": 0.6
+   },
+   "colour": "native",
+   "cull_cm": [
+    0,
+    6000
+   ],
+   "shadow": false
+  },
+  {
+   "id": "GC_BROADLEAF_WEEDS",
+   "class": "ground_cover",
+   "zones": [
+    "verge",
+    "roadside",
+    "median"
+   ],
+   "band_m": [
+    0.3,
+    25.0
+   ],
+   "meshes": [
+    "STF_PlantGroup01",
+    "STF_LargePlant",
+    "AB_Weeds_05"
+   ],
+   "density_per_m2": 0.1,
+   "clearance_m": 0.2,
+   "scale_xy": [
+    0.7,
+    1.1
+   ],
+   "scale_z": [
+    0.6,
+    1.0
+   ],
+   "target_height_m": [
+    0.1,
+    0.45
+   ],
+   "cluster": {
+    "wavelength_m": 6.0,
+    "strength": 0.7
+   },
+   "colour": "native",
+   "cull_cm": [
+    0,
+    4500
+   ],
+   "shadow": false
+  },
+  {
+   "id": "GC_LOW_CLOVER",
+   "class": "ground_cover",
+   "zones": [
+    "verge",
+    "park",
+    "median"
+   ],
+   "band_m": [
+    0.0,
+    30.0
+   ],
+   "meshes": [
+    "STF_clover01",
+    "STF_clover02",
+    "STF_clover03"
+   ],
+   "density_per_m2": 0.25,
+   "clearance_m": 0.1,
+   "scale_xy": [
+    0.8,
+    1.3
+   ],
+   "scale_z": [
+    1.0,
+    1.0
+   ],
+   "target_height_m": [
+    0.01,
+    0.04
+   ],
+   "cluster": {
+    "wavelength_m": 5.0,
+    "strength": 0.8
+   },
+   "colour": "native",
+   "cull_cm": [
+    0,
+    3500
+   ],
+   "shadow": false
+  },
+  {
+   "id": "GC_WILDFLOWERS",
+   "class": "ground_cover",
+   "zones": [
+    "roadside",
+    "park"
+   ],
+   "band_m": [
+    3.0,
+    40.0
+   ],
+   "meshes": [
+    "PN_flower_04_01",
+    "PN_flower_04_02",
+    "PN_flower_06_01",
+    "PN_flower_06_02"
+   ],
+   "density_per_m2": 0.03,
+   "clearance_m": 0.2,
+   "scale_xy": [
+    0.8,
+    1.1
+   ],
+   "scale_z": [
+    0.6,
+    0.9
+   ],
+   "target_height_m": [
+    0.2,
+    0.4
+   ],
+   "cluster": {
+    "wavelength_m": 8.0,
+    "strength": 0.9
+   },
+   "colour": "native",
+   "cull_cm": [
+    0,
+    5000
+   ],
+   "shadow": false
+  },
+  {
+   "id": "SH_ROADSIDE",
+   "class": "shrub",
+   "zones": [
+    "roadside",
+    "park",
+    "far"
+   ],
+   "band_m": [
+    5.0,
+    80.0
+   ],
+   "meshes": [
+    "STF_bush01",
+    "STF_WeathGroup01",
+    "STF_WeathGroup02"
+   ],
+   "density_per_m2": 0.012,
+   "clearance_m": 1.0,
+   "scale_xy": [
+    0.8,
+    1.3
+   ],
+   "scale_z": [
+    0.8,
+    1.3
+   ],
+   "target_height_m": [
+    0.9,
+    1.6
+   ],
+   "cluster": {
+    "wavelength_m": 18.0,
+    "strength": 0.9
+   },
+   "colour": "native",
+   "cull_cm": [
+    0,
+    30000
+   ],
+   "shadow": true
+  },
+  {
+   "id": "SH_FLOWERING",
+   "class": "shrub",
+   "zones": [
+    "roadside",
+    "park"
+   ],
+   "band_m": [
+    6.0,
+    40.0
+   ],
+   "meshes": [
+    "STF_NettleGroup01",
+    "STF_NettleGroup02"
+   ],
+   "density_per_m2": 0.004,
+   "clearance_m": 1.0,
+   "scale_xy": [
+    0.9,
+    1.2
+   ],
+   "scale_z": [
+    0.8,
+    1.1
+   ],
+   "target_height_m": [
+    1.0,
+    1.5
+   ],
+   "cluster": {
+    "wavelength_m": 20.0,
+    "strength": 1.0
+   },
+   "colour": "native",
+   "cull_cm": [
+    0,
+    20000
+   ],
+   "shadow": true,
+   "species_note": "yellow-flowering stand-in (STF nettle group); real Chandigarh roadside flowering shrubs (e.g. bougainvillea, tecoma) are requested"
+  },
+  {
+   "id": "TR_GROVE",
+   "class": "tree",
+   "zones": [
+    "park",
+    "roadside",
+    "far"
+   ],
+   "band_m": [
+    14.0,
+    300.0
+   ],
+   "meshes": [
+    "STF_green_tree01",
+    "STF_green_tree02"
+   ],
+   "density_per_m2": 0.0022,
+   "clearance_m": 3.0,
+   "min_spacing_m": 7.0,
+   "scale_xy": [
+    0.9,
+    1.25
+   ],
+   "scale_z": [
+    0.9,
+    1.3
+   ],
+   "target_height_m": [
+    7.0,
+    12.0
+   ],
+   "cluster": {
+    "wavelength_m": 40.0,
+    "strength": 0.8
+   },
+   "colour": "native",
+   "cull_cm": [
+    0,
+    150000
+   ],
+   "shadow": true
+  }
+ ],
+ "avenue_trees": {
+  "source": "V4 roadside.json avenue_trees anchors (verge centre, 9 m spacing, deterministic skip 8 %)",
+  "meshes": [
+   "STF_green_tree01",
+   "STF_green_tree02"
+  ],
+  "target_height_m": [
+   8.0,
+   11.0
+  ],
+  "clearance_from_paved_m": 1.2,
+  "cull_cm": [
+   0,
+   150000
+  ],
+  "shadow": true,
+  "species_note": "PLACEHOLDER_SPECIES: Purv Marg avenue species not verified (neem/arjun/jamun/gulmohar are plausible for Chandigarh V2 roads; requested)"
+ },
+ "median": {
+  "hedge": {
+   "core_height_m": 0.85,
+   "width_m": 1.1,
+   "shell_mesh": "STF_bush01",
+   "shell_spacing_m": 0.55,
+   "shell_scale_xy": [
+    0.95,
+    1.15
+   ],
+   "shell_scale_z": [
+    0.62,
+    0.72
+   ],
+   "gap_at_lamp_m": 1.2,
+   "end_sightline_setback_m": 12.0,
+   "core_material_tint": [
+    0.42,
+    0.55,
+    0.26
+   ],
+   "why": "continuous trimmed hedge: a box core (no see-through) wrapped by flattened real-foliage shell instances; stops 12 m before window ends for junction sightlines; gaps at lamp bases"
+  },
+  "side_cover": [
+   "GR_MAINTAINED",
+   "GC_LOW_CLOVER",
+   "GC_BROADLEAF_WEEDS"
+  ],
+  "flowering_groups": {
+   "every_m": 36.0,
+   "phase_m": 7.0,
+   "count": 2,
+   "mesh": "STF_NettleGroup01",
+   "scale": [
+    0.55,
+    0.7
+   ]
+  }
+ },
+ "asset_library": {
+  "PN_grass_01_01_01": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_01_01",
+   "size_m": [
+    0.771,
+    0.707,
+    0.424
+   ],
+   "tris": 86,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_01_01_03": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_01_03",
+   "size_m": [
+    0.709,
+    0.707,
+    0.417
+   ],
+   "tris": 59,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_01_02_01": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_02_01",
+   "size_m": [
+    0.561,
+    0.569,
+    0.617
+   ],
+   "tris": 32,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_01_02_03": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_02_03",
+   "size_m": [
+    0.594,
+    0.581,
+    0.617
+   ],
+   "tris": 46,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_01_03_01": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_03_01",
+   "size_m": [
+    0.672,
+    0.639,
+    0.811
+   ],
+   "tris": 36,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_01_03_03": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_03_03",
+   "size_m": [
+    0.747,
+    0.74,
+    0.82
+   ],
+   "tris": 50,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_02_01_01": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_01",
+   "size_m": [
+    0.493,
+    0.507,
+    0.443
+   ],
+   "tris": 149,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_02_01_02": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_02",
+   "size_m": [
+    0.581,
+    0.613,
+    0.448
+   ],
+   "tris": 215,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_02_01_03": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_03",
+   "size_m": [
+    0.467,
+    0.507,
+    0.441
+   ],
+   "tris": 123,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_02_01_04": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_04",
+   "size_m": [
+    0.663,
+    0.63,
+    0.452
+   ],
+   "tris": 228,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_02_02_01": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_01",
+   "size_m": [
+    0.493,
+    0.535,
+    0.58
+   ],
+   "tris": 124,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_02_02_02": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_02",
+   "size_m": [
+    0.662,
+    0.659,
+    0.609
+   ],
+   "tris": 200,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_02_02_03": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_03",
+   "size_m": [
+    0.48,
+    0.526,
+    0.58
+   ],
+   "tris": 140,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_02_02_04": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_04",
+   "size_m": [
+    0.662,
+    0.674,
+    0.609
+   ],
+   "tris": 245,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_grass_02_03_01": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_03_01",
+   "size_m": [
+    0.492,
+    0.648,
+    0.772
+   ],
+   "tris": 120,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_flower_04_01": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_04_01",
+   "size_m": [
+    0.1,
+    0.125,
+    0.335
+   ],
+   "tris": 18,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_flower_04_02": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_04_02",
+   "size_m": [
+    0.25,
+    0.196,
+    0.335
+   ],
+   "tris": 54,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_flower_06_01": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_06_01",
+   "size_m": [
+    0.275,
+    0.18,
+    0.477
+   ],
+   "tris": 18,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "PN_flower_06_02": {
+   "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_06_02",
+   "size_m": [
+    0.464,
+    0.394,
+    0.478
+   ],
+   "tris": 42,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage"
+   ]
+  },
+  "STF_GrassGroup01": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup01",
+   "size_m": [
+    0.416,
+    0.412,
+    0.336
+   ],
+   "tris": 365,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_grass"
+   ]
+  },
+  "STF_GrassGroup02": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup02",
+   "size_m": [
+    0.346,
+    0.255,
+    0.316
+   ],
+   "tris": 274,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_grass"
+   ]
+  },
+  "STF_GrassGroup03": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup03",
+   "size_m": [
+    0.435,
+    0.394,
+    0.865
+   ],
+   "tris": 152,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_highgrass"
+   ]
+  },
+  "STF_PlantGroup01": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_PlantGroup01",
+   "size_m": [
+    0.627,
+    0.63,
+    0.274
+   ],
+   "tris": 143,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants"
+   ]
+  },
+  "STF_LargePlant": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_LargePlant",
+   "size_m": [
+    0.276,
+    0.239,
+    0.602
+   ],
+   "tris": 27,
+   "lods": 2,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants"
+   ]
+  },
+  "STF_clover01": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover01",
+   "size_m": [
+    1.091,
+    0.941,
+    0.034
+   ],
+   "tris": 84,
+   "lods": 1,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/MI_clover_mat_Inst"
+   ]
+  },
+  "STF_clover02": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover02",
+   "size_m": [
+    0.394,
+    0.433,
+    0.015
+   ],
+   "tris": 72,
+   "lods": 1,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/MI_clover_mat_Inst"
+   ]
+  },
+  "STF_clover03": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover03",
+   "size_m": [
+    0.568,
+    0.337,
+    0.018
+   ],
+   "tris": 79,
+   "lods": 1,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/MI_clover_mat_Inst"
+   ]
+  },
+  "STF_grass_bush01": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush01_lod00",
+   "size_m": [
+    1.186,
+    1.23,
+    0.975
+   ],
+   "tris": 1398,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/M_grass_bush_billboard_main_mat_master_inst",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/MI_grass_bush_mat_Inst"
+   ]
+  },
+  "STF_grass_bush02": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush02_lod00",
+   "size_m": [
+    1.331,
+    1.396,
+    0.995
+   ],
+   "tris": 1965,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/M_grass_bush_billboard_main_mat_master_inst_Inst1",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/MI_grass_bush_mat_Inst"
+   ]
+  },
+  "STF_grass_bush03": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush03_lod00",
+   "size_m": [
+    1.22,
+    1.15,
+    0.996
+   ],
+   "tris": 2040,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/M_grass_bush_billboard_main_mat_master_inst_Inst2",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/MI_grass_bush_mat_Inst"
+   ]
+  },
+  "STF_grass_bush04": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush04_lod00",
+   "size_m": [
+    1.588,
+    1.136,
+    0.973
+   ],
+   "tris": 1900,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/M_grass_bush_billboard_main_mat_master_inst_Inst3",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/MI_grass_bush_mat_Inst"
+   ]
+  },
+  "STF_bush01": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/SM_bush01",
+   "size_m": [
+    0.966,
+    1.066,
+    1.242
+   ],
+   "tris": 4293,
+   "lods": 3,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_lod03_Inst",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_bark_material_master_lod00_Inst",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_leafs_material_master_lod00_Inst",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_bark_material_master_lod01_Inst",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_leafs_material_master_lod01_Inst"
+   ]
+  },
+  "STF_WeathGroup01": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_WeathGroup01",
+   "size_m": [
+    1.132,
+    1.177,
+    1.165
+   ],
+   "tris": 1002,
+   "lods": 3,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants"
+   ]
+  },
+  "STF_WeathGroup02": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_WeathGroup02",
+   "size_m": [
+    0.75,
+    0.822,
+    1.237
+   ],
+   "tris": 488,
+   "lods": 3,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants"
+   ]
+  },
+  "STF_NettleGroup01": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/SM_NettleGroup01",
+   "size_m": [
+    1.16,
+    1.032,
+    1.208
+   ],
+   "tris": 579,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/M_Nettle_Master_lod03_Inst_Group01",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/MI_nessel_leafs_master_Inst"
+   ]
+  },
+  "STF_NettleGroup02": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/SM_NettleGroup02",
+   "size_m": [
+    1.074,
+    1.292,
+    1.393
+   ],
+   "tris": 1012,
+   "lods": 4,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/M_Nettle_Master_lod03_Inst_Group02",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/MI_nessel_leafs_master_Inst"
+   ]
+  },
+  "STF_green_tree01": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree01/SM_green-tree01",
+   "size_m": [
+    7.648,
+    8.786,
+    7.448
+   ],
+   "tris": 15872,
+   "lods": 5,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree01/MI_dead-tree-lod3_master_Inst_Inst",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree01/MI_tree_dead_bark_master_Inst_lod00",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree01/MI_dead-tree-leafs_master_Inst_Inst"
+   ]
+  },
+  "STF_green_tree02": {
+   "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree02/SM_green-tree02",
+   "size_m": [
+    7.334,
+    7.928,
+    9.058
+   ],
+   "tris": 20977,
+   "lods": 5,
+   "nanite": false,
+   "materials": [
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree02/MI_tree_dead_bark_master_Inst_lod00",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree02/MI_dead-tree-leafs_master_Inst_Inst",
+    "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree02/MI_dead-tree-lod3_master_Inst_Inst"
+   ]
+  },
+  "EP1_Oak": {
+   "path": "/Game/EnvironmentPack1/Meshes/Props/SM_Oaktree",
+   "extra_paths": [
+    "/Game/EnvironmentPack1/Meshes/Props/SM_OaktreeCanopy"
+   ],
+   "size_m": [
+    11.813,
+    9.066,
+    9.555
+   ],
+   "tris": 2498,
+   "lods": 1,
+   "note": "trunk + separate canopy mesh placed with the same transform; single LOD (cost noted in the performance report)",
+   "nanite": false,
+   "materials": [
+    "/Game/EnvironmentPack1/Materials/M_OakTree"
+   ],
+   "status": "REJECTED in M3.7 calibration: canopy material is emissive (glows at night), single LOD"
+  },
+  "AB_Weeds_05": {
+   "path": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_05",
+   "size_m": [
+    0.114,
+    0.082,
+    0.136
+   ],
+   "tris": 542,
+   "lods": 1,
+   "nanite": false,
+   "materials": [
+    "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb",
+    "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb_Billboard"
+   ]
+  }
+ },
+ "changelog": [
+  {
+   "version": "1.1.0",
+   "change": "slice review: oak removed (emissive canopy), hedge core tint brightened"
+  }
+ ]
+}

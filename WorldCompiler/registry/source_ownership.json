@@ -1,0 +1,116 @@
+{
+  "schema": "tricity-source-ownership-v1",
+  "updated_utc": "2026-11-26T09:05:00Z",
+  "approval_rule": "Ownership transfer or any edit to another owner's protected paths requires explicit user approval recorded here (approvals[]). Agents must check the matching D:/uegame/locks/<area>.lock and verify file SHA-256 before overwriting a previously inspected file; on mismatch, stop and report.",
+  "lock_dir": "D:/uegame/locks",
+  "unreal_execution_lock": "D:/uegame/UNREAL_EXCLUSIVE.lock (separate: Unreal process exclusivity, see D:/uegame/UNREAL_LOCK_PROTOCOL.md)",
+  "areas": [
+    {
+      "area": "portal_engine",
+      "owner": "claude-ows",
+      "lock": "D:/uegame/locks/portal_engine.lock",
+      "protected_paths": [
+        "source/amityhorror/TricityPortal.h",
+        "source/amityhorror/TricityPortal.cpp"
+      ],
+      "shared_interfaces": [
+        "UTricityPortalSubsystem (FindEntrance, FindExteriorSource, GetAll*, GetPrimaryTrafficDriver, occupancy API) - consumed by TricityDriveTest.cpp",
+        "ATricityPortalWindow / ATricityPortalEntrance / ATricityExteriorStreamingSource UPROPERTYs - set by WorldCompiler/ows_arch/g1_lab_ue.py",
+        "registry/portals/<BuildingId>.json (portal registry schema tricity-portal-building-v1)"
+      ],
+      "modification_permissions": "owner only; others may read and call the public API; changes to shared interfaces need the owner + user",
+      "active_milestone": "V4.1 G1 portal recovery + round trip",
+      "last_modification": {
+        "by": "claude-ows",
+        "utc": "2026-11-26T08:55:00Z",
+        "what": "merged runtime-verified window fallbacks (bounds-probe shell, near-plane clip, RT diagnostics) into the 14:09 hardened runtime",
+        "sha256_h": "84d47391f03b7a7bbc41ffcc55e281a581bec4b412c8f61e1ca390fe5300f3fd",
+        "sha256_cpp": "cc348e2b47c9502bec6d218411efb65924e91d811365e4db2d62d6c8ac9114d8"
+      }
+    },
+    {
+      "area": "interior_streaming",
+      "owner": "claude-ows",
+      "lock": "D:/uegame/locks/interior_streaming.lock",
+      "protected_paths": [
+        "source/amityhorror/TricityBuildingInterior.h",
+        "source/amityhorror/TricityBuildingInterior.cpp"
+      ],
+      "shared_interfaces": [
+        "ATricityBuildingInterior state machine + FTricityInteriorPolicy (registry/streaming/interior_policy_v1.json)"
+      ],
+      "modification_permissions": "owner only",
+      "active_milestone": "V4.1 G1 portal recovery",
+      "last_modification": {
+        "by": "other agent (Antigravity, before ownership grant)",
+        "utc": "2026-11-26T08:36:59Z",
+        "sha256_h": "473e6f747ba5dd124074a68e4a9a75c90aaa2c7b15ce66902fdbfc71712c92a9",
+        "sha256_cpp": "bd7d645402c49a10452efbd834243709f0f7735cb4c3e1f5ee36490c03b663ac"
+      }
+    },
+    {
+      "area": "building_generator",
+      "owner": "unassigned (claude-ows for PG/G1 lab scripts until reassigned)",
+      "lock": "D:/uegame/locks/building_generator.lock",
+      "protected_paths": [
+        "WorldCompiler/ows_arch/arch_kit.py",
+        "WorldCompiler/ows_arch/g1_lab_ue.py",
+        "WorldCompiler/ows_arch/ows_batch_ue.py"
+      ],
+      "modification_permissions": "coordinate via the user",
+      "note": "g1_lab_ue.py was edited by another agent at ~14:13 IST 2026-11-26 (persistent traffic driver, ExteriorBuildingActor link)."
+    },
+    {
+      "area": "road_engine",
+      "owner": "antigravity",
+      "lock": "D:/uegame/locks/road_engine.lock",
+      "protected_paths": [
+        "WorldCompiler/refkit_road_factory.py",
+        "WorldCompiler/tricity/road_geometry.py"
+      ],
+      "modification_permissions": "Antigravity; claude-ows must not modify"
+    },
+    {
+      "area": "vehicle_engine",
+      "owner": "antigravity",
+      "lock": "D:/uegame/locks/vehicle_engine.lock",
+      "protected_paths": [
+        "source/amityhorror/TricityVehicleEnterExit.*",
+        "Plugins/Tricity*"
+      ],
+      "shared_interfaces": [
+        "source/amityhorror/TricityDriveTest.* is co-edited: targeted edits only, announce in change_registry"
+      ],
+      "modification_permissions": "Antigravity; claude-ows must not modify"
+    },
+    {
+      "area": "corridor_m35",
+      "owner": "claude-ows",
+      "lock": "D:/uegame/locks/corridor_m35.lock",
+      "protected_paths": [
+        "WorldCompiler/m35/",
+        "Content/Tricity_UT/Gameplay/",
+        "WorldCompiler/setup_corridor_82a_sukhna_ue.py",
+        "WorldCompiler/convert_corridor_wp.ps1",
+        "WorldCompiler/run_m35_corridor_drive_and_video.py"
+      ],
+      "modification_permissions": "claude-ows; Antigravity's corridor scripts kept as read-only reference (copied into WorldCompiler/m35/)",
+      "active_milestone": "M35 minimum viable connected open world + packaged game"
+    }
+  ],
+  "approvals": [
+    {
+      "utc": "2026-11-26T08:50:00Z",
+      "by": "user",
+      "text": "APPROVED - Portal Engine Conflict Recovery and Exclusive Ownership: claude-ows is exclusive owner of the interior streaming and portal engine; Antigravity must not modify TricityPortal.h/.cpp or TricityBuildingInterior.h/.cpp without explicit coordinated approval."
+    },
+    {
+      "utc": "2026-11-26T10:05:00Z",
+      "by": "user",
+      "text": "you build the corridor, continue M35"
+    }
+  ],
+  "open_decisions": [
+    "Config/DefaultEngine.ini r.AllowGlobalClipPlane=True was set by another agent at 14:13 IST (project-wide shader permutation change). Pending user decision: keep (option B) or revert (option A only)."
+  ]
+}

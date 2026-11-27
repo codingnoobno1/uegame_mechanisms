@@ -1,0 +1,1561 @@
+{
+ "schema": "exp01-import-report-v1",
+ "textures": 550,
+ "material_instances": 157,
+ "masters": [
+  "/Game/Tricity_UT/Shared/SectorKit/Materials/M_SK_Surface.M_SK_Surface",
+  "/Game/Tricity_UT/Shared/SectorKit/Materials/M_SK_FacadeCard.M_SK_FacadeCard",
+  "/Game/Tricity_UT/Shared/SectorKit/Materials/M_SK_SignAtlas.M_SK_SignAtlas",
+  "/Game/Tricity_UT/Shared/SectorKit/Materials/M_SK_Masked.M_SK_Masked",
+  "/Game/Tricity_UT/Shared/SectorKit/Materials/M_SK_Decal.M_SK_Decal",
+  "/Game/Tricity_UT/Shared/SectorKit/Materials/M_SK_MaskedSimple.M_SK_MaskedSimple"
+ ],
+ "batches": {
+  "exp01_m01_essential_materials": {
+   "mat_brick_aged_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_aged_v01/MI_mat_brick_aged_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_aged_v01/T_mat_brick_aged_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_aged_v01/T_mat_brick_aged_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_aged_v01/T_mat_brick_aged_v01_orm"
+    }
+   },
+   "mat_brick_stained_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_stained_v01/MI_mat_brick_stained_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_stained_v01/T_mat_brick_stained_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_stained_v01/T_mat_brick_stained_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_stained_v01/T_mat_brick_stained_v01_orm"
+    }
+   },
+   "mat_concrete_structural_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_concrete_structural_v01/MI_mat_concrete_structural_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_concrete_structural_v01/T_mat_concrete_structural_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_concrete_structural_v01/T_mat_concrete_structural_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_concrete_structural_v01/T_mat_concrete_structural_v01_orm"
+    }
+   },
+   "mat_plaster_cream_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_plaster_cream_v01/MI_mat_plaster_cream_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_plaster_cream_v01/T_mat_plaster_cream_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_plaster_cream_v01/T_mat_plaster_cream_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_plaster_cream_v01/T_mat_plaster_cream_v01_orm"
+    }
+   },
+   "mat_shutter_metal_weathered_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_shutter_metal_weathered_v01/MI_mat_shutter_metal_weathered_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_shutter_metal_weathered_v01/T_mat_shutter_metal_weathered_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_shutter_metal_weathered_v01/T_mat_shutter_metal_weathered_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_shutter_metal_weathered_v01/T_mat_shutter_metal_weathered_v01_orm"
+    }
+   },
+   "mat_alu_frame_dark_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_alu_frame_dark_v01/MI_mat_alu_frame_dark_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_alu_frame_dark_v01/T_mat_alu_frame_dark_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_alu_frame_dark_v01/T_mat_alu_frame_dark_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_alu_frame_dark_v01/T_mat_alu_frame_dark_v01_orm"
+    }
+   },
+   "mat_pavement_tiles_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_pavement_tiles_v01/MI_mat_pavement_tiles_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_pavement_tiles_v01/T_mat_pavement_tiles_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_pavement_tiles_v01/T_mat_pavement_tiles_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_pavement_tiles_v01/T_mat_pavement_tiles_v01_orm"
+    }
+   },
+   "mat_kerb_concrete_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_concrete_v01/MI_mat_kerb_concrete_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_concrete_v01/T_mat_kerb_concrete_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_concrete_v01/T_mat_kerb_concrete_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_concrete_v01/T_mat_kerb_concrete_v01_orm"
+    }
+   }
+  },
+  "exp01_m01_exterior_extended": {
+   "mat_brick_painted_faded_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_painted_faded_v01/MI_mat_brick_painted_faded_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_painted_faded_v01/T_mat_brick_painted_faded_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_painted_faded_v01/T_mat_brick_painted_faded_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_painted_faded_v01/T_mat_brick_painted_faded_v01_orm"
+    }
+   },
+   "mat_plaster_offwhite_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_plaster_offwhite_v01/MI_mat_plaster_offwhite_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_plaster_offwhite_v01/T_mat_plaster_offwhite_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_plaster_offwhite_v01/T_mat_plaster_offwhite_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_plaster_offwhite_v01/T_mat_plaster_offwhite_v01_orm"
+    }
+   },
+   "mat_render_grey_cement_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_render_grey_cement_v01/MI_mat_render_grey_cement_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_render_grey_cement_v01/T_mat_render_grey_cement_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_render_grey_cement_v01/T_mat_render_grey_cement_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_render_grey_cement_v01/T_mat_render_grey_cement_v01_orm"
+    }
+   },
+   "mat_metal_paint_weathered_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_metal_paint_weathered_v01/MI_mat_metal_paint_weathered_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_metal_paint_weathered_v01/T_mat_metal_paint_weathered_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_metal_paint_weathered_v01/T_mat_metal_paint_weathered_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_metal_paint_weathered_v01/T_mat_metal_paint_weathered_v01_orm"
+    }
+   },
+   "mat_facade_tile_cladding_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_facade_tile_cladding_v01/MI_mat_facade_tile_cladding_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_facade_tile_cladding_v01/T_mat_facade_tile_cladding_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_facade_tile_cladding_v01/T_mat_facade_tile_cladding_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_facade_tile_cladding_v01/T_mat_facade_tile_cladding_v01_orm"
+    }
+   },
+   "mat_concrete_parapet_aged_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_concrete_parapet_aged_v01/MI_mat_concrete_parapet_aged_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_concrete_parapet_aged_v01/T_mat_concrete_parapet_aged_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_concrete_parapet_aged_v01/T_mat_concrete_parapet_aged_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_concrete_parapet_aged_v01/T_mat_concrete_parapet_aged_v01_orm"
+    }
+   }
+  },
+  "exp01_m02_storefronts": {
+   "fac_shop_glass_electronics_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_glass_electronics_v01/MI_fac_shop_glass_electronics_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_glass_electronics_v01/T_fac_shop_glass_electronics_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_glass_electronics_v01/T_fac_shop_glass_electronics_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_glass_electronics_v01/T_fac_shop_glass_electronics_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_glass_electronics_v01/T_fac_shop_glass_electronics_v01_emissive"
+    }
+   },
+   "fac_shop_coaching_reception_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_coaching_reception_v01/MI_fac_shop_coaching_reception_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_coaching_reception_v01/T_fac_shop_coaching_reception_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_coaching_reception_v01/T_fac_shop_coaching_reception_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_coaching_reception_v01/T_fac_shop_coaching_reception_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_coaching_reception_v01/T_fac_shop_coaching_reception_v01_emissive"
+    }
+   },
+   "fac_shop_shutter_closed_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_shutter_closed_v01/MI_fac_shop_shutter_closed_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_shutter_closed_v01/T_fac_shop_shutter_closed_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_shutter_closed_v01/T_fac_shop_shutter_closed_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_shutter_closed_v01/T_fac_shop_shutter_closed_v01_orm"
+    }
+   },
+   "fac_shop_shutter_open_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_shutter_open_v01/MI_fac_shop_shutter_open_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_shutter_open_v01/T_fac_shop_shutter_open_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_shutter_open_v01/T_fac_shop_shutter_open_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_shutter_open_v01/T_fac_shop_shutter_open_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_shutter_open_v01/T_fac_shop_shutter_open_v01_emissive"
+    }
+   },
+   "fac_shop_aluminium_entrance_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_aluminium_entrance_v01/MI_fac_shop_aluminium_entrance_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_aluminium_entrance_v01/T_fac_shop_aluminium_entrance_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_aluminium_entrance_v01/T_fac_shop_aluminium_entrance_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_aluminium_entrance_v01/T_fac_shop_aluminium_entrance_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_aluminium_entrance_v01/T_fac_shop_aluminium_entrance_v01_emissive"
+    }
+   },
+   "fac_shop_clinic_entrance_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_clinic_entrance_v01/MI_fac_shop_clinic_entrance_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_clinic_entrance_v01/T_fac_shop_clinic_entrance_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_clinic_entrance_v01/T_fac_shop_clinic_entrance_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_clinic_entrance_v01/T_fac_shop_clinic_entrance_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_clinic_entrance_v01/T_fac_shop_clinic_entrance_v01_emissive"
+    }
+   },
+   "fac_shop_property_office_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_property_office_v01/MI_fac_shop_property_office_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_property_office_v01/T_fac_shop_property_office_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_property_office_v01/T_fac_shop_property_office_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_property_office_v01/T_fac_shop_property_office_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_property_office_v01/T_fac_shop_property_office_v01_emissive"
+    }
+   },
+   "fac_shop_narrow_repair_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_narrow_repair_v01/MI_fac_shop_narrow_repair_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_narrow_repair_v01/T_fac_shop_narrow_repair_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_narrow_repair_v01/T_fac_shop_narrow_repair_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_narrow_repair_v01/T_fac_shop_narrow_repair_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_shop_narrow_repair_v01/T_fac_shop_narrow_repair_v01_emissive"
+    }
+   }
+  },
+  "exp01_m03_standalone_props": {
+   "prop_window_alu_unit_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_window_alu_unit_v01/MI_prop_window_alu_unit_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_window_alu_unit_v01/T_prop_window_alu_unit_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_window_alu_unit_v01/T_prop_window_alu_unit_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_window_alu_unit_v01/T_prop_window_alu_unit_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_window_alu_unit_v01/T_prop_window_alu_unit_v01_emissive"
+    }
+   },
+   "prop_security_grill_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_security_grill_v01/MI_prop_security_grill_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_security_grill_v01/T_prop_security_grill_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_security_grill_v01/T_prop_security_grill_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_security_grill_v01/T_prop_security_grill_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_security_grill_v01/T_prop_security_grill_v01_orm"
+    }
+   },
+   "prop_ac_outdoor_unit_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_ac_outdoor_unit_v01/MI_prop_ac_outdoor_unit_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_ac_outdoor_unit_v01/T_prop_ac_outdoor_unit_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_ac_outdoor_unit_v01/T_prop_ac_outdoor_unit_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_ac_outdoor_unit_v01/T_prop_ac_outdoor_unit_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_ac_outdoor_unit_v01/T_prop_ac_outdoor_unit_v01_orm"
+    }
+   }
+  },
+  "exp01_m03_upper_facades": {
+   "fac_upper_alu_office_win_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_alu_office_win_v01/MI_fac_upper_alu_office_win_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_alu_office_win_v01/T_fac_upper_alu_office_win_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_alu_office_win_v01/T_fac_upper_alu_office_win_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_alu_office_win_v01/T_fac_upper_alu_office_win_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_alu_office_win_v01/T_fac_upper_alu_office_win_v01_emissive"
+    }
+   },
+   "fac_upper_rect_windows_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_rect_windows_v01/MI_fac_upper_rect_windows_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_rect_windows_v01/T_fac_upper_rect_windows_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_rect_windows_v01/T_fac_upper_rect_windows_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_rect_windows_v01/T_fac_upper_rect_windows_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_rect_windows_v01/T_fac_upper_rect_windows_v01_emissive"
+    }
+   },
+   "fac_upper_tinted_glass_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_tinted_glass_v01/MI_fac_upper_tinted_glass_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_tinted_glass_v01/T_fac_upper_tinted_glass_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_tinted_glass_v01/T_fac_upper_tinted_glass_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_tinted_glass_v01/T_fac_upper_tinted_glass_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_tinted_glass_v01/T_fac_upper_tinted_glass_v01_emissive"
+    }
+   },
+   "fac_upper_security_grills_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_security_grills_v01/MI_fac_upper_security_grills_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_security_grills_v01/T_fac_upper_security_grills_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_security_grills_v01/T_fac_upper_security_grills_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_security_grills_v01/T_fac_upper_security_grills_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_security_grills_v01/T_fac_upper_security_grills_v01_emissive"
+    }
+   },
+   "fac_upper_balcony_railing_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_balcony_railing_v01/MI_fac_upper_balcony_railing_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_balcony_railing_v01/T_fac_upper_balcony_railing_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_balcony_railing_v01/T_fac_upper_balcony_railing_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_balcony_railing_v01/T_fac_upper_balcony_railing_v01_orm"
+    }
+   },
+   "fac_upper_metal_sunshade_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_metal_sunshade_v01/MI_fac_upper_metal_sunshade_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_metal_sunshade_v01/T_fac_upper_metal_sunshade_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_metal_sunshade_v01/T_fac_upper_metal_sunshade_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_metal_sunshade_v01/T_fac_upper_metal_sunshade_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_metal_sunshade_v01/T_fac_upper_metal_sunshade_v01_emissive"
+    }
+   },
+   "fac_upper_ac_mount_bay_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_ac_mount_bay_v01/MI_fac_upper_ac_mount_bay_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_ac_mount_bay_v01/T_fac_upper_ac_mount_bay_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_ac_mount_bay_v01/T_fac_upper_ac_mount_bay_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_ac_mount_bay_v01/T_fac_upper_ac_mount_bay_v01_orm"
+    }
+   },
+   "fac_upper_staircase_wall_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_staircase_wall_v01/MI_fac_upper_staircase_wall_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_staircase_wall_v01/T_fac_upper_staircase_wall_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_staircase_wall_v01/T_fac_upper_staircase_wall_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_staircase_wall_v01/T_fac_upper_staircase_wall_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_upper_staircase_wall_v01/T_fac_upper_staircase_wall_v01_emissive"
+    }
+   }
+  },
+  "exp01_m04_signboards": {
+   "sgn_computer_tricity_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_tricity_v01/MI_sgn_computer_tricity_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_tricity_v01/T_sgn_computer_tricity_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_tricity_v01/T_sgn_computer_tricity_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_tricity_v01/T_sgn_computer_tricity_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_tricity_v01/T_sgn_computer_tricity_v01_emissive"
+    }
+   },
+   "sgn_computer_shivalik_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_shivalik_v01/MI_sgn_computer_shivalik_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_shivalik_v01/T_sgn_computer_shivalik_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_shivalik_v01/T_sgn_computer_shivalik_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_shivalik_v01/T_sgn_computer_shivalik_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_computer_shivalik_v01/T_sgn_computer_shivalik_v01_emissive"
+    }
+   },
+   "sgn_laptop_fixpoint_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_fixpoint_v01/MI_sgn_laptop_fixpoint_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_fixpoint_v01/T_sgn_laptop_fixpoint_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_fixpoint_v01/T_sgn_laptop_fixpoint_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_fixpoint_v01/T_sgn_laptop_fixpoint_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_fixpoint_v01/T_sgn_laptop_fixpoint_v01_emissive"
+    }
+   },
+   "sgn_laptop_sector_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_sector_v01/MI_sgn_laptop_sector_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_sector_v01/T_sgn_laptop_sector_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_sector_v01/T_sgn_laptop_sector_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_sector_v01/T_sgn_laptop_sector_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_laptop_sector_v01/T_sgn_laptop_sector_v01_emissive"
+    }
+   },
+   "sgn_electronics_satluj_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_satluj_v01/MI_sgn_electronics_satluj_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_satluj_v01/T_sgn_electronics_satluj_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_satluj_v01/T_sgn_electronics_satluj_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_satluj_v01/T_sgn_electronics_satluj_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_satluj_v01/T_sgn_electronics_satluj_v01_emissive"
+    }
+   },
+   "sgn_electronics_northstar_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_northstar_v01/MI_sgn_electronics_northstar_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_northstar_v01/T_sgn_electronics_northstar_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_northstar_v01/T_sgn_electronics_northstar_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_northstar_v01/T_sgn_electronics_northstar_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_electronics_northstar_v01/T_sgn_electronics_northstar_v01_emissive"
+    }
+   },
+   "sgn_coaching_northline_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_northline_v01/MI_sgn_coaching_northline_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_northline_v01/T_sgn_coaching_northline_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_northline_v01/T_sgn_coaching_northline_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_northline_v01/T_sgn_coaching_northline_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_northline_v01/T_sgn_coaching_northline_v01_emissive"
+    }
+   },
+   "sgn_coaching_merit_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_merit_v01/MI_sgn_coaching_merit_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_merit_v01/T_sgn_coaching_merit_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_merit_v01/T_sgn_coaching_merit_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_merit_v01/T_sgn_coaching_merit_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_coaching_merit_v01/T_sgn_coaching_merit_v01_emissive"
+    }
+   },
+   "sgn_tuition_quantum_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_quantum_v01/MI_sgn_tuition_quantum_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_quantum_v01/T_sgn_tuition_quantum_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_quantum_v01/T_sgn_tuition_quantum_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_quantum_v01/T_sgn_tuition_quantum_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_quantum_v01/T_sgn_tuition_quantum_v01_emissive"
+    }
+   },
+   "sgn_tuition_catalyst_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_catalyst_v01/MI_sgn_tuition_catalyst_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_catalyst_v01/T_sgn_tuition_catalyst_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_catalyst_v01/T_sgn_tuition_catalyst_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_catalyst_v01/T_sgn_tuition_catalyst_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tuition_catalyst_v01/T_sgn_tuition_catalyst_v01_emissive"
+    }
+   },
+   "sgn_property_sector_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_sector_v01/MI_sgn_property_sector_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_sector_v01/T_sgn_property_sector_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_sector_v01/T_sgn_property_sector_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_sector_v01/T_sgn_property_sector_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_sector_v01/T_sgn_property_sector_v01_emissive"
+    }
+   },
+   "sgn_property_doaba_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_doaba_v01/MI_sgn_property_doaba_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_doaba_v01/T_sgn_property_doaba_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_doaba_v01/T_sgn_property_doaba_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_doaba_v01/T_sgn_property_doaba_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_property_doaba_v01/T_sgn_property_doaba_v01_emissive"
+    }
+   },
+   "sgn_clinic_citycare_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_citycare_v01/MI_sgn_clinic_citycare_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_citycare_v01/T_sgn_clinic_citycare_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_citycare_v01/T_sgn_clinic_citycare_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_citycare_v01/T_sgn_clinic_citycare_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_citycare_v01/T_sgn_clinic_citycare_v01_emissive"
+    }
+   },
+   "sgn_clinic_sukhminder_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_sukhminder_v01/MI_sgn_clinic_sukhminder_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_sukhminder_v01/T_sgn_clinic_sukhminder_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_sukhminder_v01/T_sgn_clinic_sukhminder_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_sukhminder_v01/T_sgn_clinic_sukhminder_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_clinic_sukhminder_v01/T_sgn_clinic_sukhminder_v01_emissive"
+    }
+   },
+   "sgn_diag_citycare_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_citycare_v01/MI_sgn_diag_citycare_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_citycare_v01/T_sgn_diag_citycare_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_citycare_v01/T_sgn_diag_citycare_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_citycare_v01/T_sgn_diag_citycare_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_citycare_v01/T_sgn_diag_citycare_v01_emissive"
+    }
+   },
+   "sgn_diag_tricitylabs_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_tricitylabs_v01/MI_sgn_diag_tricitylabs_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_tricitylabs_v01/T_sgn_diag_tricitylabs_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_tricitylabs_v01/T_sgn_diag_tricitylabs_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_tricitylabs_v01/T_sgn_diag_tricitylabs_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_diag_tricitylabs_v01/T_sgn_diag_tricitylabs_v01_emissive"
+    }
+   },
+   "sgn_visa_horizon_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_horizon_v01/MI_sgn_visa_horizon_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_horizon_v01/T_sgn_visa_horizon_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_horizon_v01/T_sgn_visa_horizon_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_horizon_v01/T_sgn_visa_horizon_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_horizon_v01/T_sgn_visa_horizon_v01_emissive"
+    }
+   },
+   "sgn_visa_mapleway_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_mapleway_v01/MI_sgn_visa_mapleway_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_mapleway_v01/T_sgn_visa_mapleway_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_mapleway_v01/T_sgn_visa_mapleway_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_mapleway_v01/T_sgn_visa_mapleway_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_visa_mapleway_v01/T_sgn_visa_mapleway_v01_emissive"
+    }
+   },
+   "sgn_mobile_punjabcare_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_punjabcare_v01/MI_sgn_mobile_punjabcare_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_punjabcare_v01/T_sgn_mobile_punjabcare_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_punjabcare_v01/T_sgn_mobile_punjabcare_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_punjabcare_v01/T_sgn_mobile_punjabcare_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_punjabcare_v01/T_sgn_mobile_punjabcare_v01_emissive"
+    }
+   },
+   "sgn_mobile_quickcell_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_quickcell_v01/MI_sgn_mobile_quickcell_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_quickcell_v01/T_sgn_mobile_quickcell_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_quickcell_v01/T_sgn_mobile_quickcell_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_quickcell_v01/T_sgn_mobile_quickcell_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_mobile_quickcell_v01/T_sgn_mobile_quickcell_v01_emissive"
+    }
+   },
+   "sgn_xerox_sector_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_sector_v01/MI_sgn_xerox_sector_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_sector_v01/T_sgn_xerox_sector_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_sector_v01/T_sgn_xerox_sector_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_sector_v01/T_sgn_xerox_sector_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_sector_v01/T_sgn_xerox_sector_v01_emissive"
+    }
+   },
+   "sgn_xerox_campus_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_campus_v01/MI_sgn_xerox_campus_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_campus_v01/T_sgn_xerox_campus_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_campus_v01/T_sgn_xerox_campus_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_campus_v01/T_sgn_xerox_campus_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_xerox_campus_v01/T_sgn_xerox_campus_v01_emissive"
+    }
+   },
+   "sgn_stationery_vidya_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_vidya_v01/MI_sgn_stationery_vidya_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_vidya_v01/T_sgn_stationery_vidya_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_vidya_v01/T_sgn_stationery_vidya_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_vidya_v01/T_sgn_stationery_vidya_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_vidya_v01/T_sgn_stationery_vidya_v01_emissive"
+    }
+   },
+   "sgn_stationery_modern_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_modern_v01/MI_sgn_stationery_modern_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_modern_v01/T_sgn_stationery_modern_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_modern_v01/T_sgn_stationery_modern_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_modern_v01/T_sgn_stationery_modern_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_stationery_modern_v01/T_sgn_stationery_modern_v01_emissive"
+    }
+   },
+   "sgn_cafe_chaihouse_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_chaihouse_v01/MI_sgn_cafe_chaihouse_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_chaihouse_v01/T_sgn_cafe_chaihouse_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_chaihouse_v01/T_sgn_cafe_chaihouse_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_chaihouse_v01/T_sgn_cafe_chaihouse_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_chaihouse_v01/T_sgn_cafe_chaihouse_v01_emissive"
+    }
+   },
+   "sgn_cafe_rosewood_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_rosewood_v01/MI_sgn_cafe_rosewood_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_rosewood_v01/T_sgn_cafe_rosewood_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_rosewood_v01/T_sgn_cafe_rosewood_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_rosewood_v01/T_sgn_cafe_rosewood_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_cafe_rosewood_v01/T_sgn_cafe_rosewood_v01_emissive"
+    }
+   },
+   "sgn_bank_northindia_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_northindia_v01/MI_sgn_bank_northindia_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_northindia_v01/T_sgn_bank_northindia_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_northindia_v01/T_sgn_bank_northindia_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_northindia_v01/T_sgn_bank_northindia_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_northindia_v01/T_sgn_bank_northindia_v01_emissive"
+    }
+   },
+   "sgn_bank_tricityfin_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_tricityfin_v01/MI_sgn_bank_tricityfin_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_tricityfin_v01/T_sgn_bank_tricityfin_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_tricityfin_v01/T_sgn_bank_tricityfin_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_tricityfin_v01/T_sgn_bank_tricityfin_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_bank_tricityfin_v01/T_sgn_bank_tricityfin_v01_emissive"
+    }
+   },
+   "sgn_hardware_shivalik_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_shivalik_v01/MI_sgn_hardware_shivalik_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_shivalik_v01/T_sgn_hardware_shivalik_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_shivalik_v01/T_sgn_hardware_shivalik_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_shivalik_v01/T_sgn_hardware_shivalik_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_shivalik_v01/T_sgn_hardware_shivalik_v01_emissive"
+    }
+   },
+   "sgn_hardware_khalsa_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_khalsa_v01/MI_sgn_hardware_khalsa_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_khalsa_v01/T_sgn_hardware_khalsa_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_khalsa_v01/T_sgn_hardware_khalsa_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_khalsa_v01/T_sgn_hardware_khalsa_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_hardware_khalsa_v01/T_sgn_hardware_khalsa_v01_emissive"
+    }
+   },
+   "sgn_tricity_market_atlas_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tricity_market_atlas_v01/MI_sgn_tricity_market_atlas_v01",
+    "parent": "M_SK_SignAtlas",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tricity_market_atlas_v01/T_sgn_tricity_market_atlas_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tricity_market_atlas_v01/T_sgn_tricity_market_atlas_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tricity_market_atlas_v01/T_sgn_tricity_market_atlas_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/signboard/sgn_tricity_market_atlas_v01/T_sgn_tricity_market_atlas_v01_emissive"
+    }
+   }
+  },
+  "exp01_m05_weathering_decals": {
+   "mat_decal_dust_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_dust_v01/MI_mat_decal_dust_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_dust_v01/T_mat_decal_dust_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_dust_v01/T_mat_decal_dust_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_dust_v01/T_mat_decal_dust_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_dust_v01/T_mat_decal_dust_v01_orm"
+    }
+   },
+   "mat_decal_water_streaks_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_water_streaks_v01/MI_mat_decal_water_streaks_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_water_streaks_v01/T_mat_decal_water_streaks_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_water_streaks_v01/T_mat_decal_water_streaks_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_water_streaks_v01/T_mat_decal_water_streaks_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_water_streaks_v01/T_mat_decal_water_streaks_v01_orm"
+    }
+   },
+   "mat_decal_patchy_repaint_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_patchy_repaint_v01/MI_mat_decal_patchy_repaint_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_patchy_repaint_v01/T_mat_decal_patchy_repaint_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_patchy_repaint_v01/T_mat_decal_patchy_repaint_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_patchy_repaint_v01/T_mat_decal_patchy_repaint_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_patchy_repaint_v01/T_mat_decal_patchy_repaint_v01_orm"
+    }
+   },
+   "mat_decal_rust_drip_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_rust_drip_v01/MI_mat_decal_rust_drip_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_rust_drip_v01/T_mat_decal_rust_drip_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_rust_drip_v01/T_mat_decal_rust_drip_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_rust_drip_v01/T_mat_decal_rust_drip_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_rust_drip_v01/T_mat_decal_rust_drip_v01_orm"
+    }
+   },
+   "mat_decal_faded_paint_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_faded_paint_v01/MI_mat_decal_faded_paint_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_faded_paint_v01/T_mat_decal_faded_paint_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_faded_paint_v01/T_mat_decal_faded_paint_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_faded_paint_v01/T_mat_decal_faded_paint_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_faded_paint_v01/T_mat_decal_faded_paint_v01_orm"
+    }
+   },
+   "mat_decal_sun_bleaching_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_sun_bleaching_v01/MI_mat_decal_sun_bleaching_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_sun_bleaching_v01/T_mat_decal_sun_bleaching_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_sun_bleaching_v01/T_mat_decal_sun_bleaching_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_sun_bleaching_v01/T_mat_decal_sun_bleaching_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_sun_bleaching_v01/T_mat_decal_sun_bleaching_v01_orm"
+    }
+   },
+   "mat_decal_lower_wall_grime_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_lower_wall_grime_v01/MI_mat_decal_lower_wall_grime_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_lower_wall_grime_v01/T_mat_decal_lower_wall_grime_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_lower_wall_grime_v01/T_mat_decal_lower_wall_grime_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_lower_wall_grime_v01/T_mat_decal_lower_wall_grime_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_lower_wall_grime_v01/T_mat_decal_lower_wall_grime_v01_orm"
+    }
+   },
+   "mat_decal_tyre_splash_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_tyre_splash_v01/MI_mat_decal_tyre_splash_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_tyre_splash_v01/T_mat_decal_tyre_splash_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_tyre_splash_v01/T_mat_decal_tyre_splash_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_tyre_splash_v01/T_mat_decal_tyre_splash_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_tyre_splash_v01/T_mat_decal_tyre_splash_v01_orm"
+    }
+   },
+   "mat_decal_minor_cracks_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_minor_cracks_v01/MI_mat_decal_minor_cracks_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_minor_cracks_v01/T_mat_decal_minor_cracks_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_minor_cracks_v01/T_mat_decal_minor_cracks_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_minor_cracks_v01/T_mat_decal_minor_cracks_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_minor_cracks_v01/T_mat_decal_minor_cracks_v01_orm"
+    }
+   },
+   "mat_decal_adhesive_marks_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_adhesive_marks_v01/MI_mat_decal_adhesive_marks_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_adhesive_marks_v01/T_mat_decal_adhesive_marks_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_adhesive_marks_v01/T_mat_decal_adhesive_marks_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_adhesive_marks_v01/T_mat_decal_adhesive_marks_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_decal_adhesive_marks_v01/T_mat_decal_adhesive_marks_v01_orm"
+    }
+   }
+  },
+  "exp01_m06_street_edge": {
+   "mat_footpath_concrete_worn_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_footpath_concrete_worn_v01/MI_mat_footpath_concrete_worn_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_footpath_concrete_worn_v01/T_mat_footpath_concrete_worn_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_footpath_concrete_worn_v01/T_mat_footpath_concrete_worn_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_footpath_concrete_worn_v01/T_mat_footpath_concrete_worn_v01_orm"
+    }
+   },
+   "mat_kerb_painted_chd_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_painted_chd_v01/MI_mat_kerb_painted_chd_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_painted_chd_v01/T_mat_kerb_painted_chd_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_painted_chd_v01/T_mat_kerb_painted_chd_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_kerb_painted_chd_v01/T_mat_kerb_painted_chd_v01_orm"
+    }
+   },
+   "mat_divider_concrete_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_divider_concrete_v01/MI_mat_divider_concrete_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_divider_concrete_v01/T_mat_divider_concrete_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_divider_concrete_v01/T_mat_divider_concrete_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_divider_concrete_v01/T_mat_divider_concrete_v01_orm"
+    }
+   },
+   "mat_roadside_dirt_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_roadside_dirt_v01/MI_mat_roadside_dirt_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_roadside_dirt_v01/T_mat_roadside_dirt_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_roadside_dirt_v01/T_mat_roadside_dirt_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_roadside_dirt_v01/T_mat_roadside_dirt_v01_orm"
+    }
+   },
+   "mat_utility_pole_base_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_utility_pole_base_v01/MI_mat_utility_pole_base_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_utility_pole_base_v01/T_mat_utility_pole_base_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_utility_pole_base_v01/T_mat_utility_pole_base_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_utility_pole_base_v01/T_mat_utility_pole_base_v01_orm"
+    }
+   },
+   "mat_drain_cover_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_drain_cover_v01/MI_mat_drain_cover_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_drain_cover_v01/T_mat_drain_cover_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_drain_cover_v01/T_mat_drain_cover_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_drain_cover_v01/T_mat_drain_cover_v01_orm"
+    }
+   },
+   "mat_parking_lines_decal_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_parking_lines_decal_v01/MI_mat_parking_lines_decal_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_parking_lines_decal_v01/T_mat_parking_lines_decal_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_parking_lines_decal_v01/T_mat_parking_lines_decal_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_parking_lines_decal_v01/T_mat_parking_lines_decal_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_parking_lines_decal_v01/T_mat_parking_lines_decal_v01_orm"
+    }
+   }
+  },
+  "exp01_s01_commercial_elevations": {
+   "elv_bld001_electronics_front_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_front_v01/MI_elv_bld001_electronics_front_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_front_v01/T_elv_bld001_electronics_front_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_front_v01/T_elv_bld001_electronics_front_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_front_v01/T_elv_bld001_electronics_front_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_front_v01/T_elv_bld001_electronics_front_v01_emissive"
+    }
+   },
+   "elv_bld001_electronics_left_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_left_v01/MI_elv_bld001_electronics_left_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_left_v01/T_elv_bld001_electronics_left_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_left_v01/T_elv_bld001_electronics_left_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_left_v01/T_elv_bld001_electronics_left_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_left_v01/T_elv_bld001_electronics_left_v01_emissive"
+    }
+   },
+   "elv_bld001_electronics_right_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_right_v01/MI_elv_bld001_electronics_right_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_right_v01/T_elv_bld001_electronics_right_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_right_v01/T_elv_bld001_electronics_right_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_right_v01/T_elv_bld001_electronics_right_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_right_v01/T_elv_bld001_electronics_right_v01_emissive"
+    }
+   },
+   "elv_bld001_electronics_rear_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_rear_v01/MI_elv_bld001_electronics_rear_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_rear_v01/T_elv_bld001_electronics_rear_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_rear_v01/T_elv_bld001_electronics_rear_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_rear_v01/T_elv_bld001_electronics_rear_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld001_electronics_rear_v01/T_elv_bld001_electronics_rear_v01_emissive"
+    }
+   },
+   "elv_bld002_coaching_front_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_front_v01/MI_elv_bld002_coaching_front_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_front_v01/T_elv_bld002_coaching_front_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_front_v01/T_elv_bld002_coaching_front_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_front_v01/T_elv_bld002_coaching_front_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_front_v01/T_elv_bld002_coaching_front_v01_emissive"
+    }
+   },
+   "elv_bld002_coaching_left_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_left_v01/MI_elv_bld002_coaching_left_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_left_v01/T_elv_bld002_coaching_left_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_left_v01/T_elv_bld002_coaching_left_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_left_v01/T_elv_bld002_coaching_left_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_left_v01/T_elv_bld002_coaching_left_v01_emissive"
+    }
+   },
+   "elv_bld002_coaching_right_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_right_v01/MI_elv_bld002_coaching_right_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_right_v01/T_elv_bld002_coaching_right_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_right_v01/T_elv_bld002_coaching_right_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_right_v01/T_elv_bld002_coaching_right_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_right_v01/T_elv_bld002_coaching_right_v01_emissive"
+    }
+   },
+   "elv_bld002_coaching_rear_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_rear_v01/MI_elv_bld002_coaching_rear_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_rear_v01/T_elv_bld002_coaching_rear_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_rear_v01/T_elv_bld002_coaching_rear_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_rear_v01/T_elv_bld002_coaching_rear_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld002_coaching_rear_v01/T_elv_bld002_coaching_rear_v01_emissive"
+    }
+   },
+   "elv_bld003_aged_market_front_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_front_v01/MI_elv_bld003_aged_market_front_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_front_v01/T_elv_bld003_aged_market_front_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_front_v01/T_elv_bld003_aged_market_front_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_front_v01/T_elv_bld003_aged_market_front_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_front_v01/T_elv_bld003_aged_market_front_v01_emissive"
+    }
+   },
+   "elv_bld003_aged_market_left_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_left_v01/MI_elv_bld003_aged_market_left_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_left_v01/T_elv_bld003_aged_market_left_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_left_v01/T_elv_bld003_aged_market_left_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_left_v01/T_elv_bld003_aged_market_left_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_left_v01/T_elv_bld003_aged_market_left_v01_emissive"
+    }
+   },
+   "elv_bld003_aged_market_right_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_right_v01/MI_elv_bld003_aged_market_right_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_right_v01/T_elv_bld003_aged_market_right_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_right_v01/T_elv_bld003_aged_market_right_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_right_v01/T_elv_bld003_aged_market_right_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_right_v01/T_elv_bld003_aged_market_right_v01_emissive"
+    }
+   },
+   "elv_bld003_aged_market_rear_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_rear_v01/MI_elv_bld003_aged_market_rear_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_rear_v01/T_elv_bld003_aged_market_rear_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_rear_v01/T_elv_bld003_aged_market_rear_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_rear_v01/T_elv_bld003_aged_market_rear_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld003_aged_market_rear_v01/T_elv_bld003_aged_market_rear_v01_emissive"
+    }
+   },
+   "elv_bld004_roundabout_corner_front_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_front_v01/MI_elv_bld004_roundabout_corner_front_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_front_v01/T_elv_bld004_roundabout_corner_front_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_front_v01/T_elv_bld004_roundabout_corner_front_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_front_v01/T_elv_bld004_roundabout_corner_front_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_front_v01/T_elv_bld004_roundabout_corner_front_v01_emissive"
+    }
+   },
+   "elv_bld004_roundabout_corner_left_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_left_v01/MI_elv_bld004_roundabout_corner_left_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_left_v01/T_elv_bld004_roundabout_corner_left_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_left_v01/T_elv_bld004_roundabout_corner_left_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_left_v01/T_elv_bld004_roundabout_corner_left_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_left_v01/T_elv_bld004_roundabout_corner_left_v01_emissive"
+    }
+   },
+   "elv_bld004_roundabout_corner_right_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_right_v01/MI_elv_bld004_roundabout_corner_right_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_right_v01/T_elv_bld004_roundabout_corner_right_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_right_v01/T_elv_bld004_roundabout_corner_right_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_right_v01/T_elv_bld004_roundabout_corner_right_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_right_v01/T_elv_bld004_roundabout_corner_right_v01_emissive"
+    }
+   },
+   "elv_bld004_roundabout_corner_rear_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_rear_v01/MI_elv_bld004_roundabout_corner_rear_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_rear_v01/T_elv_bld004_roundabout_corner_rear_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_rear_v01/T_elv_bld004_roundabout_corner_rear_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_rear_v01/T_elv_bld004_roundabout_corner_rear_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_bld004_roundabout_corner_rear_v01/T_elv_bld004_roundabout_corner_rear_v01_emissive"
+    }
+   }
+  },
+  "exp01_s02_residential_pilot": {
+   "elv_res_cream_balcony_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_cream_balcony_v01/MI_elv_res_cream_balcony_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_cream_balcony_v01/T_elv_res_cream_balcony_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_cream_balcony_v01/T_elv_res_cream_balcony_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_cream_balcony_v01/T_elv_res_cream_balcony_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_cream_balcony_v01/T_elv_res_cream_balcony_v01_emissive"
+    }
+   },
+   "elv_res_exposed_brick_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_exposed_brick_v01/MI_elv_res_exposed_brick_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_exposed_brick_v01/T_elv_res_exposed_brick_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_exposed_brick_v01/T_elv_res_exposed_brick_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_exposed_brick_v01/T_elv_res_exposed_brick_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_exposed_brick_v01/T_elv_res_exposed_brick_v01_emissive"
+    }
+   },
+   "elv_res_modern_white_grey_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_modern_white_grey_v01/MI_elv_res_modern_white_grey_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_modern_white_grey_v01/T_elv_res_modern_white_grey_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_modern_white_grey_v01/T_elv_res_modern_white_grey_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_modern_white_grey_v01/T_elv_res_modern_white_grey_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_modern_white_grey_v01/T_elv_res_modern_white_grey_v01_emissive"
+    }
+   },
+   "elv_res_pg_3storey_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_pg_3storey_v01/MI_elv_res_pg_3storey_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_pg_3storey_v01/T_elv_res_pg_3storey_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_pg_3storey_v01/T_elv_res_pg_3storey_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_pg_3storey_v01/T_elv_res_pg_3storey_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_pg_3storey_v01/T_elv_res_pg_3storey_v01_emissive"
+    }
+   }
+  },
+  "exp01_s02_residential_remaining": {
+   "elv_res_older_painted_concrete_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_older_painted_concrete_v01/MI_elv_res_older_painted_concrete_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_older_painted_concrete_v01/T_elv_res_older_painted_concrete_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_older_painted_concrete_v01/T_elv_res_older_painted_concrete_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_older_painted_concrete_v01/T_elv_res_older_painted_concrete_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_older_painted_concrete_v01/T_elv_res_older_painted_concrete_v01_emissive"
+    }
+   },
+   "elv_res_narrow_urban_gate_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_narrow_urban_gate_v01/MI_elv_res_narrow_urban_gate_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_narrow_urban_gate_v01/T_elv_res_narrow_urban_gate_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_narrow_urban_gate_v01/T_elv_res_narrow_urban_gate_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_narrow_urban_gate_v01/T_elv_res_narrow_urban_gate_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_narrow_urban_gate_v01/T_elv_res_narrow_urban_gate_v01_emissive"
+    }
+   },
+   "elv_res_wide_bungalow_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_wide_bungalow_v01/MI_elv_res_wide_bungalow_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_wide_bungalow_v01/T_elv_res_wide_bungalow_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_wide_bungalow_v01/T_elv_res_wide_bungalow_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_wide_bungalow_v01/T_elv_res_wide_bungalow_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_wide_bungalow_v01/T_elv_res_wide_bungalow_v01_emissive"
+    }
+   },
+   "elv_res_recessed_terrace_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_recessed_terrace_v01/MI_elv_res_recessed_terrace_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_recessed_terrace_v01/T_elv_res_recessed_terrace_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_recessed_terrace_v01/T_elv_res_recessed_terrace_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_recessed_terrace_v01/T_elv_res_recessed_terrace_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_recessed_terrace_v01/T_elv_res_recessed_terrace_v01_emissive"
+    }
+   },
+   "elv_res_concrete_jaali_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_concrete_jaali_v01/MI_elv_res_concrete_jaali_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_concrete_jaali_v01/T_elv_res_concrete_jaali_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_concrete_jaali_v01/T_elv_res_concrete_jaali_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_concrete_jaali_v01/T_elv_res_concrete_jaali_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_concrete_jaali_v01/T_elv_res_concrete_jaali_v01_emissive"
+    }
+   },
+   "elv_res_tiled_entrance_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_tiled_entrance_v01/MI_elv_res_tiled_entrance_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_tiled_entrance_v01/T_elv_res_tiled_entrance_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_tiled_entrance_v01/T_elv_res_tiled_entrance_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_tiled_entrance_v01/T_elv_res_tiled_entrance_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_tiled_entrance_v01/T_elv_res_tiled_entrance_v01_emissive"
+    }
+   },
+   "elv_res_corner_plot_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_corner_plot_v01/MI_elv_res_corner_plot_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_corner_plot_v01/T_elv_res_corner_plot_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_corner_plot_v01/T_elv_res_corner_plot_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_corner_plot_v01/T_elv_res_corner_plot_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_corner_plot_v01/T_elv_res_corner_plot_v01_emissive"
+    }
+   },
+   "elv_res_rooftop_mumty_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_rooftop_mumty_v01/MI_elv_res_rooftop_mumty_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_rooftop_mumty_v01/T_elv_res_rooftop_mumty_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_rooftop_mumty_v01/T_elv_res_rooftop_mumty_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_rooftop_mumty_v01/T_elv_res_rooftop_mumty_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/building_elevation/elv_res_rooftop_mumty_v01/T_elv_res_rooftop_mumty_v01_emissive"
+    }
+   }
+  },
+  "exp01_s03_residential_components": {
+   "prop_gate_ms_vertical_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_ms_vertical_v01/MI_prop_gate_ms_vertical_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_ms_vertical_v01/T_prop_gate_ms_vertical_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_ms_vertical_v01/T_prop_gate_ms_vertical_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_ms_vertical_v01/T_prop_gate_ms_vertical_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_ms_vertical_v01/T_prop_gate_ms_vertical_v01_orm"
+    }
+   },
+   "prop_gate_modern_slat_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_modern_slat_v01/MI_prop_gate_modern_slat_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_modern_slat_v01/T_prop_gate_modern_slat_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_modern_slat_v01/T_prop_gate_modern_slat_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_modern_slat_v01/T_prop_gate_modern_slat_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_modern_slat_v01/T_prop_gate_modern_slat_v01_orm"
+    }
+   },
+   "prop_gate_heritage_arch_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_heritage_arch_v01/MI_prop_gate_heritage_arch_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_heritage_arch_v01/T_prop_gate_heritage_arch_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_heritage_arch_v01/T_prop_gate_heritage_arch_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_heritage_arch_v01/T_prop_gate_heritage_arch_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_heritage_arch_v01/T_prop_gate_heritage_arch_v01_orm"
+    }
+   },
+   "prop_gate_perforated_steel_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_perforated_steel_v01/MI_prop_gate_perforated_steel_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_perforated_steel_v01/T_prop_gate_perforated_steel_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_perforated_steel_v01/T_prop_gate_perforated_steel_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_perforated_steel_v01/T_prop_gate_perforated_steel_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_gate_perforated_steel_v01/T_prop_gate_perforated_steel_v01_orm"
+    }
+   },
+   "prop_railing_ms_bars_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_ms_bars_v01/MI_prop_railing_ms_bars_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_ms_bars_v01/T_prop_railing_ms_bars_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_ms_bars_v01/T_prop_railing_ms_bars_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_ms_bars_v01/T_prop_railing_ms_bars_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_ms_bars_v01/T_prop_railing_ms_bars_v01_orm"
+    }
+   },
+   "prop_railing_glass_steel_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_glass_steel_v01/MI_prop_railing_glass_steel_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_glass_steel_v01/T_prop_railing_glass_steel_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_glass_steel_v01/T_prop_railing_glass_steel_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_glass_steel_v01/T_prop_railing_glass_steel_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_glass_steel_v01/T_prop_railing_glass_steel_v01_orm"
+    }
+   },
+   "prop_railing_geometric_iron_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_geometric_iron_v01/MI_prop_railing_geometric_iron_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_geometric_iron_v01/T_prop_railing_geometric_iron_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_geometric_iron_v01/T_prop_railing_geometric_iron_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_geometric_iron_v01/T_prop_railing_geometric_iron_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_railing_geometric_iron_v01/T_prop_railing_geometric_iron_v01_orm"
+    }
+   },
+   "prop_win_res_wooden_casement_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_wooden_casement_v01/MI_prop_win_res_wooden_casement_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_wooden_casement_v01/T_prop_win_res_wooden_casement_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_wooden_casement_v01/T_prop_win_res_wooden_casement_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_wooden_casement_v01/T_prop_win_res_wooden_casement_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_wooden_casement_v01/T_prop_win_res_wooden_casement_v01_emissive"
+    }
+   },
+   "prop_win_res_upvc_slider_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_upvc_slider_v01/MI_prop_win_res_upvc_slider_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_upvc_slider_v01/T_prop_win_res_upvc_slider_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_upvc_slider_v01/T_prop_win_res_upvc_slider_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_upvc_slider_v01/T_prop_win_res_upvc_slider_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_upvc_slider_v01/T_prop_win_res_upvc_slider_v01_emissive"
+    }
+   },
+   "prop_win_res_corner_box_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_corner_box_v01/MI_prop_win_res_corner_box_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_corner_box_v01/T_prop_win_res_corner_box_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_corner_box_v01/T_prop_win_res_corner_box_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_corner_box_v01/T_prop_win_res_corner_box_v01_orm",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_win_res_corner_box_v01/T_prop_win_res_corner_box_v01_emissive"
+    }
+   },
+   "prop_door_teak_carved_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_teak_carved_v01/MI_prop_door_teak_carved_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_teak_carved_v01/T_prop_door_teak_carved_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_teak_carved_v01/T_prop_door_teak_carved_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_teak_carved_v01/T_prop_door_teak_carved_v01_orm"
+    }
+   },
+   "prop_door_modern_veneer_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_modern_veneer_v01/MI_prop_door_modern_veneer_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_modern_veneer_v01/T_prop_door_modern_veneer_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_modern_veneer_v01/T_prop_door_modern_veneer_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_modern_veneer_v01/T_prop_door_modern_veneer_v01_orm"
+    }
+   },
+   "prop_door_jali_safety_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_jali_safety_v01/MI_prop_door_jali_safety_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_jali_safety_v01/T_prop_door_jali_safety_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_jali_safety_v01/T_prop_door_jali_safety_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_door_jali_safety_v01/T_prop_door_jali_safety_v01_orm"
+    }
+   },
+   "mat_boundary_plaster_coping_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_boundary_plaster_coping_v01/MI_mat_boundary_plaster_coping_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_boundary_plaster_coping_v01/T_mat_boundary_plaster_coping_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_boundary_plaster_coping_v01/T_mat_boundary_plaster_coping_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_boundary_plaster_coping_v01/T_mat_boundary_plaster_coping_v01_orm"
+    }
+   },
+   "mat_boundary_brick_pillars_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_boundary_brick_pillars_v01/MI_mat_boundary_brick_pillars_v01",
+    "parent": "M_SK_Surface",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_boundary_brick_pillars_v01/T_mat_boundary_brick_pillars_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_boundary_brick_pillars_v01/T_mat_boundary_brick_pillars_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_boundary_brick_pillars_v01/T_mat_boundary_brick_pillars_v01_orm"
+    }
+   },
+   "mat_jaali_chandigarh_grid_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_chandigarh_grid_v01/MI_mat_jaali_chandigarh_grid_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_chandigarh_grid_v01/T_mat_jaali_chandigarh_grid_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_chandigarh_grid_v01/T_mat_jaali_chandigarh_grid_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_chandigarh_grid_v01/T_mat_jaali_chandigarh_grid_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_chandigarh_grid_v01/T_mat_jaali_chandigarh_grid_v01_orm"
+    }
+   },
+   "mat_jaali_geometric_clover_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_geometric_clover_v01/MI_mat_jaali_geometric_clover_v01",
+    "parent": "M_SK_Decal",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_geometric_clover_v01/T_mat_jaali_geometric_clover_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_geometric_clover_v01/T_mat_jaali_geometric_clover_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_geometric_clover_v01/T_mat_jaali_geometric_clover_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_jaali_geometric_clover_v01/T_mat_jaali_geometric_clover_v01_orm"
+    }
+   },
+   "prop_watertank_black_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_black_v01/MI_prop_watertank_black_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_black_v01/T_prop_watertank_black_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_black_v01/T_prop_watertank_black_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_black_v01/T_prop_watertank_black_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_black_v01/T_prop_watertank_black_v01_orm"
+    }
+   },
+   "prop_watertank_white_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_white_v01/MI_prop_watertank_white_v01",
+    "parent": "M_SK_Masked",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_white_v01/T_prop_watertank_white_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_white_v01/T_prop_watertank_white_v01_opacity",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_white_v01/T_prop_watertank_white_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_watertank_white_v01/T_prop_watertank_white_v01_orm"
+    }
+   },
+   "prop_rooftop_mumty_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_rooftop_mumty_v01/MI_prop_rooftop_mumty_v01",
+    "parent": "M_SK_FacadeCard",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_rooftop_mumty_v01/T_prop_rooftop_mumty_v01_basecolor",
+     "normal": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_rooftop_mumty_v01/T_prop_rooftop_mumty_v01_normal",
+     "orm": "/Game/Tricity_UT/Shared/Exchange/prop_reference/prop_rooftop_mumty_v01/T_prop_rooftop_mumty_v01_orm"
+    }
+   }
+  },
+  "exp01_s04_chandigarh_vegetation": {
+   "tree_neem_mature_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_neem_mature_v01/MI_tree_neem_mature_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_neem_mature_v01/T_tree_neem_mature_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_neem_mature_v01/T_tree_neem_mature_v01_opacity"
+    }
+   },
+   "tree_peepal_mature_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_peepal_mature_v01/MI_tree_peepal_mature_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_peepal_mature_v01/T_tree_peepal_mature_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_peepal_mature_v01/T_tree_peepal_mature_v01_opacity"
+    }
+   },
+   "tree_gulmohar_bloom_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_gulmohar_bloom_v01/MI_tree_gulmohar_bloom_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_gulmohar_bloom_v01/T_tree_gulmohar_bloom_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_gulmohar_bloom_v01/T_tree_gulmohar_bloom_v01_opacity"
+    }
+   },
+   "tree_amaltas_golden_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_amaltas_golden_v01/MI_tree_amaltas_golden_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_amaltas_golden_v01/T_tree_amaltas_golden_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_amaltas_golden_v01/T_tree_amaltas_golden_v01_opacity"
+    }
+   },
+   "tree_jamun_shade_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_jamun_shade_v01/MI_tree_jamun_shade_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_jamun_shade_v01/T_tree_jamun_shade_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_jamun_shade_v01/T_tree_jamun_shade_v01_opacity"
+    }
+   },
+   "tree_banyan_canopy_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_banyan_canopy_v01/MI_tree_banyan_canopy_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_banyan_canopy_v01/T_tree_banyan_canopy_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_banyan_canopy_v01/T_tree_banyan_canopy_v01_opacity"
+    }
+   },
+   "tree_ashok_avenue_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_ashok_avenue_v01/MI_tree_ashok_avenue_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_ashok_avenue_v01/T_tree_ashok_avenue_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_ashok_avenue_v01/T_tree_ashok_avenue_v01_opacity"
+    }
+   },
+   "tree_bougainvillea_shrub_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_bougainvillea_shrub_v01/MI_tree_bougainvillea_shrub_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_bougainvillea_shrub_v01/T_tree_bougainvillea_shrub_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_bougainvillea_shrub_v01/T_tree_bougainvillea_shrub_v01_opacity"
+    }
+   },
+   "tree_sector_hedge_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_sector_hedge_v01/MI_tree_sector_hedge_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_sector_hedge_v01/T_tree_sector_hedge_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_sector_hedge_v01/T_tree_sector_hedge_v01_opacity"
+    }
+   },
+   "tree_roadside_shrubs_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_roadside_shrubs_v01/MI_tree_roadside_shrubs_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_roadside_shrubs_v01/T_tree_roadside_shrubs_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_roadside_shrubs_v01/T_tree_roadside_shrubs_v01_opacity"
+    }
+   },
+   "tree_greenbelt_cluster_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_greenbelt_cluster_v01/MI_tree_greenbelt_cluster_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_greenbelt_cluster_v01/T_tree_greenbelt_cluster_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_greenbelt_cluster_v01/T_tree_greenbelt_cluster_v01_opacity"
+    }
+   },
+   "tree_park_treeline_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_park_treeline_v01/MI_tree_park_treeline_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_park_treeline_v01/T_tree_park_treeline_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/tree_silhouette/tree_park_treeline_v01/T_tree_park_treeline_v01_opacity"
+    }
+   }
+  },
+  "exp01_s05_distant_illusions": {
+   "sky_electronics_strip_01_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_electronics_strip_01_v01/MI_sky_electronics_strip_01_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_electronics_strip_01_v01/T_sky_electronics_strip_01_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_electronics_strip_01_v01/T_sky_electronics_strip_01_v01_opacity",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_electronics_strip_01_v01/T_sky_electronics_strip_01_v01_emissive"
+    }
+   },
+   "sky_electronics_strip_02_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_electronics_strip_02_v01/MI_sky_electronics_strip_02_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_electronics_strip_02_v01/T_sky_electronics_strip_02_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_electronics_strip_02_v01/T_sky_electronics_strip_02_v01_opacity",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_electronics_strip_02_v01/T_sky_electronics_strip_02_v01_emissive"
+    }
+   },
+   "sky_coaching_strip_01_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_coaching_strip_01_v01/MI_sky_coaching_strip_01_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_coaching_strip_01_v01/T_sky_coaching_strip_01_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_coaching_strip_01_v01/T_sky_coaching_strip_01_v01_opacity",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_coaching_strip_01_v01/T_sky_coaching_strip_01_v01_emissive"
+    }
+   },
+   "sky_coaching_strip_02_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_coaching_strip_02_v01/MI_sky_coaching_strip_02_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_coaching_strip_02_v01/T_sky_coaching_strip_02_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_coaching_strip_02_v01/T_sky_coaching_strip_02_v01_opacity",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_coaching_strip_02_v01/T_sky_coaching_strip_02_v01_emissive"
+    }
+   },
+   "sky_residential_street_01_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_residential_street_01_v01/MI_sky_residential_street_01_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_residential_street_01_v01/T_sky_residential_street_01_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_residential_street_01_v01/T_sky_residential_street_01_v01_opacity",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_residential_street_01_v01/T_sky_residential_street_01_v01_emissive"
+    }
+   },
+   "sky_residential_street_02_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_residential_street_02_v01/MI_sky_residential_street_02_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_residential_street_02_v01/T_sky_residential_street_02_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_residential_street_02_v01/T_sky_residential_street_02_v01_opacity",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_residential_street_02_v01/T_sky_residential_street_02_v01_emissive"
+    }
+   },
+   "sky_sector_rear_skyline_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_sector_rear_skyline_v01/MI_sky_sector_rear_skyline_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_sector_rear_skyline_v01/T_sky_sector_rear_skyline_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_sector_rear_skyline_v01/T_sky_sector_rear_skyline_v01_opacity",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_sector_rear_skyline_v01/T_sky_sector_rear_skyline_v01_emissive"
+    }
+   },
+   "sky_greenbelt_bg_layer_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_greenbelt_bg_layer_v01/MI_sky_greenbelt_bg_layer_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_greenbelt_bg_layer_v01/T_sky_greenbelt_bg_layer_v01_basecolor",
+     "opacity": "/Game/Tricity_UT/Shared/Exchange/skyline_card/sky_greenbelt_bg_layer_v01/T_sky_greenbelt_bg_layer_v01_opacity"
+    }
+   }
+  },
+  "exp01_s06_shop_interiors": {
+   "fac_int_electronics_showroom_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_electronics_showroom_v01/MI_fac_int_electronics_showroom_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_electronics_showroom_v01/T_fac_int_electronics_showroom_v01_basecolor",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_electronics_showroom_v01/T_fac_int_electronics_showroom_v01_emissive"
+    }
+   },
+   "fac_int_laptop_repair_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_laptop_repair_v01/MI_fac_int_laptop_repair_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_laptop_repair_v01/T_fac_int_laptop_repair_v01_basecolor",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_laptop_repair_v01/T_fac_int_laptop_repair_v01_emissive"
+    }
+   },
+   "fac_int_coaching_reception_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_coaching_reception_v01/MI_fac_int_coaching_reception_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_coaching_reception_v01/T_fac_int_coaching_reception_v01_basecolor",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_coaching_reception_v01/T_fac_int_coaching_reception_v01_emissive"
+    }
+   },
+   "fac_int_property_office_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_property_office_v01/MI_fac_int_property_office_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_property_office_v01/T_fac_int_property_office_v01_basecolor",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_property_office_v01/T_fac_int_property_office_v01_emissive"
+    }
+   },
+   "fac_int_clinic_reception_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_clinic_reception_v01/MI_fac_int_clinic_reception_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_clinic_reception_v01/T_fac_int_clinic_reception_v01_basecolor",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_clinic_reception_v01/T_fac_int_clinic_reception_v01_emissive"
+    }
+   },
+   "fac_int_mobile_shop_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_mobile_shop_v01/MI_fac_int_mobile_shop_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_mobile_shop_v01/T_fac_int_mobile_shop_v01_basecolor",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_mobile_shop_v01/T_fac_int_mobile_shop_v01_emissive"
+    }
+   },
+   "fac_int_stationery_xerox_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_stationery_xerox_v01/MI_fac_int_stationery_xerox_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_stationery_xerox_v01/T_fac_int_stationery_xerox_v01_basecolor",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_stationery_xerox_v01/T_fac_int_stationery_xerox_v01_emissive"
+    }
+   },
+   "fac_int_cafe_bakery_v01": {
+    "material_instance": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_cafe_bakery_v01/MI_fac_int_cafe_bakery_v01",
+    "parent": "M_SK_MaskedSimple",
+    "textures": {
+     "basecolor": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_cafe_bakery_v01/T_fac_int_cafe_bakery_v01_basecolor",
+     "emissive": "/Game/Tricity_UT/Shared/Exchange/facade_atlas/fac_int_cafe_bakery_v01/T_fac_int_cafe_bakery_v01_emissive"
+    }
+   }
+  }
+ },
+ "skipped_channels": [
+  "mat_brick_aged_v01.height",
+  "mat_brick_stained_v01.height",
+  "mat_concrete_structural_v01.height",
+  "mat_plaster_cream_v01.height",
+  "mat_shutter_metal_weathered_v01.height",
+  "mat_alu_frame_dark_v01.height",
+  "mat_pavement_tiles_v01.height",
+  "mat_kerb_concrete_v01.height",
+  "mat_brick_painted_faded_v01.height",
+  "mat_plaster_offwhite_v01.height",
+  "mat_render_grey_cement_v01.height",
+  "mat_metal_paint_weathered_v01.height",
+  "mat_facade_tile_cladding_v01.height",
+  "mat_concrete_parapet_aged_v01.height",
+  "mat_footpath_concrete_worn_v01.height",
+  "mat_kerb_painted_chd_v01.height",
+  "mat_divider_concrete_v01.height",
+  "mat_roadside_dirt_v01.height",
+  "mat_utility_pole_base_v01.height",
+  "mat_drain_cover_v01.height"
+ ],
+ "warnings": [],
+ "elapsed_s": 33.6
+}

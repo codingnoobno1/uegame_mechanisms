@@ -1,0 +1,195 @@
+{
+ "map": "/Game/Tricity_UT/Experiments/M37/LV_PurvMarg_ProductionCorridor",
+ "categories": {
+  "Lighting": {
+   "actors": 5,
+   "lights": 1
+  },
+  "M36/Gameplay": {
+   "actors": 4
+  },
+  "M37/Buildings": {
+   "actors": 118,
+   "mesh_components": 118,
+   "tris_lod0": 8902
+  },
+  "M37/Environment": {
+   "actors": 2
+  },
+  "M37/Furniture": {
+   "actors": 58,
+   "hism_components": 6,
+   "instances": 191,
+   "tris_lod0_x_instances": 14480,
+   "shadow_instances": 139,
+   "lights": 52
+  },
+  "M37/Legacy_v3": {
+   "actors": 54,
+   "mesh_components": 50,
+   "tris_lod0": 85799,
+   "hism_components": 4,
+   "instances": 1248,
+   "tris_lod0_x_instances": 110832,
+   "shadow_instances": 1248
+  },
+  "M37/Median": {
+   "actors": 3,
+   "hism_components": 3,
+   "instances": 3053,
+   "tris_lod0_x_instances": 11530056,
+   "shadow_instances": 3053
+  },
+  "M37/RoadV4": {
+   "actors": 76,
+   "mesh_components": 76,
+   "tris_lod0": 11744
+  },
+  "M37/Terrain": {
+   "actors": 1,
+   "landscape_components": 99
+  },
+  "M37/Vegetation": {
+   "actors": 307,
+   "hism_components": 10569,
+   "instances": 747323,
+   "tris_lod0_x_instances": 147745593,
+   "shadow_instances": 17385
+  }
+ },
+ "top_instanced_meshes": [
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_02_01",
+   78265
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_02_03",
+   77865
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_01_01",
+   77650
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_04",
+   77419
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_01_03",
+   77386
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_02",
+   77185
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_02",
+   24500
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_03",
+   24418
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_04",
+   24356
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_03",
+   24326
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_01",
+   24306
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_01",
+   24037
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup02",
+   17113
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup01",
+   16994
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup03",
+   10842
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_03_01",
+   10836
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_03_03",
+   10708
+  ],
+  [
+   "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_03_01",
+   10698
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_PlantGroup01",
+   6963
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_LargePlant",
+   6866
+  ],
+  [
+   "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_05",
+   6808
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/SM_bush01",
+   4667
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover02",
+   4201
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover01",
+   4078
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover03",
+   3998
+  ]
+ ],
+ "materials": {
+  "M_M37_RoadSurface": {
+   "ps": 498,
+   "vs": 141,
+   "samples": 5
+  },
+  "M_M37_Landscape_V2": {
+   "ps": 255,
+   "vs": 134,
+   "samples": 5
+  },
+  "M_M37_Facade": {
+   "ps": 348,
+   "vs": 145,
+   "samples": 3
+  },
+  "M_M37_SimpleSurface": {
+   "ps": 341,
+   "vs": 139,
+   "samples": 3
+  },
+  "M_M37_LampEmissive": {
+   "ps": 250,
+   "vs": 134,
+   "samples": 3
+  },
+  "M_RoadV4_Paint": {
+   "ps": 410,
+   "vs": 139,
+   "samples": 2
+  }
+ },
+ "note": "scene-content inventory from the editor; frame time, GPU time, draw calls and VRAM need a game session"
+}

@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "TricityRendering",
+  "Description": "7-profile UE 5.3.2 graphics orchestration + hysteresis adaptive quality controller.",
+  "Category": "Tricity",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "TricityRendering",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "TricityCore",
+      "Enabled": true
+    }
+  ]
+}

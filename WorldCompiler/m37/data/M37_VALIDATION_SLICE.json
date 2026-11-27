@@ -1,0 +1,279 @@
+{
+ "v4_factory_suite": {
+  "invalid_triangles": true,
+  "seam_alignment": true,
+  "uv_continuity": true,
+  "road_width": true,
+  "cross_slope": true,
+  "marking_width": true,
+  "dash_length_and_phase": true,
+  "collision_continuity": true,
+  "lanes": true,
+  "material_references": true,
+  "coordinate_accuracy": true,
+  "determinism": true,
+  "stable_ids": true,
+  "note": "dash_length_and_phase here is the M3.6 heuristic; the strict check below supersedes it (see 15_ENGINEERING_VALIDATION)"
+ },
+ "v4_numbers": {
+  "PURV_M37_SLICE": {
+   "invalid_triangles": {
+    "value": 0,
+    "of": 3994
+   },
+   "seam_alignment": {
+    "max_dev_m": 0.0,
+    "seams_checked": 10
+   },
+   "uv_continuity": {
+    "max_uv_jump": 0.0
+   },
+   "road_width": {
+    "max_dev_m": 0.0001,
+    "rows": 101,
+    "note": "geometric width vs profile lateral extent at every station"
+   },
+   "cross_slope": {
+    "max_dev_pct_abs": 0.0012,
+    "expected_pct": 2.5,
+    "legacy_runoff_m": 20.0
+   },
+   "marking_width": {
+    "max_dev_m": 0.00012,
+    "expected_widths_m": [
+     0.15
+    ]
+   },
+   "dash_length_and_phase": {
+    "max_dev_m": 0.0,
+    "dashes": 5,
+    "phase_breaks": 0,
+    "note": "dashes split by chunk boundaries are re-joined; every interior dash must be exactly 3.0 m"
+   },
+   "collision_continuity": {
+    "misses": 0,
+    "samples": 2116,
+    "max_lane_vs_collision_z_m": 0.0101
+   },
+   "lanes": {
+    "lanes": 4,
+    "duplicate_ids": 0,
+    "zero_length_steps": 0,
+    "lht_side_violations": 0
+   },
+   "material_references": {
+    "missing": []
+   },
+   "coordinate_accuracy": {
+    "max_shift_from_osm_polyline_m": 0.029,
+    "note": "centreline = OSM way chain resampled 2 m + 2 light smoothing passes; tolerance 0.10 m (OSM itself is ~1-5 m accurate)"
+   },
+   "determinism": {
+    "hash_a": "de43b76367d9709919b927343e3fd16fdf4099c5ffc277c64d36bbf0e9efedba",
+    "hash_b": "de43b76367d9709919b927343e3fd16fdf4099c5ffc277c64d36bbf0e9efedba"
+   },
+   "stable_ids": {}
+  }
+ },
+ "strict_dashes": {
+  "dashes": 63,
+  "bad_length": 0,
+  "bad_gap": 0,
+  "bad_phase": 0,
+  "section_lengths_m": [
+   134.8
+  ],
+  "pass": true
+ },
+ "v3_v4_seams": {
+  "endpoints": 8,
+  "max_step_m": 0.0071,
+  "missing_v3_surface": 0,
+  "pass": true,
+  "rows": [
+   {
+    "interface": "IF_COR_CHD_PURV_MARG_W0_A_start",
+    "lane": 0,
+    "step_m": 0.0065
+   },
+   {
+    "interface": "IF_COR_CHD_PURV_MARG_W0_A_start",
+    "lane": 1,
+    "step_m": 0.0064
+   },
+   {
+    "interface": "IF_COR_CHD_PURV_MARG_W0_A_end",
+    "lane": 0,
+    "step_m": 0.0018
+   },
+   {
+    "interface": "IF_COR_CHD_PURV_MARG_W0_A_end",
+    "lane": 1,
+    "step_m": 0.0019
+   },
+   {
+    "interface": "IF_COR_CHD_PURV_MARG_W0_B_start",
+    "lane": 0,
+    "step_m": 0.0037
+   },
+   {
+    "interface": "IF_COR_CHD_PURV_MARG_W0_B_start",
+    "lane": 1,
+    "step_m": 0.0041
+   },
+   {
+    "interface": "IF_COR_CHD_PURV_MARG_W0_B_end",
+    "lane": 0,
+    "step_m": 0.0061
+   },
+   {
+    "interface": "IF_COR_CHD_PURV_MARG_W0_B_end",
+    "lane": 1,
+    "step_m": 0.0071
+   }
+  ]
+ },
+ "lane_ids": {
+  "lanes": 4,
+  "duplicates": 0,
+  "pass": true
+ },
+ "terrain_penetration": {
+  "v4_road_footpath_gutter_kerb_median": {
+   "samples": 758798,
+   "terrain_within_5mm_or_above": 0,
+   "worst_terrain_minus_surface_m": -0.0966
+  },
+  "legacy_paved": {
+   "samples": 1215219,
+   "terrain_within_5mm_or_above": 0,
+   "worst_terrain_minus_surface_m": -0.0578
+  },
+  "pass_v4": true,
+  "note": "sampling every <=0.25 m on every paved triangle; landscape worst case of both quad diagonals; 1/64 m height quantisation"
+ },
+ "vegetation_envelopes": {
+  "by_archetype": {
+   "GC_BROADLEAF_WEEDS": {
+    "instances": 4842,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "GC_LOW_CLOVER": {
+    "instances": 2091,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "GC_SPARSE_SOIL": {
+    "instances": 8441,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "GC_WILDFLOWERS": {
+    "instances": 1668,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "GR_DRY_TUSSOCK": {
+    "instances": 2115,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "GR_MAINTAINED": {
+    "instances": 23513,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "GR_ROADSIDE": {
+    "instances": 102649,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "GR_TALL": {
+    "instances": 9682,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "SH_FLOWERING": {
+    "instances": 207,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "SH_ROADSIDE": {
+    "instances": 1298,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "TR_GROVE": {
+    "instances": 232,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "TR_AVENUE": {
+    "instances": 38,
+    "on_paving": 0,
+    "inside_clearance": 0
+   },
+   "MEDIAN_HEDGE": {
+    "instances": 856,
+    "within_0.3m_of_kerb_or_paving": 0
+   }
+  },
+  "grass_on_paving": 0,
+  "any_inside_clearance": 0,
+  "pass": true
+ },
+ "buildings": {
+  "input": 62,
+  "generated": 62,
+  "ids_preserved": true,
+  "max_footprint_deviation_m": 0.0,
+  "degenerate_triangles": 0,
+  "by_grammar": {
+   "CHD_INDUSTRIAL": 37,
+   "CHD_HOUSE": 9,
+   "CHD_APARTMENT": 16
+  },
+  "pass": true
+ },
+ "duplicate_geometry": {
+  "legacy_roadway_visual_tris_inside_v4": 0,
+  "legacy_collision_tris_fully_inside_v4": 0,
+  "pass": true
+ },
+ "assets": {
+  "missing": [],
+  "pass": true
+ },
+ "determinism": {
+  "terrain": true,
+  "vegetation": true,
+  "buildings": true,
+  "pass": true
+ },
+ "world_frame": {
+  "config_sha": "601caa0ae5dcc2eda28731a23cb6d85b2196b48eef3321a6b3787b33bee74039",
+  "excerpt": {
+   "schema": "tricity-regions-v1",
+   "notes": "Single source of truth for the Tricity hierarchy (Tricity -> City -> Sector/Spot -> Tile -> Actor). Add a sector or spot here and re-run create_content_folders.py / extract_map.py; no C++ changes needed.",
+   "world_origin": {
+    "label": "Amity University Punjab (official site coordinate, Block D, Sector 82A)",
+    "lat": 30.641744,
+    "lon": 76.738906,
+    "elevation_m": 0.0,
+    "source": "https://www.amity.edu/mohali/pdf/compliance-report.pdf (30 38'30.28\"N, 76 44'20.06\"E)"
+   }
+  },
+  "note": "M3.7 reads the frame through tricity.geo.WorldFrame; no constant changed"
+ },
+ "summary": {
+  "strict_dashes": true,
+  "v3_v4_seams": true,
+  "lane_ids": true,
+  "vegetation_envelopes": true,
+  "buildings": true,
+  "duplicate_geometry": true,
+  "assets": true,
+  "determinism": true
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "m36-seam-check-v1",
+ "rows": [
+  {
+   "interface": "IF_COR_CHD_PURV_MARG_A_start",
+   "lane": 0,
+   "v4_z": 27.921,
+   "v3_z": 27.9174,
+   "v3_layer": "asphalt",
+   "step_m": 0.0036
+  },
+  {
+   "interface": "IF_COR_CHD_PURV_MARG_A_start",
+   "lane": 1,
+   "v4_z": 27.921,
+   "v3_z": 27.9174,
+   "v3_layer": "asphalt",
+   "step_m": 0.0036
+  },
+  {
+   "interface": "IF_COR_CHD_PURV_MARG_A_end",
+   "lane": 0,
+   "v4_z": 29.077,
+   "v3_z": 29.0764,
+   "v3_layer": "asphalt",
+   "step_m": 0.0006
+  },
+  {
+   "interface": "IF_COR_CHD_PURV_MARG_A_end",
+   "lane": 1,
+   "v4_z": 29.077,
+   "v3_z": 29.0764,
+   "v3_layer": "asphalt",
+   "step_m": 0.0006
+  },
+  {
+   "interface": "IF_COR_CHD_PURV_MARG_B_start",
+   "lane": 0,
+   "v4_z": 28.75,
+   "v3_z": 28.7513,
+   "v3_layer": "asphalt",
+   "step_m": 0.0013
+  },
+  {
+   "interface": "IF_COR_CHD_PURV_MARG_B_start",
+   "lane": 1,
+   "v4_z": 28.75,
+   "v3_z": 28.7513,
+   "v3_layer": "asphalt",
+   "step_m": 0.0013
+  },
+  {
+   "interface": "IF_COR_CHD_PURV_MARG_B_end",
+   "lane": 0,
+   "v4_z": 27.779,
+   "v3_z": 27.7742,
+   "v3_layer": "asphalt",
+   "step_m": 0.0048
+  },
+  {
+   "interface": "IF_COR_CHD_PURV_MARG_B_end",
+   "lane": 1,
+   "v4_z": 27.779,
+   "v3_z": 27.7738,
+   "v3_layer": "asphalt",
+   "step_m": 0.0052
+  }
+ ],
+ "max_step_m": 0.0052,
+ "missing_v3_surface": 0,
+ "note": "v4 end heights are pinned to the v3 surface sampled along the carriageway centre; remaining steps come from v3's own lateral shape vs the v4 0 % camber at the seam"
+}

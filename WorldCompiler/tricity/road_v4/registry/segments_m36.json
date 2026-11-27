@@ -1,0 +1,52 @@
+{
+  "schema": "tricity-road-segments",
+  "version": "1.0.0",
+  "notes": "Geography only (no appearance). Coordinates are local metres of the single Tricity world frame (EPSG:32643, origin Amity 82A). Synthetic segments are labelled synthetic in every output.",
+  "segments": {
+    "PURV_MARG_PILOT_A": {
+      "road_id": "COR_CHD_PURV_MARG",
+      "profile_id": "CHD_V2_BOULEVARD",
+      "geography": {
+        "kind": "osm",
+        "osm_name": "Purv Marg",
+        "window_centre_local_m": [4360.17, 6642.76],
+        "window_note": "EXP01 frame u=-170 (mid of u -280..-60): mid-block between the u=-296..-420 crossing (behind) and the EXP01 fictional entrance at u=0; Tribune Chowk (u~347) excluded",
+        "length_m": 220.0,
+        "primary_bearing_deg": 34.3,
+        "lanes_fallback": 2
+      },
+      "marking_sections": [
+        {"carriageway": "B", "last_m": 120.0, "section": "warning", "why": "SW-bound traffic approaches the real crossing at EXP01 u~-296; IRC:35 Table 4.1 WSD 120 m for 85th %ile speed <= 50 km/h (speed not surveyed - confidence C)"}
+      ],
+      "legacy_interfaces": {"ends": "both carriageways, both ends", "crossfall_runoff_m": 20.0, "z_pin_m": 15.0,
+                            "why": "the pilot is spliced into the existing v3 corridor, whose surface has no cross-fall; camber runoff 0 -> 2.5 % over 20 m and end heights pinned to the v3 surface remove the seam step (measured 5-6 cm without it)"},
+      "chunk_length_m": 50.0
+    },
+    "HIMALAYA_MARG_PROOF": {
+      "road_id": "COR_CHD_HIMALAYA_MARG",
+      "profile_id": "CHD_V2_BOULEVARD",
+      "geography": {"kind": "osm", "osm_name": "Himalaya Marg", "window_centre_local_m": [298.1, 7634.2], "length_m": 200.0, "primary_bearing_deg": 36.9, "lanes_fallback": 2,
+                    "window_note": "junction-free 2-lane one-way pair found automatically (no junction node within 115 m)"},
+      "chunk_length_m": 50.0,
+      "offline_only": true
+    },
+    "LAB_STRAIGHT": {
+      "road_id": "LAB_SYNTH_STRAIGHT", "profile_id": "CHD_V2_BOULEVARD",
+      "geography": {"kind": "synthetic", "shape": "straight", "origin_m": [0.0, 0.0], "bearing_deg": 0.0, "length_m": 200.0, "carriageway_separation_m": 14.0, "lanes": 2, "z_m": 0.0, "grade_pct": 0.0},
+      "transitions": [{"param": "lane_width_m", "s0": 80.0, "s1": 120.0, "from": 3.5, "to": 3.0}],
+      "marking_sections": [{"carriageway": "A", "from_m": 150.0, "to_m": 200.0, "section": "warning", "why": "synthetic normal->warning transition test"}],
+      "chunk_length_m": 25.0
+    },
+    "LAB_DIAGONAL": {
+      "road_id": "LAB_SYNTH_DIAGONAL", "profile_id": "CHD_V2_BOULEVARD",
+      "geography": {"kind": "synthetic", "shape": "straight", "origin_m": [0.0, 60.0], "bearing_deg": 37.0, "length_m": 200.0, "carriageway_separation_m": 14.0, "lanes": 2, "z_m": 0.0, "grade_pct": 3.0},
+      "chunk_length_m": 25.0
+    },
+    "LAB_CURVE": {
+      "road_id": "LAB_SYNTH_CURVE", "profile_id": "CHD_V2_BOULEVARD",
+      "geography": {"kind": "synthetic", "shape": "arc", "origin_m": [0.0, 260.0], "start_bearing_deg": 0.0, "radius_m": 120.0, "length_m": 180.0, "carriageway_separation_m": 14.0, "lanes": 2, "z_m": 0.0, "grade_pct": 1.5},
+      "marking_sections": [{"carriageway": "A", "last_m": 60.0, "section": "warning", "why": "synthetic warning on curve"}],
+      "chunk_length_m": 25.0
+    }
+  }
+}

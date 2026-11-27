@@ -1,0 +1,23 @@
+{
+ "schema": "tricity-m37-build-configs",
+ "version": "1.0.0",
+ "notes": "One entry per M3.7 map. Each lists the V4 segments it owns, the profiles it consumes and its output folder. The generator (m37_world.py) is map-agnostic: everything a map contains is derived from these inputs.",
+ "configs": {
+  "slice": {
+   "map": "/Game/Tricity_UT/Experiments/M37/LV_PurvMarg_CalibrationSlice",
+   "segments": ["PURV_M37_SLICE"],
+   "crop_margin_m": 180.0,
+   "workdir": "WorldData/M37/slice",
+   "profiles": {"landscape": "landscape_profile_m37_v1.json", "vegetation": "vegetation_profile_m37_v1.json", "buildings": "building_profile_m37_v1.json"},
+   "sector_interfaces": false
+  },
+  "corridor": {
+   "map": "/Game/Tricity_UT/Experiments/M37/LV_PurvMarg_ProductionCorridor",
+   "segments": ["PURV_M37_S", "PURV_M37_N"],
+   "crop_margin_m": 220.0,
+   "workdir": "WorldData/M37/corridor",
+   "profiles": {"landscape": "landscape_profile_m37_v1.json", "vegetation": "vegetation_profile_m37_v1.json", "buildings": "building_profile_m37_v1.json"},
+   "sector_interfaces": true
+  }
+ }
+}

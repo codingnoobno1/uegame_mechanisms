@@ -1,0 +1,73 @@
+{
+  "schema": "tricity-m35-corridor-ue-build-v1",
+  "ue_version": "5.3.2",
+  "source_map": "/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade_Src",
+  "selection_counts": {
+    "visual": 565,
+    "collision": 548,
+    "foliage": 235,
+    "buildings": 431
+  },
+  "start": {
+    "enu_m": [
+      -12.09,
+      3.41
+    ],
+    "z_m": -0.234,
+    "heading_enu_deg": 90.88
+  },
+  "goal": {
+    "enu_m": [
+      6676.73,
+      11285.26
+    ],
+    "z_m": 60.69
+  },
+  "arrival_pad": {
+    "center_enu_m": [
+      6676.73,
+      11285.26
+    ],
+    "z_m": 60.69,
+    "size_m": [
+      30.0,
+      20.0
+    ],
+    "heading_enu_deg": -49.95,
+    "note": "collision-enabled arrival/stopping pad at the route goal, seated on road Z"
+  },
+  "reverse_start": {
+    "enu_m": [
+      6676.73,
+      11285.26
+    ],
+    "z_m": 60.69,
+    "heading_enu_deg": 130.05
+  },
+  "reverse_arrival_pad": {
+    "center_enu_m": [
+      -12.09,
+      3.4
+    ],
+    "z_m": -0.234,
+    "size_m": [
+      30.0,
+      20.0
+    ],
+    "heading_enu_deg": -89.12,
+    "note": "Amity 82A arrival pad for the Sukhna -> 82A trip (also the forward spawn area)"
+  },
+  "visual_lod_modes": [
+    "lod2",
+    "lod3",
+    "single"
+  ],
+  "visual_road_chunks_TerrainRoadGrid": 565,
+  "collision_road_chunks_CollisionGrid": 548,
+  "foliage_prop_actors_FoliageGrid": 235,
+  "foliage_prop_instances": 61468,
+  "building_actors_BuildingMainGrid_256m": 431,
+  "building_instances": 3372,
+  "buildings_dropped_on_road": 90,
+  "elapsed_seconds": 1527.87
+}

@@ -1,0 +1,459 @@
+{
+ "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather": {
+  "class": "Material",
+  "base_material": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalar_params": [
+   "TileMeters",
+   "UseBaseColorTex",
+   "UseORDpGreen",
+   "RoughnessMin",
+   "RoughnessMax",
+   "WetDarkenFactor",
+   "WetRoughness",
+   "WetnessResponse",
+   "PuddleResponse",
+   "DustResponse",
+   "NormalStrength"
+  ],
+  "texture_params": [
+   "BaseColorTex",
+   "NormalTex",
+   "RoughnessOrORDpTex"
+  ],
+  "vector_params": [
+   "AlbedoTint"
+  ],
+  "used_textures": [
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_N.T_Fine_Road_vgdlejpew_2K_N",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D.T_Fine_Road_vgdlejpew_2K_D",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp.T_FineRoad_vgdlejpew_2K_ORDp"
+  ],
+  "num_expressions": 122
+ },
+ "/Game/Tricity_UT/Environment/Materials/MI_Env_Asphalt": {
+  "class": "MaterialInstanceConstant",
+  "parent": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalars": {
+   "TileMeters": 8.0,
+   "UseORDpGreen": 1.0,
+   "UseBaseColorTex": 1.0,
+   "RoughnessMin": 0.41999998688697815,
+   "RoughnessMax": 0.9200000166893005,
+   "WetDarkenFactor": 0.36000001430511475,
+   "WetRoughness": 0.14000000059604645,
+   "WetnessResponse": 1.0,
+   "PuddleResponse": 1.0,
+   "DustResponse": 0.5799999833106995,
+   "NormalStrength": 1.149999976158142
+  },
+  "vectors": {
+   "AlbedoTint": [
+    0.8600000143051147,
+    0.8600000143051147,
+    0.8799999952316284
+   ]
+  },
+  "textures": {
+   "BaseColorTex": "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D.T_Fine_Road_vgdlejpew_2K_D",
+   "NormalTex": "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_N.T_Fine_Road_vgdlejpew_2K_N",
+   "RoughnessOrORDpTex": "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp.T_FineRoad_vgdlejpew_2K_ORDp"
+  },
+  "base_material": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalar_params": [
+   "TileMeters",
+   "UseBaseColorTex",
+   "UseORDpGreen",
+   "RoughnessMin",
+   "RoughnessMax",
+   "WetDarkenFactor",
+   "WetRoughness",
+   "WetnessResponse",
+   "PuddleResponse",
+   "DustResponse",
+   "NormalStrength"
+  ],
+  "texture_params": [
+   "BaseColorTex",
+   "NormalTex",
+   "RoughnessOrORDpTex"
+  ],
+  "vector_params": [
+   "AlbedoTint"
+  ],
+  "used_textures": [
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_N.T_Fine_Road_vgdlejpew_2K_N",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D.T_Fine_Road_vgdlejpew_2K_D",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp.T_FineRoad_vgdlejpew_2K_ORDp"
+  ],
+  "num_expressions": 122
+ },
+ "/Game/Tricity_UT/Environment/Materials/MI_Env_Kerb": {
+  "class": "MaterialInstanceConstant",
+  "parent": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalars": {
+   "TileMeters": 2.0,
+   "UseORDpGreen": 1.0,
+   "UseBaseColorTex": 1.0,
+   "RoughnessMin": 0.5,
+   "RoughnessMax": 0.9200000166893005,
+   "WetDarkenFactor": 0.47999998927116394,
+   "WetRoughness": 0.2199999988079071,
+   "WetnessResponse": 0.949999988079071,
+   "PuddleResponse": 0.11999999731779099,
+   "DustResponse": 0.6499999761581421,
+   "NormalStrength": 1.0
+  },
+  "vectors": {
+   "AlbedoTint": [
+    0.9399999976158142,
+    0.9100000262260437,
+    0.8500000238418579
+   ]
+  },
+  "textures": {
+   "BaseColorTex": "/Game/Megascans/Surfaces/Concrete_Pavement_wlrvaf3/T_Concrete_Pavement_wlrvaf3_2K_D.T_Concrete_Pavement_wlrvaf3_2K_D",
+   "NormalTex": "/Game/Megascans/Surfaces/Concrete_Pavement_wlrvaf3/T_Concrete_Pavement_wlrvaf3_2K_N.T_Concrete_Pavement_wlrvaf3_2K_N",
+   "RoughnessOrORDpTex": "/Game/Megascans/Surfaces/Concrete_Pavement_wlrvaf3/T_ConcretePavement_wlrvaf3_2K_ORDp.T_ConcretePavement_wlrvaf3_2K_ORDp"
+  },
+  "base_material": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalar_params": [
+   "TileMeters",
+   "UseBaseColorTex",
+   "UseORDpGreen",
+   "RoughnessMin",
+   "RoughnessMax",
+   "WetDarkenFactor",
+   "WetRoughness",
+   "WetnessResponse",
+   "PuddleResponse",
+   "DustResponse",
+   "NormalStrength"
+  ],
+  "texture_params": [
+   "BaseColorTex",
+   "NormalTex",
+   "RoughnessOrORDpTex"
+  ],
+  "vector_params": [
+   "AlbedoTint"
+  ],
+  "used_textures": [
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_N.T_Fine_Road_vgdlejpew_2K_N",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D.T_Fine_Road_vgdlejpew_2K_D",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp.T_FineRoad_vgdlejpew_2K_ORDp"
+  ],
+  "num_expressions": 122
+ },
+ "/Game/Tricity_UT/Environment/Materials/MI_Env_Pavement": {
+  "class": "MaterialInstanceConstant",
+  "parent": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalars": {
+   "TileMeters": 2.0,
+   "UseORDpGreen": 1.0,
+   "UseBaseColorTex": 1.0,
+   "RoughnessMin": 0.44999998807907104,
+   "RoughnessMax": 0.8999999761581421,
+   "WetDarkenFactor": 0.44999998807907104,
+   "WetRoughness": 0.18000000715255737,
+   "WetnessResponse": 1.0,
+   "PuddleResponse": 0.6499999761581421,
+   "DustResponse": 0.6000000238418579,
+   "NormalStrength": 1.0
+  },
+  "vectors": {
+   "AlbedoTint": [
+    0.8799999952316284,
+    0.8500000238418579,
+    0.800000011920929
+   ]
+  },
+  "textures": {
+   "BaseColorTex": "/Game/Megascans/Surfaces/Concrete_Pavement_wfxjchj/T_Concrete_Pavement_wfxjchj_2K_D.T_Concrete_Pavement_wfxjchj_2K_D",
+   "NormalTex": "/Game/Megascans/Surfaces/Concrete_Pavement_wfxjchj/T_Concrete_Pavement_wfxjchj_2K_N.T_Concrete_Pavement_wfxjchj_2K_N",
+   "RoughnessOrORDpTex": "/Game/Megascans/Surfaces/Concrete_Pavement_wfxjchj/T_ConcretePavement_wfxjchj_2K_ORDp.T_ConcretePavement_wfxjchj_2K_ORDp"
+  },
+  "base_material": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalar_params": [
+   "TileMeters",
+   "UseBaseColorTex",
+   "UseORDpGreen",
+   "RoughnessMin",
+   "RoughnessMax",
+   "WetDarkenFactor",
+   "WetRoughness",
+   "WetnessResponse",
+   "PuddleResponse",
+   "DustResponse",
+   "NormalStrength"
+  ],
+  "texture_params": [
+   "BaseColorTex",
+   "NormalTex",
+   "RoughnessOrORDpTex"
+  ],
+  "vector_params": [
+   "AlbedoTint"
+  ],
+  "used_textures": [
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_N.T_Fine_Road_vgdlejpew_2K_N",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D.T_Fine_Road_vgdlejpew_2K_D",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp.T_FineRoad_vgdlejpew_2K_ORDp"
+  ],
+  "num_expressions": 122
+ },
+ "/Game/Tricity_UT/Environment/Materials/MI_Env_Footpath": {
+  "class": "MaterialInstanceConstant",
+  "parent": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalars": {
+   "TileMeters": 3.0,
+   "UseORDpGreen": 1.0,
+   "UseBaseColorTex": 1.0,
+   "RoughnessMin": 0.550000011920929,
+   "RoughnessMax": 0.9599999785423279,
+   "WetDarkenFactor": 0.4399999976158142,
+   "WetRoughness": 0.2199999988079071,
+   "WetnessResponse": 0.949999988079071,
+   "PuddleResponse": 0.44999998807907104,
+   "DustResponse": 0.7200000286102295,
+   "NormalStrength": 1.0
+  },
+  "vectors": {
+   "AlbedoTint": [
+    0.8500000238418579,
+    0.800000011920929,
+    0.7200000286102295
+   ]
+  },
+  "textures": {
+   "BaseColorTex": "/Game/Megascans/Surfaces/Gravel_Ground_vmgmafun/T_Gravel_Ground_vmgmafun_2K_D.T_Gravel_Ground_vmgmafun_2K_D",
+   "NormalTex": "/Game/Megascans/Surfaces/Gravel_Ground_vmgmafun/T_Gravel_Ground_vmgmafun_2K_N.T_Gravel_Ground_vmgmafun_2K_N",
+   "RoughnessOrORDpTex": "/Game/Megascans/Surfaces/Gravel_Ground_vmgmafun/T_GravelGround_vmgmafun_2K_ORDp.T_GravelGround_vmgmafun_2K_ORDp"
+  },
+  "base_material": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalar_params": [
+   "TileMeters",
+   "UseBaseColorTex",
+   "UseORDpGreen",
+   "RoughnessMin",
+   "RoughnessMax",
+   "WetDarkenFactor",
+   "WetRoughness",
+   "WetnessResponse",
+   "PuddleResponse",
+   "DustResponse",
+   "NormalStrength"
+  ],
+  "texture_params": [
+   "BaseColorTex",
+   "NormalTex",
+   "RoughnessOrORDpTex"
+  ],
+  "vector_params": [
+   "AlbedoTint"
+  ],
+  "used_textures": [
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_N.T_Fine_Road_vgdlejpew_2K_N",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D.T_Fine_Road_vgdlejpew_2K_D",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp.T_FineRoad_vgdlejpew_2K_ORDp"
+  ],
+  "num_expressions": 122
+ },
+ "/Game/Tricity_UT/Environment/Materials/MI_Env_RoadMarking": {
+  "class": "MaterialInstanceConstant",
+  "parent": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalars": {
+   "TileMeters": 2.0,
+   "UseORDpGreen": 1.0,
+   "UseBaseColorTex": 0.0,
+   "RoughnessMin": 0.3799999952316284,
+   "RoughnessMax": 0.7599999904632568,
+   "WetDarkenFactor": 0.7599999904632568,
+   "WetRoughness": 0.14000000059604645,
+   "WetnessResponse": 0.8999999761581421,
+   "PuddleResponse": 0.3499999940395355,
+   "DustResponse": 0.41999998688697815,
+   "NormalStrength": 0.550000011920929
+  },
+  "vectors": {
+   "AlbedoTint": [
+    0.8799999952316284,
+    0.8600000143051147,
+    0.800000011920929
+   ]
+  },
+  "textures": {
+   "BaseColorTex": "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D.T_Fine_Road_vgdlejpew_2K_D",
+   "NormalTex": "/Game/Megascans/Decals/White_Road_Line_ve3laelcw/T_White_Road_Line_ve3laelcw_2K_N.T_White_Road_Line_ve3laelcw_2K_N",
+   "RoughnessOrORDpTex": "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp.T_FineRoad_vgdlejpew_2K_ORDp"
+  },
+  "base_material": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalar_params": [
+   "TileMeters",
+   "UseBaseColorTex",
+   "UseORDpGreen",
+   "RoughnessMin",
+   "RoughnessMax",
+   "WetDarkenFactor",
+   "WetRoughness",
+   "WetnessResponse",
+   "PuddleResponse",
+   "DustResponse",
+   "NormalStrength"
+  ],
+  "texture_params": [
+   "BaseColorTex",
+   "NormalTex",
+   "RoughnessOrORDpTex"
+  ],
+  "vector_params": [
+   "AlbedoTint"
+  ],
+  "used_textures": [
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_N.T_Fine_Road_vgdlejpew_2K_N",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D.T_Fine_Road_vgdlejpew_2K_D",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp.T_FineRoad_vgdlejpew_2K_ORDp"
+  ],
+  "num_expressions": 122
+ },
+ "/Game/Tricity_UT/Environment/Materials/MI_Env_Soil": {
+  "class": "MaterialInstanceConstant",
+  "parent": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalars": {
+   "TileMeters": 2.5,
+   "UseORDpGreen": 0.0,
+   "UseBaseColorTex": 1.0,
+   "RoughnessMin": 0.6000000238418579,
+   "RoughnessMax": 0.9599999785423279,
+   "WetDarkenFactor": 0.36000001430511475,
+   "WetRoughness": 0.15000000596046448,
+   "WetnessResponse": 1.0,
+   "PuddleResponse": 0.7200000286102295,
+   "DustResponse": 0.8500000238418579,
+   "NormalStrength": 1.100000023841858
+  },
+  "vectors": {
+   "AlbedoTint": [
+    0.8600000143051147,
+    0.7799999713897705,
+    0.6600000262260437
+   ]
+  },
+  "textures": {
+   "BaseColorTex": "/Game/Megascans_2K/Surface/08_Soil_Dirt_pjut220/pjut22_2K_Albedo.pjut22_2K_Albedo",
+   "NormalTex": "/Game/Megascans_2K/Surface/08_Soil_Dirt_pjut220/pjut22_2K_Normal.pjut22_2K_Normal",
+   "RoughnessOrORDpTex": "/Game/Megascans_2K/Surface/08_Soil_Dirt_pjut220/pjut22_2K_Roughness.pjut22_2K_Roughness"
+  },
+  "base_material": "/Game/Tricity_UT/Environment/Materials/M_TricitySurface_Weather.M_TricitySurface_Weather",
+  "scalar_params": [
+   "TileMeters",
+   "UseBaseColorTex",
+   "UseORDpGreen",
+   "RoughnessMin",
+   "RoughnessMax",
+   "WetDarkenFactor",
+   "WetRoughness",
+   "WetnessResponse",
+   "PuddleResponse",
+   "DustResponse",
+   "NormalStrength"
+  ],
+  "texture_params": [
+   "BaseColorTex",
+   "NormalTex",
+   "RoughnessOrORDpTex"
+  ],
+  "vector_params": [
+   "AlbedoTint"
+  ],
+  "used_textures": [
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_N.T_Fine_Road_vgdlejpew_2K_N",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D.T_Fine_Road_vgdlejpew_2K_D",
+   "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp.T_FineRoad_vgdlejpew_2K_ORDp"
+  ],
+  "num_expressions": 122
+ },
+ "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_Kerb_BW": {
+  "class": "MaterialInstanceConstant",
+  "parent": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/M_Realism_SignPBR.M_Realism_SignPBR",
+  "scalars": {
+   "Roughness": 0.800000011920929,
+   "Metallic": 0.0
+  },
+  "vectors": {},
+  "textures": {
+   "SignTex": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Textures/T_Realism_Kerb_BW.T_Realism_Kerb_BW"
+  },
+  "base_material": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/M_Realism_SignPBR.M_Realism_SignPBR",
+  "scalar_params": [
+   "Roughness",
+   "Metallic"
+  ],
+  "texture_params": [
+   "SignTex"
+  ],
+  "vector_params": [],
+  "used_textures": [
+   "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Textures/T_Realism_Kerb_BW.T_Realism_Kerb_BW"
+  ],
+  "num_expressions": 3
+ },
+ "/Game/Tricity_UT/MaterialLibrary_India/Masters/M_IN_Road": {
+  "class": "Material",
+  "base_material": "/Game/Tricity_UT/MaterialLibrary_India/Masters/M_IN_Road.M_IN_Road",
+  "scalar_params": [
+   "RepeatMetersU",
+   "RepeatMetersV",
+   "WetnessOverride",
+   "PuddleOverride",
+   "WetnessResponse",
+   "PuddleResponse",
+   "CrackStrength",
+   "DustResponse",
+   "WetDarkenFactor",
+   "UseORMGreenForRoughness",
+   "RoughnessScale",
+   "RoughnessBias",
+   "WetRoughness",
+   "NormalStrength",
+   "UseAOFromRed"
+  ],
+  "texture_params": [
+   "BaseColorTex",
+   "NormalTex",
+   "RoughnessOrORMTex",
+   "CrackMaskTex"
+  ],
+  "vector_params": [
+   "AlbedoTint"
+  ],
+  "used_textures": [
+   "/Game/Megascans/Surfaces/Concrete_Pavement_wfxjchj/T_Concrete_Pavement_wfxjchj_2K_N.T_Concrete_Pavement_wfxjchj_2K_N",
+   "/Game/Megascans/Surfaces/Concrete_Pavement_wfxjchj/T_Concrete_Pavement_wfxjchj_2K_D.T_Concrete_Pavement_wfxjchj_2K_D",
+   "/Game/Tricity_UT/MaterialLibrary_India/StarterTextures/ROAD10/T_IN_ROAD10_Mask.T_IN_ROAD10_Mask",
+   "/Game/Megascans/Surfaces/Concrete_Pavement_wfxjchj/T_ConcretePavement_wfxjchj_2K_ORDp.T_ConcretePavement_wfxjchj_2K_ORDp"
+  ],
+  "num_expressions": 136
+ },
+ "/Game/Tricity_UT/MaterialLibrary_India/Masters/M_IN_RoadMarking": {
+  "class": "Material",
+  "base_material": "/Game/Tricity_UT/MaterialLibrary_India/Masters/M_IN_RoadMarking.M_IN_RoadMarking",
+  "scalar_params": [
+   "RoughnessDry",
+   "NormalStrength"
+  ],
+  "texture_params": [
+   "NormalTex"
+  ],
+  "vector_params": [
+   "MarkingColor"
+  ],
+  "used_textures": [
+   "/Game/Megascans/Surfaces/Concrete_Pavement_wfxjchj/T_Concrete_Pavement_wfxjchj_2K_N.T_Concrete_Pavement_wfxjchj_2K_N"
+  ],
+  "num_expressions": 19
+ },
+ "_t3d_export": {
+  "ok": true,
+  "file": "D:\\uegame\\amityhorror\\WorldCompiler\\m36\\M_TricitySurface_Weather.t3d"
+ }
+}

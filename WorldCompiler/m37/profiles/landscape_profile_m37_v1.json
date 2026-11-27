@@ -1,0 +1,224 @@
+{
+ "schema": "tricity-landscape-profile",
+ "id": "LS_CHD_URBAN_PLAIN",
+ "version": "1.0.0",
+ "notes": "Landscape Engine V2. The regional DEM is the baseline (no fictional relief). Each modifier is a separate, ordered layer so it can be inspected, disabled or regenerated alone. Values marked C are engineering defaults, not surveyed.",
+ "grid": {
+  "spacing_m": 1.0,
+  "component_quads": 63,
+  "sections_per_component": 2,
+  "z_scale_cm": 200.0,
+  "why": "1 m spacing (bicubic from the 4 m corridor DEM, itself from Copernicus GLO-30) so the road grading and footpath hand-off resolve at kerb scale; 127-quad components (2x2 sections of 63)"
+ },
+ "layers_in_order": [
+  {
+   "id": "L0_regional_dem",
+   "kind": "dem",
+   "source": "WorldData/Compiled_v3_corridor/corridor_82a_sukhna/terrain (4 m, from Copernicus GLO-30 N30_E076)",
+   "resample": "bicubic"
+  },
+  {
+   "id": "L0b_dsm_relief_filter",
+   "kind": "lowpass",
+   "enabled": true,
+   "sigma_m": 30.0,
+   "why": "Copernicus GLO-30 is a surface model (DSM): canopy and buildings raise it. Measured on the slice: open road corridors sit 0.35 m below the 40 m-smoothed DEM and building footprints 0.13 m above it; residual std 1.0 m. A 30 m Gaussian keeps the regional slope and removes the 1-4 m blobs. Confidence: INFERRED (no LiDAR/DTM to confirm)."
+  },
+  {
+   "id": "L1_micro_relief",
+   "kind": "noise",
+   "amplitude_m": 0.035,
+   "wavelength_m": 7.0,
+   "octaves": 2,
+   "seed": 3701,
+   "fade_from_paved_m": [
+    3.0,
+    8.0
+   ],
+   "why": "sub-DEM ground roughness only (a few cm, far below DEM accuracy) so flat ground is not a perfect plane; zero near paving"
+  },
+  {
+   "id": "L2_road_grading",
+   "kind": "road_grading",
+   "bury_below_paved_m": 0.3,
+   "clearance_band_m": 1.6,
+   "clearance_below_paved_m": 0.06,
+   "verge_width_m": 3.0,
+   "verge_fall_pct": 2.0,
+   "falloff": {
+    "min_m": 6.0,
+    "embankment_h_per_v": 2.5,
+    "max_m": 30.0,
+    "curve": "smoothstep"
+   },
+   "respect_bridge_decks": true,
+   "bridge_clearance_m": 2.5,
+   "why": "terrain is always below every paved surface (V4 and kept legacy roads), meets the footpath outer face, falls 2 % across the verge, then returns to the DEM over a falloff that widens with the cut/fill height (1:2.5 batter). Gutters, kerbs and drainage belong to the road profile, never to the DEM."
+  },
+  {
+   "id": "L3_drainage",
+   "kind": "swale",
+   "enabled": false,
+   "depth_m": 0.12,
+   "offset_from_footpath_m": 4.5,
+   "width_m": 2.0,
+   "why": "mechanism only; Purv Marg roadside drainage is not surveyed (confidence C) so no swale is cut"
+  },
+  {
+   "id": "L4_construction_overrides",
+   "kind": "polygons",
+   "items": []
+  },
+  {
+   "id": "L5_water",
+   "kind": "osm_water",
+   "enabled": true,
+   "depth_m": 0.8
+  },
+  {
+   "id": "L6_manual_corrections",
+   "kind": "polygons",
+   "items": []
+  }
+ ],
+ "material_layers": [
+  {
+   "name": "GrassGreen",
+   "textures": {
+    "base_color": "/Game/Megascans_2K/Surface/010_Grass_Cut_oeecI0/oeecI_2K_Albedo",
+    "normal": "/Game/Megascans_2K/Surface/010_Grass_Cut_oeecI0/oeecI_2K_Normal",
+    "roughness": "/Game/Megascans_2K/Surface/010_Grass_Cut_oeecI0/oeecI_2K_Roughness",
+    "roughness_channel": "R"
+   },
+   "tile_near_m": 3.0,
+   "tile_far_m": 21.0,
+   "source_licence": "Quixel Megascans via Fab/Bridge (UE-project licence), already in the project"
+  },
+  {
+   "name": "GrassDry",
+   "textures": {
+    "base_color": "/Game/Megascans_2K/Surface/14_Grass_Wild_pjwky20/pjwky2_2K_Albedo",
+    "normal": "/Game/Megascans_2K/Surface/14_Grass_Wild_pjwky20/pjwky2_2K_Normal",
+    "roughness": "/Game/Megascans_2K/Surface/14_Grass_Wild_pjwky20/pjwky2_2K_Roughness",
+    "roughness_channel": "R"
+   },
+   "tile_near_m": 3.5,
+   "tile_far_m": 23.0,
+   "source_licence": "Quixel Megascans via Fab/Bridge (UE-project licence), already in the project"
+  },
+  {
+   "name": "Soil",
+   "textures": {
+    "base_color": "/Game/Megascans_2K/Surface/11_Soil_pftlE20/pftlE2_2K_Albedo",
+    "normal": "/Game/Megascans_2K/Surface/11_Soil_pftlE20/pftlE2_2K_Normal",
+    "roughness": "/Game/Megascans_2K/Surface/11_Soil_pftlE20/pftlE2_2K_Roughness",
+    "roughness_channel": "R"
+   },
+   "tile_near_m": 3.0,
+   "tile_far_m": 19.0,
+   "source_licence": "Quixel Megascans via Fab/Bridge (UE-project licence), already in the project"
+  },
+  {
+   "name": "CompactDirt",
+   "textures": {
+    "base_color": "/Game/Megascans_2K/Surface/12_Soil_Hardened_peDhm20/peDhm2_2K_Albedo",
+    "normal": "/Game/Megascans_2K/Surface/12_Soil_Hardened_peDhm20/peDhm2_2K_Normal",
+    "roughness": "/Game/Megascans_2K/Surface/12_Soil_Hardened_peDhm20/peDhm2_2K_Roughness",
+    "roughness_channel": "R"
+   },
+   "tile_near_m": 3.0,
+   "tile_far_m": 20.0,
+   "source_licence": "Quixel Megascans via Fab/Bridge (UE-project licence), already in the project"
+  },
+  {
+   "name": "Gravel",
+   "textures": {
+    "base_color": "/Game/Megascans/Surfaces/Gravel_Ground_vmgmafun/T_Gravel_Ground_vmgmafun_2K_D",
+    "normal": "/Game/Megascans/Surfaces/Gravel_Ground_vmgmafun/T_Gravel_Ground_vmgmafun_2K_N",
+    "roughness": "/Game/Megascans/Surfaces/Gravel_Ground_vmgmafun/T_GravelGround_vmgmafun_2K_ORDp",
+    "roughness_channel": "G"
+   },
+   "tile_near_m": 2.0,
+   "tile_far_m": 14.0,
+   "source_licence": "Quixel Megascans via Fab/Bridge (UE-project licence), already in the project"
+  },
+  {
+   "name": "RoadsideDust",
+   "textures": {
+    "base_color": "/Game/Megascans_2K/Surface/01_Soil_Sand_pjuuz0/pjuuz_2K_Albedo",
+    "normal": "/Game/Megascans_2K/Surface/01_Soil_Sand_pjuuz0/pjuuz_2K_Normal",
+    "roughness": "/Game/Megascans_2K/Surface/01_Soil_Sand_pjuuz0/pjuuz_2K_Roughness",
+    "roughness_channel": "R"
+   },
+   "tile_near_m": 3.0,
+   "tile_far_m": 18.0,
+   "source_licence": "Quixel Megascans via Fab/Bridge (UE-project licence), already in the project"
+  },
+  {
+   "name": "Rock",
+   "textures": {
+    "base_color": "/Game/Megascans/Surfaces/Rough_Rock_xffjccg/T_Rough_Rock_xffjccg_2K_D",
+    "normal": "/Game/Megascans/Surfaces/Rough_Rock_xffjccg/T_Rough_Rock_xffjccg_2K_N",
+    "roughness": "/Game/Megascans/Surfaces/Rough_Rock_xffjccg/T_RoughRock_xffjccg_2K_ORDp",
+    "roughness_channel": "G"
+   },
+   "tile_near_m": 4.0,
+   "tile_far_m": 25.0,
+   "source_licence": "Quixel Megascans via Fab/Bridge (UE-project licence), already in the project"
+  }
+ ],
+ "weight_rules": {
+  "seed": 3702,
+  "under_paved": {
+   "Soil": 1.0
+  },
+  "roadside_dust_band_m": [
+   0.0,
+   1.2
+  ],
+  "verge_m": [
+   0.0,
+   3.0
+  ],
+  "verge_mix": {
+   "GrassGreen": 0.7,
+   "GrassDry": 0.2,
+   "RoadsideDust": 0.1
+  },
+  "park_mix": {
+   "GrassGreen": 0.8,
+   "GrassDry": 0.15,
+   "Soil": 0.05
+  },
+  "open_ground_mix": {
+   "GrassDry": 0.45,
+   "GrassGreen": 0.25,
+   "Soil": 0.2,
+   "CompactDirt": 0.1
+  },
+  "building_apron_m": 4.0,
+  "building_apron_mix": {
+   "CompactDirt": 0.6,
+   "Soil": 0.25,
+   "Gravel": 0.15
+  },
+  "legacy_shoulder_gravel_m": 1.0,
+  "slope_rock_deg": [
+   28.0,
+   40.0
+  ],
+  "patch_noise": {
+   "wavelength_m": 22.0,
+   "octaves": 3,
+   "contrast": 1.6,
+   "dry_bias_far_m": [
+    40.0,
+    160.0
+   ]
+  },
+  "season": {
+   "dryness": 0.35,
+   "why": "late-autumn default; 0 = monsoon green, 1 = pre-monsoon dry (seasonal parameter, also read by the grass colour)"
+  }
+ }
+}

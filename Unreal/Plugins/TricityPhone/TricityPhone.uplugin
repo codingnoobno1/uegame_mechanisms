@@ -1,0 +1,27 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "TricityPhone",
+  "Description": "In-game Tricity smartphone apps, 10-state authoritative call lifecycle, gateway client & AI NPC fallback.",
+  "Category": "Tricity",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "TricityPhone",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "TricityCore",
+      "Enabled": true
+    },
+    {
+      "Name": "TricityUI",
+      "Enabled": true
+    }
+  ]
+}

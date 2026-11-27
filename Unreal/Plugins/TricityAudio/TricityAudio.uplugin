@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "TricityAudio",
+  "Description": "Unified UE 5.3.2 Audio Mixer/MetaSounds manager: 10-surface footsteps, vehicle RPM bridge, regional ambience.",
+  "Category": "Tricity",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "TricityAudio",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "TricityCore",
+      "Enabled": true
+    }
+  ]
+}

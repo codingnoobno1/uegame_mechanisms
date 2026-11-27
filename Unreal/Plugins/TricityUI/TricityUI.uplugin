@@ -1,0 +1,27 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "TricityUI",
+  "Description": "Centralized 11-layer UI manager, deterministic focus, redesigned main menu & honest async loading screen.",
+  "Category": "Tricity",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "TricityUI",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "TricityCore",
+      "Enabled": true
+    },
+    {
+      "Name": "TricityRendering",
+      "Enabled": true
+    }
+  ]
+}

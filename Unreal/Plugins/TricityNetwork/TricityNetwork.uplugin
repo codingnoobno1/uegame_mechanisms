@@ -1,0 +1,35 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "TricityNetwork",
+	"Description": "Tricity Phase 3E authoritative Unreal multiplayer framework, LAN/EOS sessions, networked characters & Chaos vehicles, ReplicationGraph, persistence, and automation tests.",
+	"Category": "Tricity",
+	"CreatedBy": "Tricity Engineering",
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "TricityNetwork",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{ "Name": "OnlineSubsystem", "Enabled": true },
+		{ "Name": "OnlineSubsystemUtils", "Enabled": true },
+		{ "Name": "OnlineSubsystemNull", "Enabled": true },
+		{ "Name": "ReplicationGraph", "Enabled": true },
+		{ "Name": "ChaosVehiclesPlugin", "Enabled": true },
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "TricityCore", "Enabled": true },
+		{ "Name": "TricityRendering", "Enabled": true },
+		{ "Name": "TricityUI", "Enabled": true },
+		{ "Name": "TricityMap", "Enabled": true },
+		{ "Name": "TricityInventory", "Enabled": true },
+		{ "Name": "TricityWeapons", "Enabled": true },
+		{ "Name": "TricityAudio", "Enabled": true },
+		{ "Name": "TricityPhone", "Enabled": true },
+		{ "Name": "TricityVehicleInteraction", "Enabled": true }
+	]
+}

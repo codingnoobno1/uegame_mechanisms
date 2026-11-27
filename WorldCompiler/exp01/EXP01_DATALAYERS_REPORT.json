@@ -1,0 +1,49 @@
+{
+ "EXP01_Site2": {
+  "data_layer": "/Game/Tricity_UT/GameplayLabs/EXP01/DataLayers/DLA_EXP01_Site2_Near.DLA_EXP01_Site2_Near",
+  "instance": "DataLayer_8471B035437A5A46C0867B9E7C59012F",
+  "near_actors": [
+   "EXP01_Site2_Market_Buildings",
+   "EXP01_Site2_Market_Signs"
+  ],
+  "added": true
+ },
+ "EXP01_TribuneMarket": {
+  "data_layer": "/Game/Tricity_UT/GameplayLabs/EXP01/DataLayers/DLA_EXP01_TribuneMarket_Near.DLA_EXP01_TribuneMarket_Near",
+  "instance": "DataLayer_A6968B5C4F241F55801F36A41D887F87",
+  "near_actors": [
+   "DecalActor10",
+   "DecalActor9",
+   "DecalActor5",
+   "DecalActor15",
+   "DecalActor23",
+   "DecalActor25",
+   "DecalActor18",
+   "EXP01_Lamps",
+   "DecalActor11",
+   "EXP01_Market_Buildings",
+   "DecalActor2",
+   "DecalActor17",
+   "DecalActor13",
+   "DecalActor20",
+   "DecalActor",
+   "DecalActor14",
+   "DecalActor24",
+   "DecalActor6",
+   "DecalActor3",
+   "DecalActor12",
+   "DecalActor26",
+   "DecalActor8",
+   "EXP01_Market_Signs",
+   "DecalActor16",
+   "DecalActor27",
+   "DecalActor7",
+   "DecalActor4",
+   "DecalActor21",
+   "EXP01_Houses_v2",
+   "DecalActor22",
+   "DecalActor19"
+  ],
+  "added": true
+ }
+}

@@ -1,0 +1,67 @@
+# uegame_mechanisms
+
+Source code for the gameplay and world-building mechanisms of **Amity Horror / Tricity**, an Unreal Engine 5.3 open-world project set in Mohali / Tricity.
+
+This repo holds **code, configs and design docs only**. Content assets (`.uasset` / `.umap`, ~80 GB), cooked builds, captures and generated world data stay out.
+
+```
+Unreal/
+  Plugins/          11 self-contained UE plugins (drop into <Project>/Plugins)
+  GameMechanisms/   game-module C++ grouped by mechanism
+  Config/           project .ini files (secrets redacted)
+  amityhorror.uproject
+WorldCompiler/      offline Python engines: map -> roads -> buildings -> UE world
+Docs/               architecture and phase plans
+```
+
+## Unreal plugins (`Unreal/Plugins`)
+
+Each plugin is a complete `.uplugin` + `Source/` and builds on its own inside any UE 5.3 project.
+
+| Plugin | What it does |
+|---|---|
+| TricityCore | Shared gameplay core: identity, interactables, tags, event bus, save contracts, pure C++17 domain kernel |
+| TricityAnimation | Character locomotion, linked combat anim layers, aim offsets, motion warping, hand/foot IK, driving pose |
+| TricityAudio | Audio Mixer / MetaSounds manager: 10-surface footsteps, vehicle RPM bridge, regional ambience |
+| TricityInventory | Data-driven inventory (Primary Data Assets, fragments, FastArraySerializer delta replication) |
+| TricityMap | Full-screen map, minimap data service, A* road-graph navigator |
+| TricityNetwork | Authoritative multiplayer: LAN/EOS sessions, networked characters and Chaos vehicles, ReplicationGraph, persistence, automation tests |
+| TricityPhone | In-game smartphone apps, 10-state call lifecycle, gateway client, AI NPC fallback |
+| TricityRendering | 7-profile graphics orchestration + hysteresis adaptive quality controller |
+| TricityUI | 11-layer UI manager, deterministic focus, main menu, async loading screen |
+| TricityVehicleInteraction | Animated vehicle entry/exit, door sync, motion warping, hand IK, RHD/LHD seat profiles |
+| TricityWeapons | Modular fictional equipment / weapon framework with server validation |
+
+## Game mechanisms (`Unreal/GameMechanisms`)
+
+These files are part of the `amityhorror` game module (`AMITYHORROR_API`). They are grouped here by mechanism for reading and reuse. To build them, put all folders back into one module folder (`Source/amityhorror/`) next to `ModuleBoilerplate/`.
+
+| Mechanism | Files | What it does | Depends on |
+|---|---|---|---|
+| LiftSystem | `LiftCabin`, `LiftDoor`, `LiftCallPanel`, `LiftInsidePanel` | Working elevator: cabin travel, sliding doors, landing call buttons, inside floor panel | — |
+| PortalInterior | `TricityPortal`, `TricityBuildingInterior` | Expanded-interior portals (Mode B, G1 hardened) + proximity-streamed building interiors and instanced props | — |
+| SectorStreaming | `TricitySectorStreaming` | Predictive, seamless three-stage sector representation (EXP-01) | — |
+| EnvironmentWeather | `TricityEnvironmentSubsystem`, `TricityWeatherTypes` | Time of day / weather subsystem | GameShell `AmityGraphicsSettings` |
+| VehicleEnterExit | `TricityVehicleEnterExit` | Minimal E-key enter/exit for Chaos cars | — |
+| GameShell | `AmityStartMenu`, `AmityGraphicsSettings`, `AmityMinimap`, `AmityPerfBenchmark`, `TricityPerfUtils`, `TricityTouchControls`, `TricityStartMap`, `TricityDriveTest`, `TricityM35`, `TricityTerrainEditorLibrary` | Start menu, graphics settings, minimap, perf benchmark, Android touch controls, Shipping-safe start-map override, drive-test harness, M35 arrival zones, editor terrain helpers | TricityUI, TricityMap, and the other mechanisms |
+| ModuleBoilerplate | `amityhorror.Build.cs`, module `.h/.cpp`, `*.Target.cs` | Module and target rules | — |
+
+## WorldCompiler (Python)
+
+An offline, deterministic pipeline that turns open map data into a streamed UE 5.3 world. See [WorldCompiler/README.md](WorldCompiler/README.md) for commands. The folder tree is unchanged so the imports keep working.
+
+| Engine | Where | What it does |
+|---|---|---|
+| Core world pipeline | `extract_map.py`, `compile_region.py`, `validate_world.py`, `build_ue_world.py`, `tricity/` | Download OSM/Overture once -> compile buildings, road graph, land use, 128 m tiles -> validate -> World Partition greybox |
+| Road factory | `refkit_road_factory.py`, `compile_*_v3.py`, `setup_road_lab*_ue.py`, `m35/`, `m36/`, `m37/` | Parametric road kits, IRC marking/profile registries, corridor compilation, M3.5–M3.7 highway/production corridor |
+| PG factory | `pg_factory/` | Procedural G+2 Indian paying-guest buildings |
+| OWS architecture | `ows_arch/` | Aperture and interior/exterior compatibility contracts, architecture kits, far-LOD |
+| EXP-01 | `exp01/` | Sector-streaming experiment bake/import |
+| Environment / labs | `env_*.py`, `setup_*_lab*.py`, `compile_terrain_lab.py`, `compile_sukhna_lake.py`, `mobile_sky_*.py` | Environment audits, terrain / vehicle / gameplay labs, Sukhna Lake |
+| Build and test tooling | `build_android.ps1`, `build_windows_sukhna_shipping.ps1`, `run_*.ps1`, `tests/` | Android and Shipping packaging, drive tests, unit tests |
+
+Generated `WorldData/`, bulk JSON/CSV build reports and the `.venv` are not included. Run the pipeline to regenerate them.
+
+## Engine
+
+Unreal Engine 5.3.2.

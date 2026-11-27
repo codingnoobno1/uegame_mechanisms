@@ -1,0 +1,13 @@
+{
+  "notes": "Manual overrides. Anything listed here is never replaced by procedural greybox on regeneration. Hand-built landmarks (the existing Amity Horror campus) go here.",
+  "exclusion_zones": [
+    {
+      "id": "amity_campus",
+      "center": {"lat": 30.641744, "lon": 76.738906},
+      "radius_m": 230,
+      "reason": "Existing hand-built Amity Horror campus (40.44 acres ~ r 228 m). Procedural buildings suppressed; roads kept.",
+      "suppress": ["buildings"]
+    }
+  ],
+  "suppress_features": []
+}

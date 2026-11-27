@@ -1,0 +1,27 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "TricityWeapons",
+  "Description": "Modular fictional video-game equipment & weapon gameplay framework with server validation.",
+  "Category": "Tricity",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "TricityWeapons",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "TricityCore",
+      "Enabled": true
+    },
+    {
+      "Name": "TricityInventory",
+      "Enabled": true
+    }
+  ]
+}

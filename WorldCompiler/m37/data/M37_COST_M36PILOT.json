@@ -1,0 +1,132 @@
+{
+ "map": "/Game/Tricity_UT/Experiments/M36/LV_RoadFactoryV4_Pilot",
+ "categories": {
+  "Lighting": {
+   "actors": 5,
+   "lights": 1
+  },
+  "M36/Environment": {
+   "actors": 1
+  },
+  "M36/Gameplay": {
+   "actors": 2
+  },
+  "M36/Legacy_v3": {
+   "actors": 52,
+   "mesh_components": 40,
+   "tris_lod0": 73707,
+   "hism_components": 12,
+   "instances": 2822,
+   "tris_lod0_x_instances": 2886421,
+   "shadow_instances": 2822
+  },
+  "M36/RoadV4": {
+   "actors": 24,
+   "mesh_components": 24,
+   "tris_lod0": 3750
+  },
+  "M36/Roadside": {
+   "actors": 19,
+   "hism_components": 5,
+   "instances": 190,
+   "tris_lod0_x_instances": 840202,
+   "shadow_instances": 190,
+   "lights": 14
+  },
+  "M36/Terrain": {
+   "actors": 1,
+   "landscape_components": 16
+  }
+ },
+ "top_instanced_meshes": [
+  [
+   "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_Bollard",
+   658
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/SM_bush01",
+   557
+  ],
+  [
+   "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_MedianHedge_B",
+   501
+  ],
+  [
+   "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_Palm_01",
+   421
+  ],
+  [
+   "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_DrainGrate",
+   237
+  ],
+  [
+   "/Game/AutomotiveBridgeScene/Meshes/Environment/Blocker/SM_straightRoadBlocker",
+   160
+  ],
+  [
+   "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_MedianHedge_A",
+   112
+  ],
+  [
+   "/Engine/BasicShapes/Cube",
+   104
+  ],
+  [
+   "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_TwinArmLamp",
+   84
+  ],
+  [
+   "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_Palm_02",
+   64
+  ],
+  [
+   "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_DirectionSign",
+   62
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree01/SM_green-tree01",
+   22
+  ],
+  [
+   "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree02/SM_green-tree02",
+   22
+  ],
+  [
+   "/Game/AutomotiveBridgeScene/Meshes/Environment/Bridge/SM_LargeSign",
+   8
+  ]
+ ],
+ "materials": {
+  "M_M37_RoadSurface": {
+   "ps": 498,
+   "vs": 141,
+   "samples": 5
+  },
+  "M_M37_Landscape_V2": {
+   "ps": 255,
+   "vs": 134,
+   "samples": 5
+  },
+  "M_M37_Facade": {
+   "ps": 348,
+   "vs": 145,
+   "samples": 3
+  },
+  "M_M37_SimpleSurface": {
+   "ps": 341,
+   "vs": 139,
+   "samples": 3
+  },
+  "M_M37_LampEmissive": {
+   "ps": 250,
+   "vs": 134,
+   "samples": 3
+  },
+  "M_RoadV4_Paint": {
+   "ps": 410,
+   "vs": 139,
+   "samples": 2
+  }
+ },
+ "note": "scene-content inventory from the editor; frame time, GPU time, draw calls and VRAM need a game session"
+}

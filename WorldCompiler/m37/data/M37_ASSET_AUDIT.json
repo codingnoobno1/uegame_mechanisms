@@ -1,0 +1,5764 @@
+{
+ "vegetation": {
+  "PN_OpenWorldFoliage": [
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_01_01",
+    "lods": 4,
+    "tris_lod0": 99,
+    "tris_lod_last": 13,
+    "nanite": false,
+    "size_m": [
+     0.358,
+     0.345,
+     0.512
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.112,
+     0.038,
+     0.025
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_01_02",
+    "lods": 4,
+    "tris_lod0": 231,
+    "tris_lod_last": 29,
+    "nanite": false,
+    "size_m": [
+     0.672,
+     0.762,
+     0.512
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.182,
+     0.067,
+     0.039
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_02_01",
+    "lods": 4,
+    "tris_lod0": 18,
+    "tris_lod_last": 3,
+    "nanite": false,
+    "size_m": [
+     0.333,
+     0.287,
+     0.663
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.034,
+     0.018,
+     0.018
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_02_02",
+    "lods": 4,
+    "tris_lod0": 36,
+    "tris_lod_last": 5,
+    "nanite": false,
+    "size_m": [
+     0.536,
+     0.497,
+     0.673
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.036,
+     0.023,
+     0.011
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_03_01",
+    "lods": 4,
+    "tris_lod0": 18,
+    "tris_lod_last": 3,
+    "nanite": false,
+    "size_m": [
+     0.316,
+     0.295,
+     0.76
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.03,
+     0.018,
+     0.015
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_03_02",
+    "lods": 4,
+    "tris_lod0": 42,
+    "tris_lod_last": 6,
+    "nanite": false,
+    "size_m": [
+     0.5,
+     0.536,
+     0.827
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.038,
+     0.022,
+     0.018
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_04_01",
+    "lods": 4,
+    "tris_lod0": 18,
+    "tris_lod_last": 3,
+    "nanite": false,
+    "size_m": [
+     0.1,
+     0.125,
+     0.335
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.047,
+     0.038,
+     0.031
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_04_02",
+    "lods": 4,
+    "tris_lod0": 54,
+    "tris_lod_last": 7,
+    "nanite": false,
+    "size_m": [
+     0.25,
+     0.196,
+     0.335
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.07,
+     0.054,
+     0.048
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_05_01",
+    "lods": 4,
+    "tris_lod0": 42,
+    "tris_lod_last": 6,
+    "nanite": false,
+    "size_m": [
+     0.221,
+     0.281,
+     0.868
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.162,
+     0.106,
+     0.086
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_05_02",
+    "lods": 4,
+    "tris_lod0": 114,
+    "tris_lod_last": 15,
+    "nanite": false,
+    "size_m": [
+     0.558,
+     0.501,
+     1.059
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.221,
+     0.134,
+     0.109
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_06_01",
+    "lods": 4,
+    "tris_lod0": 18,
+    "tris_lod_last": 3,
+    "nanite": false,
+    "size_m": [
+     0.275,
+     0.18,
+     0.477
+    ],
+    "origin_z_m": -0.003,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.025,
+     0.019,
+     0.016
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_06_02",
+    "lods": 4,
+    "tris_lod0": 42,
+    "tris_lod_last": 6,
+    "nanite": false,
+    "size_m": [
+     0.464,
+     0.394,
+     0.478
+    ],
+    "origin_z_m": -0.003,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.034,
+     0.021,
+     0.02
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_01_01",
+    "lods": 4,
+    "tris_lod0": 86,
+    "tris_lod_last": 11,
+    "nanite": false,
+    "size_m": [
+     0.771,
+     0.707,
+     0.424
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.025,
+     0.024,
+     0.023
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_01_02",
+    "lods": 4,
+    "tris_lod0": 40,
+    "tris_lod_last": 5,
+    "nanite": false,
+    "size_m": [
+     0.533,
+     0.556,
+     0.424
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.021,
+     0.019,
+     0.015
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_01_03",
+    "lods": 4,
+    "tris_lod0": 59,
+    "tris_lod_last": 8,
+    "nanite": false,
+    "size_m": [
+     0.709,
+     0.707,
+     0.417
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.024,
+     0.023,
+     0.017
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_01_04",
+    "lods": 4,
+    "tris_lod0": 30,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.517,
+     0.502,
+     0.417
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.018,
+     0.018,
+     0.014
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_02_01",
+    "lods": 4,
+    "tris_lod0": 32,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.561,
+     0.569,
+     0.617
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.018,
+     0.018,
+     0.014
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_02_02",
+    "lods": 4,
+    "tris_lod0": 61,
+    "tris_lod_last": 8,
+    "nanite": false,
+    "size_m": [
+     0.865,
+     0.828,
+     0.617
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.026,
+     0.023,
+     0.017
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_02_03",
+    "lods": 4,
+    "tris_lod0": 46,
+    "tris_lod_last": 6,
+    "nanite": false,
+    "size_m": [
+     0.594,
+     0.581,
+     0.617
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.023,
+     0.019,
+     0.018
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_02_04",
+    "lods": 4,
+    "tris_lod0": 93,
+    "tris_lod_last": 12,
+    "nanite": false,
+    "size_m": [
+     0.865,
+     0.847,
+     0.619
+    ],
+    "origin_z_m": -0.011,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.027,
+     0.024,
+     0.022
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_03_01",
+    "lods": 4,
+    "tris_lod0": 36,
+    "tris_lod_last": 5,
+    "nanite": false,
+    "size_m": [
+     0.672,
+     0.639,
+     0.811
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.019,
+     0.018,
+     0.015
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_03_02",
+    "lods": 4,
+    "tris_lod0": 60,
+    "tris_lod_last": 8,
+    "nanite": false,
+    "size_m": [
+     0.896,
+     0.858,
+     0.811
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.023,
+     0.022,
+     0.018
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_03_03",
+    "lods": 4,
+    "tris_lod0": 50,
+    "tris_lod_last": 7,
+    "nanite": false,
+    "size_m": [
+     0.747,
+     0.74,
+     0.82
+    ],
+    "origin_z_m": -0.018,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.022,
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_03_04",
+    "lods": 4,
+    "tris_lod0": 86,
+    "tris_lod_last": 11,
+    "nanite": false,
+    "size_m": [
+     0.857,
+     0.839,
+     0.825
+    ],
+    "origin_z_m": -0.023,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.026,
+     0.022,
+     0.02
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_01",
+    "lods": 4,
+    "tris_lod0": 149,
+    "tris_lod_last": 19,
+    "nanite": false,
+    "size_m": [
+     0.493,
+     0.507,
+     0.443
+    ],
+    "origin_z_m": -0.007,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.069,
+     0.056,
+     0.052
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_02",
+    "lods": 4,
+    "tris_lod0": 215,
+    "tris_lod_last": 27,
+    "nanite": false,
+    "size_m": [
+     0.581,
+     0.613,
+     0.448
+    ],
+    "origin_z_m": -0.005,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.078,
+     0.06,
+     0.052
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_03",
+    "lods": 4,
+    "tris_lod0": 123,
+    "tris_lod_last": 16,
+    "nanite": false,
+    "size_m": [
+     0.467,
+     0.507,
+     0.441
+    ],
+    "origin_z_m": -0.005,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.066,
+     0.049,
+     0.04
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_04",
+    "lods": 4,
+    "tris_lod0": 228,
+    "tris_lod_last": 29,
+    "nanite": false,
+    "size_m": [
+     0.663,
+     0.63,
+     0.452
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.084,
+     0.065,
+     0.056
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_01",
+    "lods": 4,
+    "tris_lod0": 124,
+    "tris_lod_last": 16,
+    "nanite": false,
+    "size_m": [
+     0.493,
+     0.535,
+     0.58
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.044,
+     0.037,
+     0.034
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_02",
+    "lods": 4,
+    "tris_lod0": 200,
+    "tris_lod_last": 25,
+    "nanite": false,
+    "size_m": [
+     0.662,
+     0.659,
+     0.609
+    ],
+    "origin_z_m": -0.015,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.063,
+     0.052,
+     0.045
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_03",
+    "lods": 4,
+    "tris_lod0": 140,
+    "tris_lod_last": 18,
+    "nanite": false,
+    "size_m": [
+     0.48,
+     0.526,
+     0.58
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.05,
+     0.038,
+     0.035
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_04",
+    "lods": 4,
+    "tris_lod0": 245,
+    "tris_lod_last": 31,
+    "nanite": false,
+    "size_m": [
+     0.662,
+     0.674,
+     0.609
+    ],
+    "origin_z_m": -0.015,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.068,
+     0.054,
+     0.046
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_03_01",
+    "lods": 4,
+    "tris_lod0": 120,
+    "tris_lod_last": 15,
+    "nanite": false,
+    "size_m": [
+     0.492,
+     0.648,
+     0.772
+    ],
+    "origin_z_m": -0.011,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.045,
+     0.039,
+     0.037
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_03_02",
+    "lods": 4,
+    "tris_lod0": 229,
+    "tris_lod_last": 29,
+    "nanite": false,
+    "size_m": [
+     0.811,
+     0.791,
+     0.799
+    ],
+    "origin_z_m": -0.021,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.052,
+     0.042,
+     0.036
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_03_03",
+    "lods": 4,
+    "tris_lod0": 144,
+    "tris_lod_last": 18,
+    "nanite": false,
+    "size_m": [
+     0.492,
+     0.648,
+     0.772
+    ],
+    "origin_z_m": -0.011,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.047,
+     0.041,
+     0.037
+    ]
+   },
+   {
+    "path": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_03_04",
+    "lods": 4,
+    "tris_lod0": 253,
+    "tris_lod_last": 32,
+    "nanite": false,
+    "size_m": [
+     0.811,
+     0.791,
+     0.799
+    ],
+    "origin_z_m": -0.021,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/PN_OpenWorldFoliage/Materials/MI_OpenWorldFoliage",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.052,
+     0.04,
+     0.036
+    ]
+   }
+  ],
+  "Megascans_ThatchingGrass": [
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var10_lod1",
+    "lods": 4,
+    "tris_lod0": 30,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.117,
+     0.116,
+     0.003
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var11_lod1",
+    "lods": 4,
+    "tris_lod0": 12,
+    "tris_lod_last": 3,
+    "nanite": false,
+    "size_m": [
+     0.073,
+     0.067,
+     0.001
+    ],
+    "origin_z_m": -0.0,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var12_lod1",
+    "lods": 4,
+    "tris_lod0": 770,
+    "tris_lod_last": 6,
+    "nanite": false,
+    "size_m": [
+     0.474,
+     0.407,
+     0.425
+    ],
+    "origin_z_m": -0.01,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var13_lod1",
+    "lods": 4,
+    "tris_lod0": 18,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.106,
+     0.151,
+     0.005
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var14_lod1",
+    "lods": 4,
+    "tris_lod0": 716,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.333,
+     0.37,
+     0.373
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var15_lod1",
+    "lods": 4,
+    "tris_lod0": 756,
+    "tris_lod_last": 9,
+    "nanite": false,
+    "size_m": [
+     0.415,
+     0.327,
+     0.363
+    ],
+    "origin_z_m": -0.019,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var16_lod1",
+    "lods": 4,
+    "tris_lod0": 226,
+    "tris_lod_last": 5,
+    "nanite": false,
+    "size_m": [
+     0.244,
+     0.269,
+     0.313
+    ],
+    "origin_z_m": -0.008,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var17_lod1",
+    "lods": 4,
+    "tris_lod0": 706,
+    "tris_lod_last": 5,
+    "nanite": false,
+    "size_m": [
+     0.18,
+     0.214,
+     0.271
+    ],
+    "origin_z_m": -0.007,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var18_lod1",
+    "lods": 4,
+    "tris_lod0": 549,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.234,
+     0.247,
+     0.235
+    ],
+    "origin_z_m": -0.007,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var19_lod1",
+    "lods": 4,
+    "tris_lod0": 445,
+    "tris_lod_last": 8,
+    "nanite": false,
+    "size_m": [
+     0.253,
+     0.219,
+     0.193
+    ],
+    "origin_z_m": -0.015,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var1_lod1",
+    "lods": 4,
+    "tris_lod0": 678,
+    "tris_lod_last": 3,
+    "nanite": false,
+    "size_m": [
+     0.423,
+     0.478,
+     0.614
+    ],
+    "origin_z_m": -0.024,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var20_lod1",
+    "lods": 4,
+    "tris_lod0": 636,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.229,
+     0.222,
+     0.186
+    ],
+    "origin_z_m": -0.003,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var2_lod1",
+    "lods": 4,
+    "tris_lod0": 192,
+    "tris_lod_last": 3,
+    "nanite": false,
+    "size_m": [
+     0.144,
+     0.123,
+     0.172
+    ],
+    "origin_z_m": -0.004,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var3_lod1",
+    "lods": 4,
+    "tris_lod0": 496,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.19,
+     0.181,
+     0.1
+    ],
+    "origin_z_m": -0.019,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var4_lod1",
+    "lods": 4,
+    "tris_lod0": 475,
+    "tris_lod_last": 5,
+    "nanite": false,
+    "size_m": [
+     0.155,
+     0.148,
+     0.128
+    ],
+    "origin_z_m": -0.015,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var5_lod1",
+    "lods": 4,
+    "tris_lod0": 315,
+    "tris_lod_last": 3,
+    "nanite": false,
+    "size_m": [
+     0.116,
+     0.096,
+     0.13
+    ],
+    "origin_z_m": -0.004,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var6_lod1",
+    "lods": 4,
+    "tris_lod0": 653,
+    "tris_lod_last": 5,
+    "nanite": false,
+    "size_m": [
+     0.115,
+     0.104,
+     0.095
+    ],
+    "origin_z_m": -0.003,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var7_lod1",
+    "lods": 4,
+    "tris_lod0": 688,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.163,
+     0.108,
+     0.071
+    ],
+    "origin_z_m": -0.003,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var8_lod1",
+    "lods": 4,
+    "tris_lod0": 36,
+    "tris_lod_last": 4,
+    "nanite": false,
+    "size_m": [
+     0.11,
+     0.098,
+     0.005
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var9_lod1",
+    "lods": 4,
+    "tris_lod0": 36,
+    "tris_lod_last": 3,
+    "nanite": false,
+    "size_m": [
+     0.1,
+     0.092,
+     0.003
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "mat": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/MI_Thatching_Grass_uddmcgbia_Billboard_2K",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.38,
+     0.18,
+     0.08
+    ]
+   }
+  ],
+  "STF_LandscapePro": [
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/SM_BoughGroup01",
+    "lods": 3,
+    "tris_lod0": 2367,
+    "tris_lod_last": 1110,
+    "nanite": false,
+    "size_m": [
+     1.646,
+     1.732,
+     0.586
+    ],
+    "origin_z_m": -0.126,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/MI_bough_bark_Inst",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "02 - Default",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/MI_bough_leafs_noWind_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.75,
+     0.562
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/SM_BoughGroup02",
+    "lods": 3,
+    "tris_lod0": 1291,
+    "tris_lod_last": 739,
+    "nanite": false,
+    "size_m": [
+     1.53,
+     0.873,
+     0.641
+    ],
+    "origin_z_m": -0.234,
+    "materials": [
+     {
+      "slot": "MI_bough_leafs_noWind_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/MI_bough_bark_Inst",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_bough_bark_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/MI_bough_leafs_noWind_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.75,
+     0.562
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/SM_BoughGroup03",
+    "lods": 3,
+    "tris_lod0": 1327,
+    "tris_lod_last": 862,
+    "nanite": false,
+    "size_m": [
+     0.692,
+     2.066,
+     0.363
+    ],
+    "origin_z_m": -0.164,
+    "materials": [
+     {
+      "slot": "MI_bough_bark_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/MI_bough_bark_Inst",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_bough_leafs_noWind_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/MI_bough_leafs_noWind_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.75,
+     0.562
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/BrokenTree/SM_tree_dead",
+    "lods": 1,
+    "tris_lod0": 4802,
+    "nanite": false,
+    "size_m": [
+     1.079,
+     0.148,
+     0.183
+    ],
+    "origin_z_m": -0.082,
+    "materials": [
+     {
+      "slot": "tree_dead_material",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/BrokenTree/M_tree_dead_material",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/SM_bush01",
+    "lods": 3,
+    "tris_lod0": 4293,
+    "tris_lod_last": 42,
+    "nanite": false,
+    "size_m": [
+     0.966,
+     1.066,
+     1.242
+    ],
+    "origin_z_m": -0.023,
+    "materials": [
+     {
+      "slot": "lod03",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_lod03_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "lod00-bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_bark_material_master_lod00_Inst",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "lod00-leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_leafs_material_master_lod00_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "lod01-bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_bark_material_master_lod01_Inst",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "lod01-leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/MI_bush_leafs_material_master_lod01_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.1,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover01",
+    "lods": 1,
+    "tris_lod0": 84,
+    "nanite": false,
+    "size_m": [
+     1.091,
+     0.941,
+     0.034
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/MI_clover_mat_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover02",
+    "lods": 1,
+    "tris_lod0": 72,
+    "nanite": false,
+    "size_m": [
+     0.394,
+     0.433,
+     0.015
+    ],
+    "origin_z_m": -0.0,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/MI_clover_mat_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover03",
+    "lods": 1,
+    "tris_lod0": 79,
+    "nanite": false,
+    "size_m": [
+     0.568,
+     0.337,
+     0.018
+    ],
+    "origin_z_m": -0.0,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/MI_clover_mat_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree01/SM_dead-tree01",
+    "lods": 5,
+    "tris_lod0": 15872,
+    "tris_lod_last": 40,
+    "nanite": false,
+    "size_m": [
+     7.648,
+     8.786,
+     7.448
+    ],
+    "origin_z_m": -0.107,
+    "materials": [
+     {
+      "slot": "MI_dead-tree-lod03",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree01/MI_dead-tree-lod03",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree01/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree01/MI_dead-tree-leafs_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.4,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree02/SM_dead-tree02",
+    "lods": 5,
+    "tris_lod0": 20977,
+    "tris_lod_last": 40,
+    "nanite": false,
+    "size_m": [
+     7.334,
+     7.928,
+     9.058
+    ],
+    "origin_z_m": -0.107,
+    "materials": [
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree02/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree02/MI_dead-tree-leafs_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-lod03",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree02/MI_dead-tree-lod03",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree03/SM_dead-tree03",
+    "lods": 5,
+    "tris_lod0": 8780,
+    "tris_lod_last": 36,
+    "nanite": false,
+    "size_m": [
+     5.917,
+     6.243,
+     5.961
+    ],
+    "origin_z_m": -0.117,
+    "materials": [
+     {
+      "slot": "MI_dead-tree-lod03",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree03/MI_dead-tree-lod03",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree03/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree03/MI_dead-tree-leafs_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree04/SM_dead-tree04",
+    "lods": 5,
+    "tris_lod0": 5753,
+    "tris_lod_last": 40,
+    "nanite": false,
+    "size_m": [
+     5.342,
+     4.195,
+     4.981
+    ],
+    "origin_z_m": -0.103,
+    "materials": [
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree04/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree04/MI_dead-tree-leafs_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-lod3",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree04/MI_dead-tree-lod3",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree05/SM_dead-tree05",
+    "lods": 5,
+    "tris_lod0": 22585,
+    "tris_lod_last": 44,
+    "nanite": false,
+    "size_m": [
+     7.527,
+     7.818,
+     9.435
+    ],
+    "origin_z_m": -0.123,
+    "materials": [
+     {
+      "slot": "MI_dead-tree-lod3_master_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree05/MI_dead-tree-lod3_master_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree05/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree05/MI_dead-tree-leafs_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/Farn2/SM_new_farn01",
+    "lods": 3,
+    "tris_lod0": 2090,
+    "tris_lod_last": 314,
+    "nanite": false,
+    "size_m": [
+     0.711,
+     0.762,
+     0.274
+    ],
+    "origin_z_m": -0.004,
+    "materials": [
+     {
+      "slot": "M_farn2_material_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/Farn2/SM_new_farn_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.2,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/Farn2/SM_new_farn02",
+    "lods": 3,
+    "tris_lod0": 1665,
+    "tris_lod_last": 167,
+    "nanite": false,
+    "size_m": [
+     0.83,
+     0.824,
+     0.201
+    ],
+    "origin_z_m": -0.003,
+    "materials": [
+     {
+      "slot": "M_farn2_material_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/Farn2/SM_new_farn_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.2,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/SM_FarnGroup01",
+    "lods": 3,
+    "tris_lod0": 142,
+    "tris_lod_last": 43,
+    "nanite": false,
+    "size_m": [
+     2.225,
+     1.55,
+     0.584
+    ],
+    "origin_z_m": -0.117,
+    "materials": [
+     {
+      "slot": "MI_farn_material_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/MI_farn_material_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.15,
+     0.07
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/SM_FarnGroup02",
+    "lods": 3,
+    "tris_lod0": 125,
+    "tris_lod_last": 38,
+    "nanite": false,
+    "size_m": [
+     1.927,
+     1.27,
+     0.43
+    ],
+    "origin_z_m": -0.102,
+    "materials": [
+     {
+      "slot": "MI_farn_material_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/MI_farn_material_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.15,
+     0.07
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/SM_FarnGroup03",
+    "lods": 3,
+    "tris_lod0": 129,
+    "tris_lod_last": 39,
+    "nanite": false,
+    "size_m": [
+     1.864,
+     2.058,
+     0.609
+    ],
+    "origin_z_m": -0.102,
+    "materials": [
+     {
+      "slot": "MI_farn_material_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/MI_farn_material_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.15,
+     0.07
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_FlowerGroup01",
+    "lods": 2,
+    "tris_lod0": 52,
+    "tris_lod_last": 11,
+    "nanite": false,
+    "size_m": [
+     0.314,
+     0.256,
+     0.517
+    ],
+    "origin_z_m": -0.0,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.017
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_FlowerGroup02",
+    "lods": 4,
+    "tris_lod0": 147,
+    "tris_lod_last": 15,
+    "nanite": false,
+    "size_m": [
+     0.643,
+     0.836,
+     0.468
+    ],
+    "origin_z_m": -0.004,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup01",
+    "lods": 4,
+    "tris_lod0": 365,
+    "tris_lod_last": 11,
+    "nanite": false,
+    "size_m": [
+     0.416,
+     0.412,
+     0.336
+    ],
+    "origin_z_m": -0.007,
+    "materials": [
+     {
+      "slot": "Material #28",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_grass",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.08,
+     0.045,
+     0.02
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup02",
+    "lods": 4,
+    "tris_lod0": 274,
+    "tris_lod_last": 14,
+    "nanite": false,
+    "size_m": [
+     0.346,
+     0.255,
+     0.316
+    ],
+    "origin_z_m": -0.003,
+    "materials": [
+     {
+      "slot": "Material #28",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_grass",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.08,
+     0.045,
+     0.02
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup03",
+    "lods": 4,
+    "tris_lod0": 152,
+    "tris_lod_last": 8,
+    "nanite": false,
+    "size_m": [
+     0.435,
+     0.394,
+     0.865
+    ],
+    "origin_z_m": -0.006,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_highgrass",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.06,
+     0.03,
+     0.02
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_LargePlant",
+    "lods": 2,
+    "tris_lod0": 27,
+    "tris_lod_last": 7,
+    "nanite": false,
+    "size_m": [
+     0.276,
+     0.239,
+     0.602
+    ],
+    "origin_z_m": -0.0,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.005
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_PlantGroup01",
+    "lods": 4,
+    "tris_lod0": 143,
+    "tris_lod_last": 15,
+    "nanite": false,
+    "size_m": [
+     0.627,
+     0.63,
+     0.274
+    ],
+    "origin_z_m": -0.054,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.5,
+     0.2,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_WeathGroup01",
+    "lods": 3,
+    "tris_lod0": 1002,
+    "tris_lod_last": 301,
+    "nanite": false,
+    "size_m": [
+     1.132,
+     1.177,
+     1.165
+    ],
+    "origin_z_m": -0.021,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.078,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_WeathGroup02",
+    "lods": 3,
+    "tris_lod0": 488,
+    "tris_lod_last": 147,
+    "nanite": false,
+    "size_m": [
+     0.75,
+     0.822,
+     1.237
+    ],
+    "origin_z_m": -0.024,
+    "materials": [
+     {
+      "slot": "Material #25",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/MI_grass_master_inst_plants",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0,
+     0.053,
+     0.028
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush01_lod00",
+    "lods": 4,
+    "tris_lod0": 1398,
+    "tris_lod_last": 16,
+    "nanite": false,
+    "size_m": [
+     1.186,
+     1.23,
+     0.975
+    ],
+    "origin_z_m": -0.119,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/M_grass_bush_billboard_main_mat_master_inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "WorldGridMaterial",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/MI_grass_bush_mat_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.2,
+     0.1,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush02_lod00",
+    "lods": 4,
+    "tris_lod0": 1965,
+    "tris_lod_last": 16,
+    "nanite": false,
+    "size_m": [
+     1.331,
+     1.396,
+     0.995
+    ],
+    "origin_z_m": -0.138,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/M_grass_bush_billboard_main_mat_master_inst_Inst1",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "WorldGridMaterial",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/MI_grass_bush_mat_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.2,
+     0.1,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush03_lod00",
+    "lods": 4,
+    "tris_lod0": 2040,
+    "tris_lod_last": 16,
+    "nanite": false,
+    "size_m": [
+     1.22,
+     1.15,
+     0.996
+    ],
+    "origin_z_m": -0.152,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/M_grass_bush_billboard_main_mat_master_inst_Inst2",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "WorldGridMaterial",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/MI_grass_bush_mat_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.2,
+     0.1,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush04_lod00",
+    "lods": 4,
+    "tris_lod0": 1900,
+    "tris_lod_last": 16,
+    "nanite": false,
+    "size_m": [
+     1.588,
+     1.136,
+     0.973
+    ],
+    "origin_z_m": -0.13,
+    "materials": [
+     {
+      "slot": "01 - Default",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/M_grass_bush_billboard_main_mat_master_inst_Inst3",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "WorldGridMaterial",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/MI_grass_bush_mat_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.2,
+     0.1,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree01/SM_green-tree01",
+    "lods": 5,
+    "tris_lod0": 15872,
+    "tris_lod_last": 40,
+    "nanite": false,
+    "size_m": [
+     7.648,
+     8.786,
+     7.448
+    ],
+    "origin_z_m": -0.107,
+    "materials": [
+     {
+      "slot": "MI_dead-tree-lod03",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree01/MI_dead-tree-lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree01/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree01/MI_dead-tree-leafs_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.4,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree02/SM_green-tree02",
+    "lods": 5,
+    "tris_lod0": 20977,
+    "tris_lod_last": 40,
+    "nanite": false,
+    "size_m": [
+     7.334,
+     7.928,
+     9.058
+    ],
+    "origin_z_m": -0.107,
+    "materials": [
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree02/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree02/MI_dead-tree-leafs_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-lod03",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree02/MI_dead-tree-lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree03/SM_dead-tree03",
+    "lods": 5,
+    "tris_lod0": 8780,
+    "tris_lod_last": 36,
+    "nanite": false,
+    "size_m": [
+     5.917,
+     6.243,
+     5.961
+    ],
+    "origin_z_m": -0.117,
+    "materials": [
+     {
+      "slot": "MI_dead-tree-lod03",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree03/MI_dead-tree-lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree03/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree03/MI_dead-tree-leafs_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree04/SM_dead-tree04",
+    "lods": 5,
+    "tris_lod0": 5753,
+    "tris_lod_last": 40,
+    "nanite": false,
+    "size_m": [
+     5.342,
+     4.195,
+     4.981
+    ],
+    "origin_z_m": -0.103,
+    "materials": [
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree04/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree04/MI_dead-tree-leafs_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-lod3",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree04/MI_dead-tree-lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree05/SM_dead-tree05",
+    "lods": 5,
+    "tris_lod0": 22585,
+    "tris_lod_last": 44,
+    "nanite": false,
+    "size_m": [
+     7.527,
+     7.818,
+     9.435
+    ],
+    "origin_z_m": -0.123,
+    "materials": [
+     {
+      "slot": "MI_dead-tree-lod3_master_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree05/MI_dead-tree-lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_tree_dead_bark_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree05/MI_tree_dead_bark_master_Inst_lod00",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_dead-tree-leafs_master_Inst_lod00",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree05/MI_dead-tree-leafs_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/SM_NettleGroup01",
+    "lods": 4,
+    "tris_lod0": 579,
+    "tris_lod_last": 46,
+    "nanite": false,
+    "size_m": [
+     1.16,
+     1.032,
+     1.208
+    ],
+    "origin_z_m": -0.057,
+    "materials": [
+     {
+      "slot": "lod03",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/M_Nettle_Master_lod03_Inst_Group01",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "mat",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/MI_nessel_leafs_master_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.5,
+     0.3,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/SM_NettleGroup02",
+    "lods": 4,
+    "tris_lod0": 1012,
+    "tris_lod_last": 45,
+    "nanite": false,
+    "size_m": [
+     1.074,
+     1.292,
+     1.393
+    ],
+    "origin_z_m": -0.049,
+    "materials": [
+     {
+      "slot": "M_Nettle_Master_lod03_Inst_Group02",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/M_Nettle_Master_lod03_Inst_Group02",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_nessel_leafs_master_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/MI_nessel_leafs_master_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.3,
+     0.1,
+     0.05
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small01/SM_pine-small01",
+    "lods": 4,
+    "tris_lod0": 530,
+    "tris_lod_last": 46,
+    "nanite": false,
+    "size_m": [
+     2.199,
+     2.068,
+     3.13
+    ],
+    "origin_z_m": -0.082,
+    "materials": [
+     {
+      "slot": "MI_lod00_bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small01/MI_lod00_bark",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00_leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small01/MI_lod00_leafs",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_pines_lod3_master_Inst_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small01/MI_pines_lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.5,
+     0.2,
+     0.025
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small02/SM_pine-small02",
+    "lods": 4,
+    "tris_lod0": 286,
+    "tris_lod_last": 48,
+    "nanite": false,
+    "size_m": [
+     1.832,
+     1.905,
+     1.884
+    ],
+    "origin_z_m": -0.082,
+    "materials": [
+     {
+      "slot": "MI_lod00_bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small02/MI_lod00_bark",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00_leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small02/MI_lod00_leafs",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_pines_lod3_master_Inst_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small02/MI_pines_lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.5,
+     0.2,
+     0.025
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small03/SM_pine-small03",
+    "lods": 4,
+    "tris_lod0": 390,
+    "tris_lod_last": 46,
+    "nanite": false,
+    "size_m": [
+     1.68,
+     1.65,
+     2.28
+    ],
+    "origin_z_m": -0.081,
+    "materials": [
+     {
+      "slot": "MI_lod00_bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small03/MI_lod00_bark",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00_leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small03/MI_lod00_leafs",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "MI_pines_lod3_master_Inst_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small03/MI_pines_lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.5,
+     0.2,
+     0.025
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine01/SM_pine01",
+    "lods": 5,
+    "tris_lod0": 13033,
+    "tris_lod_last": 40,
+    "nanite": false,
+    "size_m": [
+     5.2,
+     5.52,
+     10.035
+    ],
+    "origin_z_m": -0.109,
+    "materials": [
+     {
+      "slot": "MI_pines_lod3_master_Inst_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine01/MI_pines_lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00-2_bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine01/MI_lod00-2_bark",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00-2_leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine01/MI_lod00-2_leafs",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.6,
+     0.5,
+     0.2,
+     0.0
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine02/SM_pine02",
+    "lods": 5,
+    "tris_lod0": 12007,
+    "tris_lod_last": 40,
+    "nanite": false,
+    "size_m": [
+     5.633,
+     5.289,
+     10.895
+    ],
+    "origin_z_m": -0.101,
+    "materials": [
+     {
+      "slot": "MI_pines_lod3_master_Inst_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine02/MI_pines_lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00-2_bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine02/MI_lod00-2_bark",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00-2_leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine02/MI_lod00-2_leafs",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.6,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine03/SM_pine03",
+    "lods": 5,
+    "tris_lod0": 9688,
+    "tris_lod_last": 39,
+    "nanite": false,
+    "size_m": [
+     4.778,
+     5.247,
+     9.543
+    ],
+    "origin_z_m": -0.109,
+    "materials": [
+     {
+      "slot": "MI_pines_lod3_master_Inst_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine03/MI_pines_lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00-2_bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine03/MI_lod00-2_bark",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00-2_leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine03/MI_lod00-2_leafs",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.6,
+     0.5,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine04/SM_pine04",
+    "lods": 5,
+    "tris_lod0": 15805,
+    "tris_lod_last": 47,
+    "nanite": false,
+    "size_m": [
+     5.978,
+     5.238,
+     12.584
+    ],
+    "origin_z_m": -0.106,
+    "materials": [
+     {
+      "slot": "MI_pines_lod3_master_Inst_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine04/MI_pines_lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00_bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine04/MI_lod00_bark",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00_leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine04/MI_lod00_leafs",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.6,
+     0.5,
+     0.2,
+     0.08
+    ]
+   },
+   {
+    "path": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine05/SM_pine05",
+    "lods": 5,
+    "tris_lod0": 20862,
+    "tris_lod_last": 39,
+    "nanite": false,
+    "size_m": [
+     6.019,
+     5.799,
+     14.487
+    ],
+    "origin_z_m": -0.097,
+    "materials": [
+     {
+      "slot": "MI_pines_lod3_master_Inst_Inst",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine05/MI_pines_lod3_master_Inst_Inst",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00_bark",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine05/MI_lod00_bark",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "MI_lod00_leafs",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine05/MI_lod00_leafs",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "09 - Default",
+      "mat": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine05/MI_lod00_bark",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.6,
+     0.5,
+     0.35,
+     0.03
+    ]
+   }
+  ],
+  "EnvironmentPack1": [
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_Foliage_treesflatcluster_01",
+    "lods": 1,
+    "tris_lod0": 128,
+    "nanite": false,
+    "size_m": [
+     36.648,
+     4.754,
+     11.414
+    ],
+    "origin_z_m": -0.036,
+    "materials": [
+     {
+      "slot": "M_UN_Foliage_treesflat_jj_01_Color_Mat",
+      "mat": "/Game/EnvironmentPack1/Materials/M_UN_Foliage_treesflat_jj_01_Color_Mat",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_Foliage_treesflatcluster_02",
+    "lods": 1,
+    "tris_lod0": 226,
+    "nanite": false,
+    "size_m": [
+     41.354,
+     16.191,
+     10.276
+    ],
+    "origin_z_m": -0.036,
+    "materials": [
+     {
+      "slot": "M_UN_Foliage_treesflat_jj_01_Color_Mat",
+      "mat": "/Game/EnvironmentPack1/Materials/M_UN_Foliage_treesflat_jj_01_Color_Mat",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_Grass_LargeClump",
+    "lods": 1,
+    "tris_lod0": 252,
+    "nanite": false,
+    "size_m": [
+     6.549,
+     4.185,
+     0.836
+    ],
+    "origin_z_m": -0.082,
+    "materials": [
+     {
+      "slot": "M_Grass1",
+      "mat": "/Game/EnvironmentPack1/Materials/M_Grass1",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_Grass_smallClump",
+    "lods": 1,
+    "tris_lod0": 36,
+    "nanite": false,
+    "size_m": [
+     3.097,
+     1.716,
+     0.818
+    ],
+    "origin_z_m": -0.064,
+    "materials": [
+     {
+      "slot": "M_Grass1",
+      "mat": "/Game/EnvironmentPack1/Materials/M_Grass1",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_GrassClump_02",
+    "lods": 1,
+    "tris_lod0": 12,
+    "nanite": false,
+    "size_m": [
+     0.468,
+     0.545,
+     0.471
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "M_Grass1",
+      "mat": "/Game/EnvironmentPack1/Materials/M_Grass1",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_GrassTuft",
+    "lods": 1,
+    "tris_lod0": 12,
+    "nanite": false,
+    "size_m": [
+     1.755,
+     1.806,
+     1.412
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "M_Grass1",
+      "mat": "/Game/EnvironmentPack1/Materials/M_Grass1",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_Ivy_Clump",
+    "lods": 1,
+    "tris_lod0": 191,
+    "nanite": false,
+    "size_m": [
+     1.15,
+     0.643,
+     1.617
+    ],
+    "origin_z_m": -1.352,
+    "materials": [
+     {
+      "slot": "M_IvyWall_01_Emissive",
+      "mat": "/Game/EnvironmentPack1/Materials/M_IvyWall_01_Emissive",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_Ivy_Planter_01",
+    "lods": 1,
+    "tris_lod0": 219,
+    "nanite": false,
+    "size_m": [
+     1.229,
+     0.686,
+     1.617
+    ],
+    "origin_z_m": -1.352,
+    "materials": [
+     {
+      "slot": "M_Building_01",
+      "mat": "/Game/EnvironmentPack1/Materials/M_Building_01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "M_IvyWall_01",
+      "mat": "/Game/EnvironmentPack1/Materials/M_IvyWall_01",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_IvyWall_01",
+    "lods": 1,
+    "tris_lod0": 319,
+    "nanite": false,
+    "size_m": [
+     2.901,
+     1.135,
+     5.977
+    ],
+    "origin_z_m": -0.005,
+    "materials": [
+     {
+      "slot": "M_IvyWall_01T_IvyWall_01",
+      "mat": "/Game/EnvironmentPack1/Materials/M_IvyWall_01T_IvyWall_01",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_Oaktree",
+    "lods": 1,
+    "tris_lod0": 2498,
+    "nanite": false,
+    "size_m": [
+     11.813,
+     9.066,
+     9.555
+    ],
+    "origin_z_m": -0.519,
+    "materials": [
+     {
+      "slot": "M_OakTree",
+      "mat": "/Game/EnvironmentPack1/Materials/M_OakTree",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/EnvironmentPack1/Meshes/Props/SM_OaktreeCanopy",
+    "lods": 1,
+    "tris_lod0": 436,
+    "nanite": false,
+    "size_m": [
+     16.696,
+     11.548,
+     7.007
+    ],
+    "origin_z_m": 2.963,
+    "materials": [
+     {
+      "slot": "M_OakTree_Leaves",
+      "mat": "/Game/EnvironmentPack1/Materials/M_OakTree_Leaves",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   }
+  ],
+  "AutomotiveBridge_Foliage": [
+   {
+    "path": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Grass_01",
+    "lods": 3,
+    "tris_lod0": 3660,
+    "tris_lod_last": 915,
+    "nanite": false,
+    "size_m": [
+     0.68,
+     0.255,
+     0.642
+    ],
+    "origin_z_m": -0.284,
+    "materials": [
+     {
+      "slot": "02 - Default46",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/M_Grass_01",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.0,
+     0.98
+    ]
+   },
+   {
+    "path": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_01",
+    "lods": 1,
+    "tris_lod0": 6270,
+    "nanite": false,
+    "size_m": [
+     0.14,
+     0.139,
+     0.305
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Green_Herb_00_billboard_inst",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb_Billboard",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_02",
+    "lods": 1,
+    "tris_lod0": 3844,
+    "nanite": false,
+    "size_m": [
+     0.13,
+     0.114,
+     0.253
+    ],
+    "origin_z_m": -0.003,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Green_Herb_00_billboard_inst",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb_Billboard",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_03",
+    "lods": 1,
+    "tris_lod0": 4076,
+    "nanite": false,
+    "size_m": [
+     0.096,
+     0.103,
+     0.226
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Green_Herb_00_billboard_inst",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb_Billboard",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_04",
+    "lods": 1,
+    "tris_lod0": 2844,
+    "nanite": false,
+    "size_m": [
+     0.116,
+     0.136,
+     0.144
+    ],
+    "origin_z_m": -0.007,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Green_Herb_00_billboard_inst",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb_Billboard",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_05",
+    "lods": 1,
+    "tris_lod0": 542,
+    "nanite": false,
+    "size_m": [
+     0.114,
+     0.082,
+     0.136
+    ],
+    "origin_z_m": -0.002,
+    "materials": [
+     {
+      "slot": "lambert1",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Green_Herb_00_billboard_inst",
+      "mat": "/Game/AutomotiveBridgeScene/Materials/Foliage/MI_GreenHerb_Billboard",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   }
+  ],
+  "RoadsideConstruction_Plants": [],
+  "SukhnaRealism_Foliage": [
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_MedianHedge_A",
+    "lods": 1,
+    "tris_lod0": 288,
+    "nanite": false,
+    "size_m": [
+     2.836,
+     1.891,
+     1.107
+    ],
+    "origin_z_m": -0.025,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Palm",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_MedianHedge_B",
+    "lods": 1,
+    "tris_lod0": 240,
+    "nanite": false,
+    "size_m": [
+     2.926,
+     1.786,
+     1.075
+    ],
+    "origin_z_m": -0.019,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Palm",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_Palm_01",
+    "lods": 1,
+    "tris_lod0": 356,
+    "nanite": false,
+    "size_m": [
+     5.639,
+     5.892,
+     9.699
+    ],
+    "origin_z_m": -0.015,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Palm",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_Palm_02",
+    "lods": 1,
+    "tris_lod0": 384,
+    "nanite": false,
+    "size_m": [
+     5.805,
+     6.174,
+     11.294
+    ],
+    "origin_z_m": -0.01,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Palm",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   }
+  ],
+  "EuropeanBeech_SimpleWind": [
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Field_01",
+    "lods": 7,
+    "tris_lod0": 960176,
+    "tris_lod_last": 8,
+    "nanite": true,
+    "size_m": [
+     22.853,
+     23.367,
+     23.916
+    ],
+    "origin_z_m": -0.008,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Trunk",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Trunk_05",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Decoration",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Decoration",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Impostor",
+      "mat": "/Game/EuropeanBeech/Materials/Impostor/MI_Impostor_Field_01",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.4,
+     0.3,
+     0.2,
+     0.15
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_01",
+    "lods": 7,
+    "tris_lod0": 12124,
+    "tris_lod_last": 8,
+    "nanite": true,
+    "size_m": [
+     30.404,
+     31.768,
+     48.471
+    ],
+    "origin_z_m": -0.021,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Trunk",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Trunk_01",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Decoration",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Decoration",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Impostor",
+      "mat": "/Game/EuropeanBeech/Materials/Impostor/MI_Impostor_Forest_01",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.4,
+     0.3,
+     0.2,
+     0.15
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_02",
+    "lods": 7,
+    "tris_lod0": 546122,
+    "tris_lod_last": 8,
+    "nanite": true,
+    "size_m": [
+     26.744,
+     21.687,
+     44.888
+    ],
+    "origin_z_m": -0.021,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Trunk",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Trunk_01",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Decoration",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Decoration",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Impostor",
+      "mat": "/Game/EuropeanBeech/Materials/Impostor/MI_Impostor_Forest_02",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.4,
+     0.3,
+     0.2,
+     0.15
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_03",
+    "lods": 7,
+    "tris_lod0": 397824,
+    "tris_lod_last": 8,
+    "nanite": true,
+    "size_m": [
+     14.483,
+     16.136,
+     32.801
+    ],
+    "origin_z_m": -0.821,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Trunk",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Trunk_06",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Impostor",
+      "mat": "/Game/EuropeanBeech/Materials/Impostor/MI_Impostor_Forest_03",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.4,
+     0.3,
+     0.2,
+     0.15
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_04",
+    "lods": 7,
+    "tris_lod0": 269427,
+    "tris_lod_last": 8,
+    "nanite": true,
+    "size_m": [
+     15.616,
+     14.602,
+     31.733
+    ],
+    "origin_z_m": -0.019,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Trunk",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Trunk_04",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Decoration",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Decoration",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Impostor",
+      "mat": "/Game/EuropeanBeech/Materials/Impostor/MI_Impostor_Forest_04",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.4,
+     0.3,
+     0.2,
+     0.15
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_05",
+    "lods": 7,
+    "tris_lod0": 119401,
+    "tris_lod_last": 8,
+    "nanite": true,
+    "size_m": [
+     11.901,
+     9.496,
+     25.303
+    ],
+    "origin_z_m": -0.019,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Trunk",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Trunk_06",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Decoration",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Decoration",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Impostor",
+      "mat": "/Game/EuropeanBeech/Materials/Impostor/MI_Impostor_Forest_05",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.4,
+     0.3,
+     0.2,
+     0.15
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_06",
+    "lods": 7,
+    "tris_lod0": 91471,
+    "tris_lod_last": 8,
+    "nanite": true,
+    "size_m": [
+     6.217,
+     6.986,
+     15.315
+    ],
+    "origin_z_m": -0.009,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Trunk",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Trunk_03",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Decoration",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Decoration",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Impostor",
+      "mat": "/Game/EuropeanBeech/Materials/Impostor/MI_Impostor_Forest_06",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.4,
+     0.3,
+     0.2,
+     0.15
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_07",
+    "lods": 7,
+    "tris_lod0": 83882,
+    "tris_lod_last": 8,
+    "nanite": true,
+    "size_m": [
+     8.009,
+     8.17,
+     14.31
+    ],
+    "origin_z_m": -0.01,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Trunk",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Trunk_03",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Impostor",
+      "mat": "/Game/EuropeanBeech/Materials/Impostor/MI_Impostor_Forest_07",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.4,
+     0.3,
+     0.2,
+     0.15
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_08",
+    "lods": 7,
+    "tris_lod0": 25098,
+    "tris_lod_last": 8,
+    "nanite": true,
+    "size_m": [
+     4.444,
+     4.203,
+     7.615
+    ],
+    "origin_z_m": -0.001,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Trunk",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Trunk_02",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Impostor",
+      "mat": "/Game/EuropeanBeech/Materials/Impostor/MI_Impostor_Forest_08",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.7,
+     0.5,
+     0.4,
+     0.3,
+     0.2,
+     0.15
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Sapling_01",
+    "lods": 4,
+    "tris_lod0": 19579,
+    "tris_lod_last": 6233,
+    "nanite": true,
+    "size_m": [
+     2.3,
+     1.792,
+     3.185
+    ],
+    "origin_z_m": -0.013,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.55,
+     0.35,
+     0.2
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Sapling_02",
+    "lods": 4,
+    "tris_lod0": 26004,
+    "tris_lod_last": 2118,
+    "nanite": true,
+    "size_m": [
+     2.797,
+     3.505,
+     3.02
+    ],
+    "origin_z_m": -0.031,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.55,
+     0.35,
+     0.2
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Sapling_03",
+    "lods": 4,
+    "tris_lod0": 69733,
+    "tris_lod_last": 2759,
+    "nanite": true,
+    "size_m": [
+     2.18,
+     2.138,
+     2.605
+    ],
+    "origin_z_m": -0.007,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.55,
+     0.35,
+     0.2
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Sapling_04",
+    "lods": 4,
+    "tris_lod0": 51576,
+    "tris_lod_last": 6107,
+    "nanite": true,
+    "size_m": [
+     1.992,
+     1.819,
+     2.08
+    ],
+    "origin_z_m": -0.018,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.55,
+     0.35,
+     0.2
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Seedling_01",
+    "lods": 4,
+    "tris_lod0": 2273,
+    "tris_lod_last": 201,
+    "nanite": true,
+    "size_m": [
+     0.305,
+     0.358,
+     1.036
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.55,
+     0.35,
+     0.2
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Seedling_02",
+    "lods": 4,
+    "tris_lod0": 1366,
+    "tris_lod_last": 1579,
+    "nanite": true,
+    "size_m": [
+     0.929,
+     1.184,
+     1.201
+    ],
+    "origin_z_m": -0.011,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.55,
+     0.35,
+     0.2
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Seedling_03",
+    "lods": 4,
+    "tris_lod0": 1517,
+    "tris_lod_last": 308,
+    "nanite": true,
+    "size_m": [
+     0.426,
+     0.404,
+     0.835
+    ],
+    "origin_z_m": -0.012,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.55,
+     0.35,
+     0.2
+    ]
+   },
+   {
+    "path": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Seedling_04",
+    "lods": 4,
+    "tris_lod0": 268,
+    "tris_lod_last": 41,
+    "nanite": true,
+    "size_m": [
+     0.215,
+     0.211,
+     0.235
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "TwoSided",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_TwoSided",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     },
+     {
+      "slot": "Tileable",
+      "mat": "/Game/EuropeanBeech/Materials/Simplewind/MI_EuropeanBeech_Tileable",
+      "blend": "BLEND_MASKED: 1>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     1.0,
+     0.55,
+     0.35,
+     0.2
+    ]
+   }
+  ]
+ },
+ "furniture": {
+  "SukhnaRealism_Props": [
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_Bollard",
+    "lods": 1,
+    "tris_lod0": 90,
+    "nanite": false,
+    "size_m": [
+     0.171,
+     0.18,
+     1.14
+    ],
+    "origin_z_m": -0.2,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Lamp",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_DirectionSign",
+    "lods": 1,
+    "tris_lod0": 36,
+    "nanite": false,
+    "size_m": [
+     2.5,
+     0.12,
+     3.7
+    ],
+    "origin_z_m": -0.25,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_DirectionSign",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_DrainGrate",
+    "lods": 1,
+    "tris_lod0": 72,
+    "nanite": false,
+    "size_m": [
+     0.72,
+     0.42,
+     0.1
+    ],
+    "origin_z_m": -0.04,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Lamp",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_EntranceMonolith",
+    "lods": 1,
+    "tris_lod0": 24,
+    "nanite": false,
+    "size_m": [
+     1.95,
+     0.52,
+     2.88
+    ],
+    "origin_z_m": -0.2,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_EntranceMonolith",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_HeritagePlaque",
+    "lods": 1,
+    "tris_lod0": 24,
+    "nanite": false,
+    "size_m": [
+     1.28,
+     0.24,
+     1.88
+    ],
+    "origin_z_m": -0.2,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_HeritagePlaque",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_MapSign",
+    "lods": 1,
+    "tris_lod0": 36,
+    "nanite": false,
+    "size_m": [
+     3.1,
+     0.14,
+     3.3
+    ],
+    "origin_z_m": -0.25,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_ChandigarhMapSign",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_ParkingSign",
+    "lods": 1,
+    "tris_lod0": 24,
+    "nanite": false,
+    "size_m": [
+     0.84,
+     0.08,
+     3.3
+    ],
+    "origin_z_m": -0.25,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_ParkingSign",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_PedalBoat",
+    "lods": 1,
+    "tris_lod0": 108,
+    "nanite": false,
+    "size_m": [
+     4.065,
+     1.54,
+     2.04
+    ],
+    "origin_z_m": -0.18,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Boat",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_RowBoat",
+    "lods": 1,
+    "tris_lod0": 72,
+    "nanite": false,
+    "size_m": [
+     5.5,
+     1.14,
+     0.48
+    ],
+    "origin_z_m": -0.14,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Boat",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_TrafficSignal",
+    "lods": 1,
+    "tris_lod0": 210,
+    "nanite": false,
+    "size_m": [
+     0.34,
+     2.996,
+     5.75
+    ],
+    "origin_z_m": -0.2,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Signal",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Props/SM_Realism_TwinArmLamp",
+    "lods": 1,
+    "tris_lod0": 148,
+    "nanite": false,
+    "size_m": [
+     0.32,
+     5.14,
+     10.59
+    ],
+    "origin_z_m": -0.25,
+    "materials": [
+     {
+      "slot": "Material_0",
+      "mat": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Materials/MI_Realism_VC_Lamp",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   }
+  ],
+  "RoadsideConstruction_3D": [],
+  "TricityExchange_Meshes": [],
+  "MaterialLab_Meshes": [
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_Campus",
+    "lods": 1,
+    "tris_lod0": 108,
+    "nanite": false,
+    "size_m": [
+     16.0,
+     14.2,
+     5.6
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "EXT07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INST02",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/06_UniversityInstitutional/MI_IN_INST02",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INST03",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/06_UniversityInstitutional/MI_IN_INST03",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INST04",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/06_UniversityInstitutional/MI_IN_INST04",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INST07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/06_UniversityInstitutional/MI_IN_INST07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INST08",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/06_UniversityInstitutional/MI_IN_INST08",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_PG_Exterior",
+    "lods": 1,
+    "tris_lod0": 588,
+    "nanite": false,
+    "size_m": [
+     14.0,
+     12.8,
+     7.85
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "EXT01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT04",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT04",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT05",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT05",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT06",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT06",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT10",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT10",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT14",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT14",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT15",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT15",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT16",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT16",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT17",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT17",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT18",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT18",
+      "blend": "BLEND_TRANSLUCENT: 2>",
+      "two_sided": false
+     },
+     {
+      "slot": "UTIL07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/08_UtilityInfrastructure/MI_IN_UTIL07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "UTIL08",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/08_UtilityInfrastructure/MI_IN_UTIL08",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "VAR_EXTERIOR_PLASTER_03",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Variants/MI_IN_VAR_EXTERIOR_PLASTER_03",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_PG_Interior",
+    "lods": 1,
+    "tris_lod0": 492,
+    "nanite": false,
+    "size_m": [
+     11.49,
+     9.58,
+     3.05
+    ],
+    "origin_z_m": 0.4,
+    "materials": [
+     {
+      "slot": "INT01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT02",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT02",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT04",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT04",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT06",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT04",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT09",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT09",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT11",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT11",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT12",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT12",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT13",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT13",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT14",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT14",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT15",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT15",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT16",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT16",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT17",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT17",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT18",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT18",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT20",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT20",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT21",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT21",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "INT22",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/02_PGInteriors/MI_IN_INT22",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "VAR_INTERIOR_PAINT_04",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Variants/MI_IN_VAR_INTERIOR_PAINT_04",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_Road_ChunkA",
+    "lods": 1,
+    "tris_lod0": 1460,
+    "nanite": false,
+    "size_m": [
+     50.0,
+     20.6,
+     0.17
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "KERB01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB02",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB02",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB03",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB03",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB04",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB04",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB08",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB08",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB09",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB09",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "ROAD01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     },
+     {
+      "slot": "ROAD02",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD02",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     },
+     {
+      "slot": "ROAD12",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD12",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     },
+     {
+      "slot": "UTIL01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/08_UtilityInfrastructure/MI_IN_UTIL01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "UTIL06",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/08_UtilityInfrastructure/MI_IN_UTIL06",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_Road_ChunkB",
+    "lods": 1,
+    "tris_lod0": 1460,
+    "nanite": false,
+    "size_m": [
+     50.0,
+     20.6,
+     0.17
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "KERB01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB02",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB02",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB03",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB03",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB04",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB04",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB08",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB08",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "ROAD01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     },
+     {
+      "slot": "ROAD02",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD02",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     },
+     {
+      "slot": "ROAD12",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD12",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     },
+     {
+      "slot": "UTIL01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/08_UtilityInfrastructure/MI_IN_UTIL01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "UTIL06",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/08_UtilityInfrastructure/MI_IN_UTIL06",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_Road_MarksA",
+    "lods": 1,
+    "tris_lod0": 32,
+    "nanite": false,
+    "size_m": [
+     50.0,
+     13.85,
+     0.0
+    ],
+    "origin_z_m": 0.036,
+    "materials": [
+     {
+      "slot": "ROAD07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     },
+     {
+      "slot": "ROAD08",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD08",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_Road_MarksB",
+    "lods": 1,
+    "tris_lod0": 34,
+    "nanite": false,
+    "size_m": [
+     50.0,
+     13.85,
+     0.0
+    ],
+    "origin_z_m": 0.036,
+    "materials": [
+     {
+      "slot": "ROAD07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     },
+     {
+      "slot": "ROAD08",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD08",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_Roundabout",
+    "lods": 1,
+    "tris_lod0": 1216,
+    "nanite": false,
+    "size_m": [
+     38.065,
+     38.065,
+     0.33
+    ],
+    "origin_z_m": 0.03,
+    "materials": [
+     {
+      "slot": "KERB01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB02",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB02",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB03",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB03",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB09",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB09",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB10",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB10",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "KERB11",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/04_RoundaboutsKerbsFootpaths/MI_IN_KERB11",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "ROAD02",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD02",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     },
+     {
+      "slot": "TERR10",
+      "mat": "/Game/Tricity_UT/Environment/Materials/MI_SukhnaLake_SLW",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_Roundabout_Marks",
+    "lods": 1,
+    "tris_lod0": 64,
+    "nanite": false,
+    "size_m": [
+     25.585,
+     25.585,
+     0.0
+    ],
+    "origin_z_m": 0.036,
+    "materials": [
+     {
+      "slot": "ROAD07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/03_RoadsHighways/MI_IN_ROAD07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": true
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_SCO_Shop",
+    "lods": 1,
+    "tris_lod0": 240,
+    "nanite": false,
+    "size_m": [
+     12.0,
+     9.6,
+     6.65
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "COM01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/05_CommercialSCO/MI_IN_COM01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "COM03",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/05_CommercialSCO/MI_IN_COM03",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "COM05",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/05_CommercialSCO/MI_IN_COM05",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "COM06",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/05_CommercialSCO/MI_IN_COM06",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "COM07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/05_CommercialSCO/MI_IN_COM07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "COM08",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/05_CommercialSCO/MI_IN_COM08",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "COM10",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/05_CommercialSCO/MI_IN_COM10",
+      "blend": "BLEND_TRANSLUCENT: 2>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT06",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT06",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT15",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT15",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "EXT17",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT17",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "VAR_PAINTED_SHUTTER_01",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Variants/MI_IN_VAR_PAINTED_SHUTTER_01",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "VAR_SHOP_SIGN_02",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Variants/MI_IN_VAR_SHOP_SIGN_02",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "VAR_SHOP_SIGN_03",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Variants/MI_IN_VAR_SHOP_SIGN_03",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   },
+   {
+    "path": "/Game/Tricity_UT/MaterialLibrary_India/MaterialLab/Meshes/SM_Lab_Streetlight",
+    "lods": 1,
+    "tris_lod0": 72,
+    "nanite": false,
+    "size_m": [
+     0.44,
+     2.17,
+     7.2
+    ],
+    "origin_z_m": 0.0,
+    "materials": [
+     {
+      "slot": "EXT07",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/01_ResidentialExteriors/MI_IN_EXT07",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "UTIL03",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/08_UtilityInfrastructure/MI_IN_UTIL03",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     },
+     {
+      "slot": "UTIL04",
+      "mat": "/Game/Tricity_UT/MaterialLibrary_India/Instances/08_UtilityInfrastructure/MI_IN_UTIL04",
+      "blend": "BLEND_OPAQUE: 0>",
+      "two_sided": false
+     }
+    ],
+    "simple_collision": 0,
+    "lod_screen_sizes": [
+     2.0
+    ]
+   }
+  ]
+ },
+ "asphalt_materials": {
+  "/Game/AutomotiveBridgeScene/Materials/Environment/MI_AsphaltFine": {
+   "parent": "/Game/AutomotiveBridgeScene/Materials/Masters/M_MasterMaterial.M_MasterMaterial",
+   "textures": {
+    "Base Color": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_A",
+    "Roughness": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_R",
+    "Normal": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_N",
+    "Ambient Occlusion": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_AO",
+    "Dirt Mask": "/Game/AutomotiveBridgeScene/Textures/Environment/T_RoadBreak_A"
+   }
+  },
+  "/Game/AutomotiveBridgeScene/Materials/Environment/MI_AsphaltFineB": {
+   "parent": "/Game/AutomotiveBridgeScene/Materials/Masters/M_MasterMaterial.M_MasterMaterial",
+   "textures": {
+    "Base Color": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_A",
+    "Roughness": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_R",
+    "Normal": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_N",
+    "Ambient Occlusion": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_AO",
+    "Dirt Mask": "/Game/AutomotiveBridgeScene/Textures/Environment/T_RoadBreak_A"
+   }
+  }
+ },
+ "asphalt_meshes": {},
+ "texture_exports": [
+  {
+   "tex": "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_D",
+   "ok": false,
+   "size": [
+    2048,
+    2048
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_Fine_Road_vgdlejpew_2K_N",
+   "ok": false,
+   "size": [
+    2048,
+    2048
+   ],
+   "srgb": false,
+   "compression": "TC_NORMALMAP: 1>"
+  },
+  {
+   "tex": "/Game/Megascans/Surfaces/Fine_Road_vgdlejpew/T_FineRoad_vgdlejpew_2K_ORDp",
+   "ok": false,
+   "size": [
+    2048,
+    2048
+   ],
+   "srgb": false,
+   "compression": "TC_MASKS: 2>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_A",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_N",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": false,
+   "compression": "TC_NORMALMAP: 1>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_R",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_AO",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_A",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_R",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_N",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": false,
+   "compression": "TC_NORMALMAP: 1>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_AO",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_RoadBreak_A",
+   "ok": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_A",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_R",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_N",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": false,
+   "compression": "TC_NORMALMAP: 1>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_Asphalt_Cracked_AO",
+   "ok": true,
+   "size": [
+    8192,
+    8192
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  },
+  {
+   "tex": "/Game/AutomotiveBridgeScene/Textures/Environment/T_RoadBreak_A",
+   "ok": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "srgb": true,
+   "compression": "TC_DEFAULT: 0>"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.3",
+    "Category": "",
+    "Description": "",
+    "Modules": [
+        {
+            "Name": "amityhorror",
+            "Type": "Runtime",
+            "LoadingPhase": "Default",
+            "AdditionalDependencies": [
+                "Engine"
+            ]
+        }
+    ],
+    "Plugins": [
+        {
+            "Name": "ModelingToolsEditorMode",
+            "Enabled": true,
+            "TargetAllowList": [
+                "Editor"
+            ]
+        },
+        {
+            "Name": "ActorPalette",
+            "Enabled": true
+        },
+        {
+            "Name": "PythonAutomationTest",
+            "Enabled": true
+        },
+        {
+            "Name": "GeometryScripting",
+            "Enabled": true
+        },
+        {
+            "Name": "PythonFoundationPackages",
+            "Enabled": true
+        },
+        {
+            "Name": "ChaosVehiclesPlugin",
+            "Enabled": true
+        },
+        {
+            "Name": "MotionWarping",
+            "Enabled": true
+        },
+        {
+            "Name": "AnimationWarping",
+            "Enabled": true
+        },
+        {
+            "Name": "ControlRig",
+            "Enabled": true
+        },
+        {
+            "Name": "IKRig",
+            "Enabled": true
+        },
+        {
+            "Name": "FullBodyIK",
+            "Enabled": true
+        },
+        {
+            "Name": "OnlineSubsystem",
+            "Enabled": true
+        },
+        {
+            "Name": "OnlineSubsystemUtils",
+            "Enabled": true
+        },
+        {
+            "Name": "OnlineSubsystemNull",
+            "Enabled": true
+        },
+        {
+            "Name": "ReplicationGraph",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityCore",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityRendering",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityUI",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityMap",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityAudio",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityPhone",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityInventory",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityWeapons",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityNetwork",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityVehicleInteraction",
+            "Enabled": true
+        },
+        {
+            "Name": "TricityAnimation",
+            "Enabled": true
+        }
+    ]
+}

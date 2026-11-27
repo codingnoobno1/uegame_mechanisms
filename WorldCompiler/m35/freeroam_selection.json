@@ -1,0 +1,8995 @@
+{
+ "schema": "m35-selection-v1",
+ "freeroam": true,
+ "drivable_extent_enu_m": [
+  -2962.6,
+  -2311.3,
+  8613.4,
+  13165.3
+ ],
+ "bands_m": {
+  "road_m": 1000000000.0,
+  "foliage_m": 1000000000.0,
+  "building_m": 1000000000.0
+ },
+ "route_length_m": 17975.05,
+ "counts": {
+  "visual": 565,
+  "collision": 548,
+  "foliage": 235,
+  "buildings": 431
+ },
+ "selection": {
+  "visual": [
+   {
+    "file": "C252_m0001_m0001.json",
+    "chunk_id": "C252_m0001_m0001",
+    "dist_m": 3.4
+   },
+   {
+    "file": "C252_m0001_m0002.json",
+    "chunk_id": "C252_m0001_m0002",
+    "dist_m": 251.7
+   },
+   {
+    "file": "C252_m0001_m0003.json",
+    "chunk_id": "C252_m0001_m0003",
+    "dist_m": 502.9
+   },
+   {
+    "file": "C252_m0001_m0004.json",
+    "chunk_id": "C252_m0001_m0004",
+    "dist_m": 754.7
+   },
+   {
+    "file": "C252_m0001_p0000.json",
+    "chunk_id": "C252_m0001_p0000",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0001.json",
+    "chunk_id": "C252_m0001_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0002.json",
+    "chunk_id": "C252_m0001_p0002",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0003.json",
+    "chunk_id": "C252_m0001_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0005.json",
+    "chunk_id": "C252_m0001_p0005",
+    "dist_m": 24.7
+   },
+   {
+    "file": "C252_m0001_p0006.json",
+    "chunk_id": "C252_m0001_p0006",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0007.json",
+    "chunk_id": "C252_m0001_p0007",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0010.json",
+    "chunk_id": "C252_m0001_p0010",
+    "dist_m": 281.8
+   },
+   {
+    "file": "C252_m0001_p0011.json",
+    "chunk_id": "C252_m0001_p0011",
+    "dist_m": 91.7
+   },
+   {
+    "file": "C252_m0001_p0012.json",
+    "chunk_id": "C252_m0001_p0012",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0013.json",
+    "chunk_id": "C252_m0001_p0013",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0016.json",
+    "chunk_id": "C252_m0001_p0016",
+    "dist_m": 490.2
+   },
+   {
+    "file": "C252_m0001_p0017.json",
+    "chunk_id": "C252_m0001_p0017",
+    "dist_m": 692.6
+   },
+   {
+    "file": "C252_m0001_p0019.json",
+    "chunk_id": "C252_m0001_p0019",
+    "dist_m": 1117.0
+   },
+   {
+    "file": "C252_m0001_p0020.json",
+    "chunk_id": "C252_m0001_p0020",
+    "dist_m": 1342.1
+   },
+   {
+    "file": "C252_m0001_p0025.json",
+    "chunk_id": "C252_m0001_p0025",
+    "dist_m": 2340.7
+   },
+   {
+    "file": "C252_m0002_m0001.json",
+    "chunk_id": "C252_m0002_m0001",
+    "dist_m": 203.0
+   },
+   {
+    "file": "C252_m0002_m0002.json",
+    "chunk_id": "C252_m0002_m0002",
+    "dist_m": 350.4
+   },
+   {
+    "file": "C252_m0002_m0003.json",
+    "chunk_id": "C252_m0002_m0003",
+    "dist_m": 561.3
+   },
+   {
+    "file": "C252_m0002_m0004.json",
+    "chunk_id": "C252_m0002_m0004",
+    "dist_m": 796.4
+   },
+   {
+    "file": "C252_m0002_m0005.json",
+    "chunk_id": "C252_m0002_m0005",
+    "dist_m": 1039.5
+   },
+   {
+    "file": "C252_m0002_p0000.json",
+    "chunk_id": "C252_m0002_p0000",
+    "dist_m": 178.5
+   },
+   {
+    "file": "C252_m0002_p0001.json",
+    "chunk_id": "C252_m0002_p0001",
+    "dist_m": 160.4
+   },
+   {
+    "file": "C252_m0002_p0002.json",
+    "chunk_id": "C252_m0002_p0002",
+    "dist_m": 98.8
+   },
+   {
+    "file": "C252_m0002_p0004.json",
+    "chunk_id": "C252_m0002_p0004",
+    "dist_m": 357.9
+   },
+   {
+    "file": "C252_m0002_p0005.json",
+    "chunk_id": "C252_m0002_p0005",
+    "dist_m": 235.6
+   },
+   {
+    "file": "C252_m0002_p0007.json",
+    "chunk_id": "C252_m0002_p0007",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0008.json",
+    "chunk_id": "C252_m0002_p0008",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0009.json",
+    "chunk_id": "C252_m0002_p0009",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0011.json",
+    "chunk_id": "C252_m0002_p0011",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0012.json",
+    "chunk_id": "C252_m0002_p0012",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0015.json",
+    "chunk_id": "C252_m0002_p0015",
+    "dist_m": 465.5
+   },
+   {
+    "file": "C252_m0002_p0016.json",
+    "chunk_id": "C252_m0002_p0016",
+    "dist_m": 656.3
+   },
+   {
+    "file": "C252_m0002_p0017.json",
+    "chunk_id": "C252_m0002_p0017",
+    "dist_m": 845.5
+   },
+   {
+    "file": "C252_m0002_p0018.json",
+    "chunk_id": "C252_m0002_p0018",
+    "dist_m": 1043.6
+   },
+   {
+    "file": "C252_m0002_p0019.json",
+    "chunk_id": "C252_m0002_p0019",
+    "dist_m": 1249.9
+   },
+   {
+    "file": "C252_m0003_m0002.json",
+    "chunk_id": "C252_m0003_m0002",
+    "dist_m": 550.4
+   },
+   {
+    "file": "C252_m0003_m0003.json",
+    "chunk_id": "C252_m0003_m0003",
+    "dist_m": 706.7
+   },
+   {
+    "file": "C252_m0003_m0004.json",
+    "chunk_id": "C252_m0003_m0004",
+    "dist_m": 904.8
+   },
+   {
+    "file": "C252_m0003_m0005.json",
+    "chunk_id": "C252_m0003_m0005",
+    "dist_m": 1124.7
+   },
+   {
+    "file": "C252_m0003_m0006.json",
+    "chunk_id": "C252_m0003_m0006",
+    "dist_m": 1355.8
+   },
+   {
+    "file": "C252_m0003_p0002.json",
+    "chunk_id": "C252_m0003_p0002",
+    "dist_m": 350.8
+   },
+   {
+    "file": "C252_m0003_p0003.json",
+    "chunk_id": "C252_m0003_p0003",
+    "dist_m": 369.8
+   },
+   {
+    "file": "C252_m0003_p0004.json",
+    "chunk_id": "C252_m0003_p0004",
+    "dist_m": 509.1
+   },
+   {
+    "file": "C252_m0003_p0008.json",
+    "chunk_id": "C252_m0003_p0008",
+    "dist_m": 51.5
+   },
+   {
+    "file": "C252_m0003_p0009.json",
+    "chunk_id": "C252_m0003_p0009",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0003_p0010.json",
+    "chunk_id": "C252_m0003_p0010",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0003_p0011.json",
+    "chunk_id": "C252_m0003_p0011",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0003_p0015.json",
+    "chunk_id": "C252_m0003_p0015",
+    "dist_m": 632.2
+   },
+   {
+    "file": "C252_m0003_p0016.json",
+    "chunk_id": "C252_m0003_p0016",
+    "dist_m": 821.2
+   },
+   {
+    "file": "C252_m0003_p0018.json",
+    "chunk_id": "C252_m0003_p0018",
+    "dist_m": 1201.2
+   },
+   {
+    "file": "C252_m0003_p0019.json",
+    "chunk_id": "C252_m0003_p0019",
+    "dist_m": 1395.4
+   },
+   {
+    "file": "C252_m0004_m0003.json",
+    "chunk_id": "C252_m0004_m0003",
+    "dist_m": 900.5
+   },
+   {
+    "file": "C252_m0004_m0005.json",
+    "chunk_id": "C252_m0004_m0005",
+    "dist_m": 1255.5
+   },
+   {
+    "file": "C252_m0004_m0006.json",
+    "chunk_id": "C252_m0004_m0006",
+    "dist_m": 1466.1
+   },
+   {
+    "file": "C252_m0004_p0001.json",
+    "chunk_id": "C252_m0004_p0001",
+    "dist_m": 617.8
+   },
+   {
+    "file": "C252_m0004_p0002.json",
+    "chunk_id": "C252_m0004_p0002",
+    "dist_m": 602.8
+   },
+   {
+    "file": "C252_m0004_p0008.json",
+    "chunk_id": "C252_m0004_p0008",
+    "dist_m": 262.5
+   },
+   {
+    "file": "C252_m0004_p0010.json",
+    "chunk_id": "C252_m0004_p0010",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0004_p0011.json",
+    "chunk_id": "C252_m0004_p0011",
+    "dist_m": 28.2
+   },
+   {
+    "file": "C252_m0004_p0012.json",
+    "chunk_id": "C252_m0004_p0012",
+    "dist_m": 221.2
+   },
+   {
+    "file": "C252_m0004_p0014.json",
+    "chunk_id": "C252_m0004_p0014",
+    "dist_m": 604.9
+   },
+   {
+    "file": "C252_m0004_p0015.json",
+    "chunk_id": "C252_m0004_p0015",
+    "dist_m": 797.9
+   },
+   {
+    "file": "C252_m0005_m0003.json",
+    "chunk_id": "C252_m0005_m0003",
+    "dist_m": 1109.0
+   },
+   {
+    "file": "C252_m0005_m0004.json",
+    "chunk_id": "C252_m0005_m0004",
+    "dist_m": 1252.4
+   },
+   {
+    "file": "C252_m0005_m0006.json",
+    "chunk_id": "C252_m0005_m0006",
+    "dist_m": 1608.7
+   },
+   {
+    "file": "C252_m0005_m0007.json",
+    "chunk_id": "C252_m0005_m0007",
+    "dist_m": 1813.4
+   },
+   {
+    "file": "C252_m0005_p0001.json",
+    "chunk_id": "C252_m0005_p0001",
+    "dist_m": 865.4
+   },
+   {
+    "file": "C252_m0005_p0002.json",
+    "chunk_id": "C252_m0005_p0002",
+    "dist_m": 854.8
+   },
+   {
+    "file": "C252_m0005_p0007.json",
+    "chunk_id": "C252_m0005_p0007",
+    "dist_m": 612.8
+   },
+   {
+    "file": "C252_m0005_p0008.json",
+    "chunk_id": "C252_m0005_p0008",
+    "dist_m": 468.7
+   },
+   {
+    "file": "C252_m0005_p0012.json",
+    "chunk_id": "C252_m0005_p0012",
+    "dist_m": 382.3
+   },
+   {
+    "file": "C252_m0005_p0013.json",
+    "chunk_id": "C252_m0005_p0013",
+    "dist_m": 576.4
+   },
+   {
+    "file": "C252_m0005_p0014.json",
+    "chunk_id": "C252_m0005_p0014",
+    "dist_m": 768.3
+   },
+   {
+    "file": "C252_m0006_m0004.json",
+    "chunk_id": "C252_m0006_m0004",
+    "dist_m": 1458.3
+   },
+   {
+    "file": "C252_m0006_m0006.json",
+    "chunk_id": "C252_m0006_m0006",
+    "dist_m": 1775.8
+   },
+   {
+    "file": "C252_m0006_m0007.json",
+    "chunk_id": "C252_m0006_m0007",
+    "dist_m": 1963.1
+   },
+   {
+    "file": "C252_m0006_p0000.json",
+    "chunk_id": "C252_m0006_p0000",
+    "dist_m": 1172.5
+   },
+   {
+    "file": "C252_m0006_p0001.json",
+    "chunk_id": "C252_m0006_p0001",
+    "dist_m": 1115.0
+   },
+   {
+    "file": "C252_m0006_p0007.json",
+    "chunk_id": "C252_m0006_p0007",
+    "dist_m": 820.0
+   },
+   {
+    "file": "C252_m0006_p0012.json",
+    "chunk_id": "C252_m0006_p0012",
+    "dist_m": 577.3
+   },
+   {
+    "file": "C252_m0006_p0013.json",
+    "chunk_id": "C252_m0006_p0013",
+    "dist_m": 737.9
+   },
+   {
+    "file": "C252_m0006_p0014.json",
+    "chunk_id": "C252_m0006_p0014",
+    "dist_m": 931.7
+   },
+   {
+    "file": "C252_m0007_m0001.json",
+    "chunk_id": "C252_m0007_m0001",
+    "dist_m": 1446.7
+   },
+   {
+    "file": "C252_m0007_m0007.json",
+    "chunk_id": "C252_m0007_m0007",
+    "dist_m": 2132.2
+   },
+   {
+    "file": "C252_m0007_m0008.json",
+    "chunk_id": "C252_m0007_m0008",
+    "dist_m": 2318.1
+   },
+   {
+    "file": "C252_m0007_p0000.json",
+    "chunk_id": "C252_m0007_p0000",
+    "dist_m": 1412.9
+   },
+   {
+    "file": "C252_m0007_p0012.json",
+    "chunk_id": "C252_m0007_p0012",
+    "dist_m": 804.7
+   },
+   {
+    "file": "C252_m0007_p0013.json",
+    "chunk_id": "C252_m0007_p0013",
+    "dist_m": 926.7
+   },
+   {
+    "file": "C252_m0008_m0007.json",
+    "chunk_id": "C252_m0008_m0007",
+    "dist_m": 2316.4
+   },
+   {
+    "file": "C252_m0008_m0008.json",
+    "chunk_id": "C252_m0008_m0008",
+    "dist_m": 2488.6
+   },
+   {
+    "file": "C252_m0009_m0008.json",
+    "chunk_id": "C252_m0009_m0008",
+    "dist_m": 2672.0
+   },
+   {
+    "file": "C252_m0010_m0008.json",
+    "chunk_id": "C252_m0010_m0008",
+    "dist_m": 2865.8
+   },
+   {
+    "file": "C252_m0010_m0009.json",
+    "chunk_id": "C252_m0010_m0009",
+    "dist_m": 3027.7
+   },
+   {
+    "file": "C252_m0011_m0009.json",
+    "chunk_id": "C252_m0011_m0009",
+    "dist_m": 3219.9
+   },
+   {
+    "file": "C252_m0012_m0009.json",
+    "chunk_id": "C252_m0012_m0009",
+    "dist_m": 3419.8
+   },
+   {
+    "file": "C252_m0012_m0010.json",
+    "chunk_id": "C252_m0012_m0010",
+    "dist_m": 3574.4
+   },
+   {
+    "file": "C252_p0000_m0001.json",
+    "chunk_id": "C252_p0000_m0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_m0002.json",
+    "chunk_id": "C252_p0000_m0002",
+    "dist_m": 250.2
+   },
+   {
+    "file": "C252_p0000_m0003.json",
+    "chunk_id": "C252_p0000_m0003",
+    "dist_m": 502.2
+   },
+   {
+    "file": "C252_p0000_m0004.json",
+    "chunk_id": "C252_p0000_m0004",
+    "dist_m": 754.2
+   },
+   {
+    "file": "C252_p0000_p0000.json",
+    "chunk_id": "C252_p0000_p0000",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0001.json",
+    "chunk_id": "C252_p0000_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0002.json",
+    "chunk_id": "C252_p0000_p0002",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0003.json",
+    "chunk_id": "C252_p0000_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0004.json",
+    "chunk_id": "C252_p0000_p0004",
+    "dist_m": 22.8
+   },
+   {
+    "file": "C252_p0000_p0005.json",
+    "chunk_id": "C252_p0000_p0005",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0006.json",
+    "chunk_id": "C252_p0000_p0006",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0010.json",
+    "chunk_id": "C252_p0000_p0010",
+    "dist_m": 446.9
+   },
+   {
+    "file": "C252_p0000_p0011.json",
+    "chunk_id": "C252_p0000_p0011",
+    "dist_m": 254.7
+   },
+   {
+    "file": "C252_p0000_p0013.json",
+    "chunk_id": "C252_p0000_p0013",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0014.json",
+    "chunk_id": "C252_p0000_p0014",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0015.json",
+    "chunk_id": "C252_p0000_p0015",
+    "dist_m": 135.4
+   },
+   {
+    "file": "C252_p0000_p0016.json",
+    "chunk_id": "C252_p0000_p0016",
+    "dist_m": 341.6
+   },
+   {
+    "file": "C252_p0000_p0017.json",
+    "chunk_id": "C252_p0000_p0017",
+    "dist_m": 553.8
+   },
+   {
+    "file": "C252_p0000_p0018.json",
+    "chunk_id": "C252_p0000_p0018",
+    "dist_m": 778.7
+   },
+   {
+    "file": "C252_p0000_p0019.json",
+    "chunk_id": "C252_p0000_p0019",
+    "dist_m": 992.3
+   },
+   {
+    "file": "C252_p0000_p0023.json",
+    "chunk_id": "C252_p0000_p0023",
+    "dist_m": 1795.3
+   },
+   {
+    "file": "C252_p0000_p0024.json",
+    "chunk_id": "C252_p0000_p0024",
+    "dist_m": 1984.9
+   },
+   {
+    "file": "C252_p0000_p0025.json",
+    "chunk_id": "C252_p0000_p0025",
+    "dist_m": 2179.7
+   },
+   {
+    "file": "C252_p0001_m0001.json",
+    "chunk_id": "C252_p0001_m0001",
+    "dist_m": 113.8
+   },
+   {
+    "file": "C252_p0001_m0002.json",
+    "chunk_id": "C252_p0001_m0002",
+    "dist_m": 318.7
+   },
+   {
+    "file": "C252_p0001_m0003.json",
+    "chunk_id": "C252_p0001_m0003",
+    "dist_m": 540.9
+   },
+   {
+    "file": "C252_p0001_p0000.json",
+    "chunk_id": "C252_p0001_p0000",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0001.json",
+    "chunk_id": "C252_p0001_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0002.json",
+    "chunk_id": "C252_p0001_p0002",
+    "dist_m": 136.4
+   },
+   {
+    "file": "C252_p0001_p0003.json",
+    "chunk_id": "C252_p0001_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0004.json",
+    "chunk_id": "C252_p0001_p0004",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0005.json",
+    "chunk_id": "C252_p0001_p0005",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0006.json",
+    "chunk_id": "C252_p0001_p0006",
+    "dist_m": 150.7
+   },
+   {
+    "file": "C252_p0001_p0011.json",
+    "chunk_id": "C252_p0001_p0011",
+    "dist_m": 419.2
+   },
+   {
+    "file": "C252_p0001_p0012.json",
+    "chunk_id": "C252_p0001_p0012",
+    "dist_m": 228.3
+   },
+   {
+    "file": "C252_p0001_p0013.json",
+    "chunk_id": "C252_p0001_p0013",
+    "dist_m": 38.5
+   },
+   {
+    "file": "C252_p0001_p0014.json",
+    "chunk_id": "C252_p0001_p0014",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0015.json",
+    "chunk_id": "C252_p0001_p0015",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0017.json",
+    "chunk_id": "C252_p0001_p0017",
+    "dist_m": 442.5
+   },
+   {
+    "file": "C252_p0001_p0018.json",
+    "chunk_id": "C252_p0001_p0018",
+    "dist_m": 639.7
+   },
+   {
+    "file": "C252_p0001_p0019.json",
+    "chunk_id": "C252_p0001_p0019",
+    "dist_m": 842.6
+   },
+   {
+    "file": "C252_p0001_p0022.json",
+    "chunk_id": "C252_p0001_p0022",
+    "dist_m": 1442.6
+   },
+   {
+    "file": "C252_p0001_p0023.json",
+    "chunk_id": "C252_p0001_p0023",
+    "dist_m": 1629.2
+   },
+   {
+    "file": "C252_p0002_m0001.json",
+    "chunk_id": "C252_p0002_m0001",
+    "dist_m": 254.8
+   },
+   {
+    "file": "C252_p0002_m0002.json",
+    "chunk_id": "C252_p0002_m0002",
+    "dist_m": 464.8
+   },
+   {
+    "file": "C252_p0002_m0003.json",
+    "chunk_id": "C252_p0002_m0003",
+    "dist_m": 671.0
+   },
+   {
+    "file": "C252_p0002_p0000.json",
+    "chunk_id": "C252_p0002_p0000",
+    "dist_m": 46.8
+   },
+   {
+    "file": "C252_p0002_p0001.json",
+    "chunk_id": "C252_p0002_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0002.json",
+    "chunk_id": "C252_p0002_p0002",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0003.json",
+    "chunk_id": "C252_p0002_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0004.json",
+    "chunk_id": "C252_p0002_p0004",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0005.json",
+    "chunk_id": "C252_p0002_p0005",
+    "dist_m": 126.4
+   },
+   {
+    "file": "C252_p0002_p0006.json",
+    "chunk_id": "C252_p0002_p0006",
+    "dist_m": 316.3
+   },
+   {
+    "file": "C252_p0002_p0007.json",
+    "chunk_id": "C252_p0002_p0007",
+    "dist_m": 506.6
+   },
+   {
+    "file": "C252_p0002_p0008.json",
+    "chunk_id": "C252_p0002_p0008",
+    "dist_m": 671.4
+   },
+   {
+    "file": "C252_p0002_p0009.json",
+    "chunk_id": "C252_p0002_p0009",
+    "dist_m": 805.6
+   },
+   {
+    "file": "C252_p0002_p0010.json",
+    "chunk_id": "C252_p0002_p0010",
+    "dist_m": 774.6
+   },
+   {
+    "file": "C252_p0002_p0011.json",
+    "chunk_id": "C252_p0002_p0011",
+    "dist_m": 583.7
+   },
+   {
+    "file": "C252_p0002_p0012.json",
+    "chunk_id": "C252_p0002_p0012",
+    "dist_m": 393.8
+   },
+   {
+    "file": "C252_p0002_p0013.json",
+    "chunk_id": "C252_p0002_p0013",
+    "dist_m": 199.8
+   },
+   {
+    "file": "C252_p0002_p0014.json",
+    "chunk_id": "C252_p0002_p0014",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0015.json",
+    "chunk_id": "C252_p0002_p0015",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0016.json",
+    "chunk_id": "C252_p0002_p0016",
+    "dist_m": 88.0
+   },
+   {
+    "file": "C252_p0002_p0017.json",
+    "chunk_id": "C252_p0002_p0017",
+    "dist_m": 287.3
+   },
+   {
+    "file": "C252_p0002_p0018.json",
+    "chunk_id": "C252_p0002_p0018",
+    "dist_m": 490.3
+   },
+   {
+    "file": "C252_p0002_p0019.json",
+    "chunk_id": "C252_p0002_p0019",
+    "dist_m": 690.7
+   },
+   {
+    "file": "C252_p0002_p0021.json",
+    "chunk_id": "C252_p0002_p0021",
+    "dist_m": 1089.7
+   },
+   {
+    "file": "C252_p0002_p0022.json",
+    "chunk_id": "C252_p0002_p0022",
+    "dist_m": 1274.0
+   },
+   {
+    "file": "C252_p0003_m0001.json",
+    "chunk_id": "C252_p0003_m0001",
+    "dist_m": 396.9
+   },
+   {
+    "file": "C252_p0003_m0002.json",
+    "chunk_id": "C252_p0003_m0002",
+    "dist_m": 605.3
+   },
+   {
+    "file": "C252_p0003_p0000.json",
+    "chunk_id": "C252_p0003_p0000",
+    "dist_m": 188.9
+   },
+   {
+    "file": "C252_p0003_p0001.json",
+    "chunk_id": "C252_p0003_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0002.json",
+    "chunk_id": "C252_p0003_p0002",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0003.json",
+    "chunk_id": "C252_p0003_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0004.json",
+    "chunk_id": "C252_p0003_p0004",
+    "dist_m": 123.3
+   },
+   {
+    "file": "C252_p0003_p0005.json",
+    "chunk_id": "C252_p0003_p0005",
+    "dist_m": 293.9
+   },
+   {
+    "file": "C252_p0003_p0010.json",
+    "chunk_id": "C252_p0003_p0010",
+    "dist_m": 939.1
+   },
+   {
+    "file": "C252_p0003_p0011.json",
+    "chunk_id": "C252_p0003_p0011",
+    "dist_m": 749.0
+   },
+   {
+    "file": "C252_p0003_p0012.json",
+    "chunk_id": "C252_p0003_p0012",
+    "dist_m": 553.4
+   },
+   {
+    "file": "C252_p0003_p0015.json",
+    "chunk_id": "C252_p0003_p0015",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0016.json",
+    "chunk_id": "C252_p0003_p0016",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0019.json",
+    "chunk_id": "C252_p0003_p0019",
+    "dist_m": 535.3
+   },
+   {
+    "file": "C252_p0003_p0020.json",
+    "chunk_id": "C252_p0003_p0020",
+    "dist_m": 733.4
+   },
+   {
+    "file": "C252_p0003_p0021.json",
+    "chunk_id": "C252_p0003_p0021",
+    "dist_m": 919.7
+   },
+   {
+    "file": "C252_p0004_m0001.json",
+    "chunk_id": "C252_p0004_m0001",
+    "dist_m": 540.5
+   },
+   {
+    "file": "C252_p0004_p0000.json",
+    "chunk_id": "C252_p0004_p0000",
+    "dist_m": 348.0
+   },
+   {
+    "file": "C252_p0004_p0001.json",
+    "chunk_id": "C252_p0004_p0001",
+    "dist_m": 162.6
+   },
+   {
+    "file": "C252_p0004_p0002.json",
+    "chunk_id": "C252_p0004_p0002",
+    "dist_m": 118.5
+   },
+   {
+    "file": "C252_p0004_p0003.json",
+    "chunk_id": "C252_p0004_p0003",
+    "dist_m": 157.0
+   },
+   {
+    "file": "C252_p0004_p0004.json",
+    "chunk_id": "C252_p0004_p0004",
+    "dist_m": 330.5
+   },
+   {
+    "file": "C252_p0004_p0005.json",
+    "chunk_id": "C252_p0004_p0005",
+    "dist_m": 470.7
+   },
+   {
+    "file": "C252_p0004_p0006.json",
+    "chunk_id": "C252_p0004_p0006",
+    "dist_m": 649.9
+   },
+   {
+    "file": "C252_p0004_p0010.json",
+    "chunk_id": "C252_p0004_p0010",
+    "dist_m": 1104.2
+   },
+   {
+    "file": "C252_p0004_p0011.json",
+    "chunk_id": "C252_p0004_p0011",
+    "dist_m": 894.0
+   },
+   {
+    "file": "C252_p0004_p0014.json",
+    "chunk_id": "C252_p0004_p0014",
+    "dist_m": 249.1
+   },
+   {
+    "file": "C252_p0004_p0015.json",
+    "chunk_id": "C252_p0004_p0015",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0004_p0016.json",
+    "chunk_id": "C252_p0004_p0016",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0004_p0017.json",
+    "chunk_id": "C252_p0004_p0017",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0004_p0018.json",
+    "chunk_id": "C252_p0004_p0018",
+    "dist_m": 182.7
+   },
+   {
+    "file": "C252_p0004_p0019.json",
+    "chunk_id": "C252_p0004_p0019",
+    "dist_m": 377.0
+   },
+   {
+    "file": "C252_p0004_p0020.json",
+    "chunk_id": "C252_p0004_p0020",
+    "dist_m": 567.8
+   },
+   {
+    "file": "C252_p0004_p0021.json",
+    "chunk_id": "C252_p0004_p0021",
+    "dist_m": 770.0
+   },
+   {
+    "file": "C252_p0004_p0022.json",
+    "chunk_id": "C252_p0004_p0022",
+    "dist_m": 972.5
+   },
+   {
+    "file": "C252_p0004_p0023.json",
+    "chunk_id": "C252_p0004_p0023",
+    "dist_m": 1176.1
+   },
+   {
+    "file": "C252_p0004_p0024.json",
+    "chunk_id": "C252_p0004_p0024",
+    "dist_m": 1373.7
+   },
+   {
+    "file": "C252_p0005_m0001.json",
+    "chunk_id": "C252_p0005_m0001",
+    "dist_m": 703.4
+   },
+   {
+    "file": "C252_p0005_p0000.json",
+    "chunk_id": "C252_p0005_p0000",
+    "dist_m": 518.0
+   },
+   {
+    "file": "C252_p0005_p0001.json",
+    "chunk_id": "C252_p0005_p0001",
+    "dist_m": 391.4
+   },
+   {
+    "file": "C252_p0005_p0002.json",
+    "chunk_id": "C252_p0005_p0002",
+    "dist_m": 370.5
+   },
+   {
+    "file": "C252_p0005_p0003.json",
+    "chunk_id": "C252_p0005_p0003",
+    "dist_m": 384.6
+   },
+   {
+    "file": "C252_p0005_p0004.json",
+    "chunk_id": "C252_p0005_p0004",
+    "dist_m": 513.1
+   },
+   {
+    "file": "C252_p0005_p0005.json",
+    "chunk_id": "C252_p0005_p0005",
+    "dist_m": 686.0
+   },
+   {
+    "file": "C252_p0005_p0012.json",
+    "chunk_id": "C252_p0005_p0012",
+    "dist_m": 800.7
+   },
+   {
+    "file": "C252_p0005_p0013.json",
+    "chunk_id": "C252_p0005_p0013",
+    "dist_m": 602.5
+   },
+   {
+    "file": "C252_p0005_p0014.json",
+    "chunk_id": "C252_p0005_p0014",
+    "dist_m": 402.5
+   },
+   {
+    "file": "C252_p0005_p0015.json",
+    "chunk_id": "C252_p0005_p0015",
+    "dist_m": 202.0
+   },
+   {
+    "file": "C252_p0005_p0016.json",
+    "chunk_id": "C252_p0005_p0016",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0005_p0017.json",
+    "chunk_id": "C252_p0005_p0017",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0005_p0018.json",
+    "chunk_id": "C252_p0005_p0018",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0005_p0021.json",
+    "chunk_id": "C252_p0005_p0021",
+    "dist_m": 620.4
+   },
+   {
+    "file": "C252_p0005_p0022.json",
+    "chunk_id": "C252_p0005_p0022",
+    "dist_m": 822.7
+   },
+   {
+    "file": "C252_p0005_p0025.json",
+    "chunk_id": "C252_p0005_p0025",
+    "dist_m": 1424.8
+   },
+   {
+    "file": "C252_p0006_m0001.json",
+    "chunk_id": "C252_p0006_m0001",
+    "dist_m": 874.2
+   },
+   {
+    "file": "C252_p0006_p0000.json",
+    "chunk_id": "C252_p0006_p0000",
+    "dist_m": 723.9
+   },
+   {
+    "file": "C252_p0006_p0001.json",
+    "chunk_id": "C252_p0006_p0001",
+    "dist_m": 637.0
+   },
+   {
+    "file": "C252_p0006_p0012.json",
+    "chunk_id": "C252_p0006_p0012",
+    "dist_m": 955.8
+   },
+   {
+    "file": "C252_p0006_p0013.json",
+    "chunk_id": "C252_p0006_p0013",
+    "dist_m": 755.8
+   },
+   {
+    "file": "C252_p0006_p0017.json",
+    "chunk_id": "C252_p0006_p0017",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0006_p0018.json",
+    "chunk_id": "C252_p0006_p0018",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0006_p0020.json",
+    "chunk_id": "C252_p0006_p0020",
+    "dist_m": 268.3
+   },
+   {
+    "file": "C252_p0006_p0021.json",
+    "chunk_id": "C252_p0006_p0021",
+    "dist_m": 468.2
+   },
+   {
+    "file": "C252_p0006_p0022.json",
+    "chunk_id": "C252_p0006_p0022",
+    "dist_m": 670.3
+   },
+   {
+    "file": "C252_p0006_p0024.json",
+    "chunk_id": "C252_p0006_p0024",
+    "dist_m": 1072.2
+   },
+   {
+    "file": "C252_p0006_p0025.json",
+    "chunk_id": "C252_p0006_p0025",
+    "dist_m": 1273.0
+   },
+   {
+    "file": "C252_p0007_p0001.json",
+    "chunk_id": "C252_p0007_p0001",
+    "dist_m": 885.5
+   },
+   {
+    "file": "C252_p0007_p0002.json",
+    "chunk_id": "C252_p0007_p0002",
+    "dist_m": 874.5
+   },
+   {
+    "file": "C252_p0007_p0011.json",
+    "chunk_id": "C252_p0007_p0011",
+    "dist_m": 1309.1
+   },
+   {
+    "file": "C252_p0007_p0012.json",
+    "chunk_id": "C252_p0007_p0012",
+    "dist_m": 1108.2
+   },
+   {
+    "file": "C252_p0007_p0018.json",
+    "chunk_id": "C252_p0007_p0018",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0007_p0019.json",
+    "chunk_id": "C252_p0007_p0019",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0007_p0020.json",
+    "chunk_id": "C252_p0007_p0020",
+    "dist_m": 113.7
+   },
+   {
+    "file": "C252_p0007_p0022.json",
+    "chunk_id": "C252_p0007_p0022",
+    "dist_m": 517.4
+   },
+   {
+    "file": "C252_p0007_p0023.json",
+    "chunk_id": "C252_p0007_p0023",
+    "dist_m": 719.4
+   },
+   {
+    "file": "C252_p0007_p0024.json",
+    "chunk_id": "C252_p0007_p0024",
+    "dist_m": 919.3
+   },
+   {
+    "file": "C252_p0007_p0025.json",
+    "chunk_id": "C252_p0007_p0025",
+    "dist_m": 1119.3
+   },
+   {
+    "file": "C252_p0008_p0002.json",
+    "chunk_id": "C252_p0008_p0002",
+    "dist_m": 1126.5
+   },
+   {
+    "file": "C252_p0008_p0003.json",
+    "chunk_id": "C252_p0008_p0003",
+    "dist_m": 1131.2
+   },
+   {
+    "file": "C252_p0008_p0009.json",
+    "chunk_id": "C252_p0008_p0009",
+    "dist_m": 1862.5
+   },
+   {
+    "file": "C252_p0008_p0010.json",
+    "chunk_id": "C252_p0008_p0010",
+    "dist_m": 1662.4
+   },
+   {
+    "file": "C252_p0008_p0011.json",
+    "chunk_id": "C252_p0008_p0011",
+    "dist_m": 1461.6
+   },
+   {
+    "file": "C252_p0008_p0018.json",
+    "chunk_id": "C252_p0008_p0018",
+    "dist_m": 72.9
+   },
+   {
+    "file": "C252_p0008_p0019.json",
+    "chunk_id": "C252_p0008_p0019",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0008_p0020.json",
+    "chunk_id": "C252_p0008_p0020",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0008_p0022.json",
+    "chunk_id": "C252_p0008_p0022",
+    "dist_m": 366.2
+   },
+   {
+    "file": "C252_p0008_p0023.json",
+    "chunk_id": "C252_p0008_p0023",
+    "dist_m": 565.7
+   },
+   {
+    "file": "C252_p0008_p0024.json",
+    "chunk_id": "C252_p0008_p0024",
+    "dist_m": 766.2
+   },
+   {
+    "file": "C252_p0008_p0025.json",
+    "chunk_id": "C252_p0008_p0025",
+    "dist_m": 967.2
+   },
+   {
+    "file": "C252_p0008_p0027.json",
+    "chunk_id": "C252_p0008_p0027",
+    "dist_m": 1369.0
+   },
+   {
+    "file": "C252_p0009_p0008.json",
+    "chunk_id": "C252_p0009_p0008",
+    "dist_m": 1937.0
+   },
+   {
+    "file": "C252_p0009_p0009.json",
+    "chunk_id": "C252_p0009_p0009",
+    "dist_m": 2015.7
+   },
+   {
+    "file": "C252_p0009_p0016.json",
+    "chunk_id": "C252_p0009_p0016",
+    "dist_m": 629.1
+   },
+   {
+    "file": "C252_p0009_p0017.json",
+    "chunk_id": "C252_p0009_p0017",
+    "dist_m": 426.1
+   },
+   {
+    "file": "C252_p0009_p0018.json",
+    "chunk_id": "C252_p0009_p0018",
+    "dist_m": 225.9
+   },
+   {
+    "file": "C252_p0009_p0020.json",
+    "chunk_id": "C252_p0009_p0020",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0009_p0021.json",
+    "chunk_id": "C252_p0009_p0021",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0009_p0022.json",
+    "chunk_id": "C252_p0009_p0022",
+    "dist_m": 212.4
+   },
+   {
+    "file": "C252_p0009_p0024.json",
+    "chunk_id": "C252_p0009_p0024",
+    "dist_m": 614.5
+   },
+   {
+    "file": "C252_p0009_p0025.json",
+    "chunk_id": "C252_p0009_p0025",
+    "dist_m": 816.5
+   },
+   {
+    "file": "C252_p0009_p0026.json",
+    "chunk_id": "C252_p0009_p0026",
+    "dist_m": 1016.0
+   },
+   {
+    "file": "C252_p0009_p0027.json",
+    "chunk_id": "C252_p0009_p0027",
+    "dist_m": 1182.0
+   },
+   {
+    "file": "C252_p0009_p0028.json",
+    "chunk_id": "C252_p0009_p0028",
+    "dist_m": 1352.7
+   },
+   {
+    "file": "C252_p0010_p0007.json",
+    "chunk_id": "C252_p0010_p0007",
+    "dist_m": 1973.0
+   },
+   {
+    "file": "C252_p0010_p0008.json",
+    "chunk_id": "C252_p0010_p0008",
+    "dist_m": 2125.2
+   },
+   {
+    "file": "C252_p0010_p0014.json",
+    "chunk_id": "C252_p0010_p0014",
+    "dist_m": 1184.4
+   },
+   {
+    "file": "C252_p0010_p0015.json",
+    "chunk_id": "C252_p0010_p0015",
+    "dist_m": 980.9
+   },
+   {
+    "file": "C252_p0010_p0016.json",
+    "chunk_id": "C252_p0010_p0016",
+    "dist_m": 780.1
+   },
+   {
+    "file": "C252_p0010_p0020.json",
+    "chunk_id": "C252_p0010_p0020",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0010_p0021.json",
+    "chunk_id": "C252_p0010_p0021",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0010_p0024.json",
+    "chunk_id": "C252_p0010_p0024",
+    "dist_m": 462.7
+   },
+   {
+    "file": "C252_p0010_p0025.json",
+    "chunk_id": "C252_p0010_p0025",
+    "dist_m": 663.2
+   },
+   {
+    "file": "C252_p0010_p0026.json",
+    "chunk_id": "C252_p0010_p0026",
+    "dist_m": 827.9
+   },
+   {
+    "file": "C252_p0010_p0027.json",
+    "chunk_id": "C252_p0010_p0027",
+    "dist_m": 996.4
+   },
+   {
+    "file": "C252_p0010_p0028.json",
+    "chunk_id": "C252_p0010_p0028",
+    "dist_m": 1190.8
+   },
+   {
+    "file": "C252_p0010_p0029.json",
+    "chunk_id": "C252_p0010_p0029",
+    "dist_m": 1400.8
+   },
+   {
+    "file": "C252_p0011_p0012.json",
+    "chunk_id": "C252_p0011_p0012",
+    "dist_m": 1738.8
+   },
+   {
+    "file": "C252_p0011_p0013.json",
+    "chunk_id": "C252_p0011_p0013",
+    "dist_m": 1537.1
+   },
+   {
+    "file": "C252_p0011_p0014.json",
+    "chunk_id": "C252_p0011_p0014",
+    "dist_m": 1332.7
+   },
+   {
+    "file": "C252_p0011_p0021.json",
+    "chunk_id": "C252_p0011_p0021",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0011_p0022.json",
+    "chunk_id": "C252_p0011_p0022",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0011_p0023.json",
+    "chunk_id": "C252_p0011_p0023",
+    "dist_m": 109.0
+   },
+   {
+    "file": "C252_p0011_p0024.json",
+    "chunk_id": "C252_p0011_p0024",
+    "dist_m": 309.8
+   },
+   {
+    "file": "C252_p0011_p0025.json",
+    "chunk_id": "C252_p0011_p0025",
+    "dist_m": 477.2
+   },
+   {
+    "file": "C252_p0011_p0026.json",
+    "chunk_id": "C252_p0011_p0026",
+    "dist_m": 640.1
+   },
+   {
+    "file": "C252_p0011_p0027.json",
+    "chunk_id": "C252_p0011_p0027",
+    "dist_m": 840.0
+   },
+   {
+    "file": "C252_p0011_p0028.json",
+    "chunk_id": "C252_p0011_p0028",
+    "dist_m": 1057.2
+   },
+   {
+    "file": "C252_p0012_p0010.json",
+    "chunk_id": "C252_p0012_p0010",
+    "dist_m": 2288.3
+   },
+   {
+    "file": "C252_p0012_p0011.json",
+    "chunk_id": "C252_p0012_p0011",
+    "dist_m": 2091.6
+   },
+   {
+    "file": "C252_p0012_p0012.json",
+    "chunk_id": "C252_p0012_p0012",
+    "dist_m": 1888.9
+   },
+   {
+    "file": "C252_p0012_p0013.json",
+    "chunk_id": "C252_p0012_p0013",
+    "dist_m": 1685.8
+   },
+   {
+    "file": "C252_p0012_p0022.json",
+    "chunk_id": "C252_p0012_p0022",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0012_p0023.json",
+    "chunk_id": "C252_p0012_p0023",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0012_p0025.json",
+    "chunk_id": "C252_p0012_p0025",
+    "dist_m": 284.1
+   },
+   {
+    "file": "C252_p0012_p0026.json",
+    "chunk_id": "C252_p0012_p0026",
+    "dist_m": 493.8
+   },
+   {
+    "file": "C252_p0012_p0027.json",
+    "chunk_id": "C252_p0012_p0027",
+    "dist_m": 724.7
+   },
+   {
+    "file": "C252_p0012_p0028.json",
+    "chunk_id": "C252_p0012_p0028",
+    "dist_m": 965.0
+   },
+   {
+    "file": "C252_p0013_p0023.json",
+    "chunk_id": "C252_p0013_p0023",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0013_p0024.json",
+    "chunk_id": "C252_p0013_p0024",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0013_p0025.json",
+    "chunk_id": "C252_p0013_p0025",
+    "dist_m": 170.1
+   },
+   {
+    "file": "C252_p0013_p0026.json",
+    "chunk_id": "C252_p0013_p0026",
+    "dist_m": 413.3
+   },
+   {
+    "file": "C252_p0013_p0027.json",
+    "chunk_id": "C252_p0013_p0027",
+    "dist_m": 615.7
+   },
+   {
+    "file": "C252_p0013_p0028.json",
+    "chunk_id": "C252_p0013_p0028",
+    "dist_m": 814.8
+   },
+   {
+    "file": "C252_p0014_p0023.json",
+    "chunk_id": "C252_p0014_p0023",
+    "dist_m": 51.5
+   },
+   {
+    "file": "C252_p0014_p0024.json",
+    "chunk_id": "C252_p0014_p0024",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0014_p0027.json",
+    "chunk_id": "C252_p0014_p0027",
+    "dist_m": 461.8
+   },
+   {
+    "file": "C252_p0014_p0028.json",
+    "chunk_id": "C252_p0014_p0028",
+    "dist_m": 663.5
+   },
+   {
+    "file": "C252_p0014_p0029.json",
+    "chunk_id": "C252_p0014_p0029",
+    "dist_m": 865.6
+   },
+   {
+    "file": "C252_p0014_p0031.json",
+    "chunk_id": "C252_p0014_p0031",
+    "dist_m": 1268.2
+   },
+   {
+    "file": "C252_p0014_p0032.json",
+    "chunk_id": "C252_p0014_p0032",
+    "dist_m": 1442.9
+   },
+   {
+    "file": "C252_p0015_p0020.json",
+    "chunk_id": "C252_p0015_p0020",
+    "dist_m": 730.6
+   },
+   {
+    "file": "C252_p0015_p0021.json",
+    "chunk_id": "C252_p0015_p0021",
+    "dist_m": 552.2
+   },
+   {
+    "file": "C252_p0015_p0022.json",
+    "chunk_id": "C252_p0015_p0022",
+    "dist_m": 357.8
+   },
+   {
+    "file": "C252_p0015_p0023.json",
+    "chunk_id": "C252_p0015_p0023",
+    "dist_m": 123.4
+   },
+   {
+    "file": "C252_p0015_p0024.json",
+    "chunk_id": "C252_p0015_p0024",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0015_p0025.json",
+    "chunk_id": "C252_p0015_p0025",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0015_p0026.json",
+    "chunk_id": "C252_p0015_p0026",
+    "dist_m": 109.0
+   },
+   {
+    "file": "C252_p0015_p0027.json",
+    "chunk_id": "C252_p0015_p0027",
+    "dist_m": 310.9
+   },
+   {
+    "file": "C252_p0015_p0028.json",
+    "chunk_id": "C252_p0015_p0028",
+    "dist_m": 512.9
+   },
+   {
+    "file": "C252_p0015_p0029.json",
+    "chunk_id": "C252_p0015_p0029",
+    "dist_m": 714.1
+   },
+   {
+    "file": "C252_p0015_p0030.json",
+    "chunk_id": "C252_p0015_p0030",
+    "dist_m": 914.6
+   },
+   {
+    "file": "C252_p0015_p0031.json",
+    "chunk_id": "C252_p0015_p0031",
+    "dist_m": 1086.9
+   },
+   {
+    "file": "C252_p0016_p0019.json",
+    "chunk_id": "C252_p0016_p0019",
+    "dist_m": 1085.9
+   },
+   {
+    "file": "C252_p0016_p0020.json",
+    "chunk_id": "C252_p0016_p0020",
+    "dist_m": 907.2
+   },
+   {
+    "file": "C252_p0016_p0022.json",
+    "chunk_id": "C252_p0016_p0022",
+    "dist_m": 472.8
+   },
+   {
+    "file": "C252_p0016_p0023.json",
+    "chunk_id": "C252_p0016_p0023",
+    "dist_m": 269.7
+   },
+   {
+    "file": "C252_p0016_p0024.json",
+    "chunk_id": "C252_p0016_p0024",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0016_p0025.json",
+    "chunk_id": "C252_p0016_p0025",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0016_p0026.json",
+    "chunk_id": "C252_p0016_p0026",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0016_p0029.json",
+    "chunk_id": "C252_p0016_p0029",
+    "dist_m": 562.4
+   },
+   {
+    "file": "C252_p0016_p0030.json",
+    "chunk_id": "C252_p0016_p0030",
+    "dist_m": 731.1
+   },
+   {
+    "file": "C252_p0017_p0018.json",
+    "chunk_id": "C252_p0017_p0018",
+    "dist_m": 1441.7
+   },
+   {
+    "file": "C252_p0017_p0019.json",
+    "chunk_id": "C252_p0017_p0019",
+    "dist_m": 1248.7
+   },
+   {
+    "file": "C252_p0017_p0021.json",
+    "chunk_id": "C252_p0017_p0021",
+    "dist_m": 824.3
+   },
+   {
+    "file": "C252_p0017_p0022.json",
+    "chunk_id": "C252_p0017_p0022",
+    "dist_m": 624.3
+   },
+   {
+    "file": "C252_p0017_p0023.json",
+    "chunk_id": "C252_p0017_p0023",
+    "dist_m": 429.3
+   },
+   {
+    "file": "C252_p0017_p0024.json",
+    "chunk_id": "C252_p0017_p0024",
+    "dist_m": 230.3
+   },
+   {
+    "file": "C252_p0017_p0025.json",
+    "chunk_id": "C252_p0017_p0025",
+    "dist_m": 28.9
+   },
+   {
+    "file": "C252_p0017_p0026.json",
+    "chunk_id": "C252_p0017_p0026",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0017_p0028.json",
+    "chunk_id": "C252_p0017_p0028",
+    "dist_m": 212.5
+   },
+   {
+    "file": "C252_p0017_p0029.json",
+    "chunk_id": "C252_p0017_p0029",
+    "dist_m": 376.6
+   },
+   {
+    "file": "C252_p0017_p0030.json",
+    "chunk_id": "C252_p0017_p0030",
+    "dist_m": 596.6
+   },
+   {
+    "file": "C252_p0017_p0032.json",
+    "chunk_id": "C252_p0017_p0032",
+    "dist_m": 1016.4
+   },
+   {
+    "file": "C252_p0017_p0033.json",
+    "chunk_id": "C252_p0017_p0033",
+    "dist_m": 1218.9
+   },
+   {
+    "file": "C252_p0018_p0020.json",
+    "chunk_id": "C252_p0018_p0020",
+    "dist_m": 1175.9
+   },
+   {
+    "file": "C252_p0018_p0021.json",
+    "chunk_id": "C252_p0018_p0021",
+    "dist_m": 978.9
+   },
+   {
+    "file": "C252_p0018_p0024.json",
+    "chunk_id": "C252_p0018_p0024",
+    "dist_m": 382.3
+   },
+   {
+    "file": "C252_p0018_p0026.json",
+    "chunk_id": "C252_p0018_p0026",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0018_p0027.json",
+    "chunk_id": "C252_p0018_p0027",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0018_p0028.json",
+    "chunk_id": "C252_p0018_p0028",
+    "dist_m": 40.7
+   },
+   {
+    "file": "C252_p0018_p0030.json",
+    "chunk_id": "C252_p0018_p0030",
+    "dist_m": 461.4
+   },
+   {
+    "file": "C252_p0018_p0031.json",
+    "chunk_id": "C252_p0018_p0031",
+    "dist_m": 663.8
+   },
+   {
+    "file": "C252_p0018_p0032.json",
+    "chunk_id": "C252_p0018_p0032",
+    "dist_m": 866.3
+   },
+   {
+    "file": "C252_p0018_p0035.json",
+    "chunk_id": "C252_p0018_p0035",
+    "dist_m": 1473.6
+   },
+   {
+    "file": "C252_p0019_p0024.json",
+    "chunk_id": "C252_p0019_p0024",
+    "dist_m": 529.3
+   },
+   {
+    "file": "C252_p0019_p0026.json",
+    "chunk_id": "C252_p0019_p0026",
+    "dist_m": 120.5
+   },
+   {
+    "file": "C252_p0019_p0027.json",
+    "chunk_id": "C252_p0019_p0027",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0019_p0028.json",
+    "chunk_id": "C252_p0019_p0028",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0019_p0029.json",
+    "chunk_id": "C252_p0019_p0029",
+    "dist_m": 108.9
+   },
+   {
+    "file": "C252_p0019_p0030.json",
+    "chunk_id": "C252_p0019_p0030",
+    "dist_m": 311.4
+   },
+   {
+    "file": "C252_p0019_p0031.json",
+    "chunk_id": "C252_p0019_p0031",
+    "dist_m": 513.8
+   },
+   {
+    "file": "C252_p0019_p0032.json",
+    "chunk_id": "C252_p0019_p0032",
+    "dist_m": 716.2
+   },
+   {
+    "file": "C252_p0019_p0034.json",
+    "chunk_id": "C252_p0019_p0034",
+    "dist_m": 1121.1
+   },
+   {
+    "file": "C252_p0019_p0035.json",
+    "chunk_id": "C252_p0019_p0035",
+    "dist_m": 1323.5
+   },
+   {
+    "file": "C252_p0020_p0024.json",
+    "chunk_id": "C252_p0020_p0024",
+    "dist_m": 674.2
+   },
+   {
+    "file": "C252_p0020_p0025.json",
+    "chunk_id": "C252_p0020_p0025",
+    "dist_m": 446.6
+   },
+   {
+    "file": "C252_p0020_p0026.json",
+    "chunk_id": "C252_p0020_p0026",
+    "dist_m": 259.2
+   },
+   {
+    "file": "C252_p0020_p0028.json",
+    "chunk_id": "C252_p0020_p0028",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0020_p0029.json",
+    "chunk_id": "C252_p0020_p0029",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0020_p0032.json",
+    "chunk_id": "C252_p0020_p0032",
+    "dist_m": 566.1
+   },
+   {
+    "file": "C252_p0020_p0033.json",
+    "chunk_id": "C252_p0020_p0033",
+    "dist_m": 768.5
+   },
+   {
+    "file": "C252_p0020_p0034.json",
+    "chunk_id": "C252_p0020_p0034",
+    "dist_m": 970.7
+   },
+   {
+    "file": "C252_p0021_p0024.json",
+    "chunk_id": "C252_p0021_p0024",
+    "dist_m": 796.5
+   },
+   {
+    "file": "C252_p0021_p0025.json",
+    "chunk_id": "C252_p0021_p0025",
+    "dist_m": 612.6
+   },
+   {
+    "file": "C252_p0021_p0027.json",
+    "chunk_id": "C252_p0021_p0027",
+    "dist_m": 225.2
+   },
+   {
+    "file": "C252_p0021_p0028.json",
+    "chunk_id": "C252_p0021_p0028",
+    "dist_m": 23.6
+   },
+   {
+    "file": "C252_p0021_p0029.json",
+    "chunk_id": "C252_p0021_p0029",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0021_p0031.json",
+    "chunk_id": "C252_p0021_p0031",
+    "dist_m": 213.6
+   },
+   {
+    "file": "C252_p0021_p0032.json",
+    "chunk_id": "C252_p0021_p0032",
+    "dist_m": 416.0
+   },
+   {
+    "file": "C252_p0021_p0033.json",
+    "chunk_id": "C252_p0021_p0033",
+    "dist_m": 617.7
+   },
+   {
+    "file": "C252_p0021_p0036.json",
+    "chunk_id": "C252_p0021_p0036",
+    "dist_m": 1221.2
+   },
+   {
+    "file": "C252_p0021_p0037.json",
+    "chunk_id": "C252_p0021_p0037",
+    "dist_m": 1412.5
+   },
+   {
+    "file": "C252_p0021_p0041.json",
+    "chunk_id": "C252_p0021_p0041",
+    "dist_m": 965.7
+   },
+   {
+    "file": "C252_p0021_p0045.json",
+    "chunk_id": "C252_p0021_p0045",
+    "dist_m": 795.7
+   },
+   {
+    "file": "C252_p0021_p0048.json",
+    "chunk_id": "C252_p0021_p0048",
+    "dist_m": 1200.6
+   },
+   {
+    "file": "C252_p0021_p0049.json",
+    "chunk_id": "C252_p0021_p0049",
+    "dist_m": 1399.8
+   },
+   {
+    "file": "C252_p0022_p0023.json",
+    "chunk_id": "C252_p0022_p0023",
+    "dist_m": 1150.3
+   },
+   {
+    "file": "C252_p0022_p0024.json",
+    "chunk_id": "C252_p0022_p0024",
+    "dist_m": 968.2
+   },
+   {
+    "file": "C252_p0022_p0026.json",
+    "chunk_id": "C252_p0022_p0026",
+    "dist_m": 578.5
+   },
+   {
+    "file": "C252_p0022_p0027.json",
+    "chunk_id": "C252_p0022_p0027",
+    "dist_m": 376.3
+   },
+   {
+    "file": "C252_p0022_p0028.json",
+    "chunk_id": "C252_p0022_p0028",
+    "dist_m": 174.7
+   },
+   {
+    "file": "C252_p0022_p0029.json",
+    "chunk_id": "C252_p0022_p0029",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0022_p0030.json",
+    "chunk_id": "C252_p0022_p0030",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0022_p0031.json",
+    "chunk_id": "C252_p0022_p0031",
+    "dist_m": 63.5
+   },
+   {
+    "file": "C252_p0022_p0032.json",
+    "chunk_id": "C252_p0022_p0032",
+    "dist_m": 264.8
+   },
+   {
+    "file": "C252_p0022_p0033.json",
+    "chunk_id": "C252_p0022_p0033",
+    "dist_m": 465.9
+   },
+   {
+    "file": "C252_p0022_p0034.json",
+    "chunk_id": "C252_p0022_p0034",
+    "dist_m": 667.1
+   },
+   {
+    "file": "C252_p0022_p0035.json",
+    "chunk_id": "C252_p0022_p0035",
+    "dist_m": 868.3
+   },
+   {
+    "file": "C252_p0022_p0036.json",
+    "chunk_id": "C252_p0022_p0036",
+    "dist_m": 1070.0
+   },
+   {
+    "file": "C252_p0022_p0041.json",
+    "chunk_id": "C252_p0022_p0041",
+    "dist_m": 775.1
+   },
+   {
+    "file": "C252_p0022_p0042.json",
+    "chunk_id": "C252_p0022_p0042",
+    "dist_m": 616.8
+   },
+   {
+    "file": "C252_p0022_p0043.json",
+    "chunk_id": "C252_p0022_p0043",
+    "dist_m": 531.3
+   },
+   {
+    "file": "C252_p0022_p0045.json",
+    "chunk_id": "C252_p0022_p0045",
+    "dist_m": 551.8
+   },
+   {
+    "file": "C252_p0022_p0046.json",
+    "chunk_id": "C252_p0022_p0046",
+    "dist_m": 668.5
+   },
+   {
+    "file": "C252_p0022_p0047.json",
+    "chunk_id": "C252_p0022_p0047",
+    "dist_m": 845.7
+   },
+   {
+    "file": "C252_p0022_p0048.json",
+    "chunk_id": "C252_p0022_p0048",
+    "dist_m": 1050.9
+   },
+   {
+    "file": "C252_p0023_p0024.json",
+    "chunk_id": "C252_p0023_p0024",
+    "dist_m": 1131.8
+   },
+   {
+    "file": "C252_p0023_p0025.json",
+    "chunk_id": "C252_p0023_p0025",
+    "dist_m": 931.1
+   },
+   {
+    "file": "C252_p0023_p0026.json",
+    "chunk_id": "C252_p0023_p0026",
+    "dist_m": 729.1
+   },
+   {
+    "file": "C252_p0023_p0030.json",
+    "chunk_id": "C252_p0023_p0030",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0023_p0031.json",
+    "chunk_id": "C252_p0023_p0031",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0023_p0033.json",
+    "chunk_id": "C252_p0023_p0033",
+    "dist_m": 314.1
+   },
+   {
+    "file": "C252_p0023_p0034.json",
+    "chunk_id": "C252_p0023_p0034",
+    "dist_m": 515.5
+   },
+   {
+    "file": "C252_p0023_p0035.json",
+    "chunk_id": "C252_p0023_p0035",
+    "dist_m": 717.2
+   },
+   {
+    "file": "C252_p0023_p0037.json",
+    "chunk_id": "C252_p0023_p0037",
+    "dist_m": 908.9
+   },
+   {
+    "file": "C252_p0023_p0038.json",
+    "chunk_id": "C252_p0023_p0038",
+    "dist_m": 908.0
+   },
+   {
+    "file": "C252_p0023_p0039.json",
+    "chunk_id": "C252_p0023_p0039",
+    "dist_m": 896.9
+   },
+   {
+    "file": "C252_p0023_p0040.json",
+    "chunk_id": "C252_p0023_p0040",
+    "dist_m": 747.6
+   },
+   {
+    "file": "C252_p0023_p0041.json",
+    "chunk_id": "C252_p0023_p0041",
+    "dist_m": 596.7
+   },
+   {
+    "file": "C252_p0023_p0042.json",
+    "chunk_id": "C252_p0023_p0042",
+    "dist_m": 419.0
+   },
+   {
+    "file": "C252_p0023_p0043.json",
+    "chunk_id": "C252_p0023_p0043",
+    "dist_m": 283.7
+   },
+   {
+    "file": "C252_p0023_p0044.json",
+    "chunk_id": "C252_p0023_p0044",
+    "dist_m": 274.0
+   },
+   {
+    "file": "C252_p0023_p0045.json",
+    "chunk_id": "C252_p0023_p0045",
+    "dist_m": 318.7
+   },
+   {
+    "file": "C252_p0023_p0046.json",
+    "chunk_id": "C252_p0023_p0046",
+    "dist_m": 491.7
+   },
+   {
+    "file": "C252_p0023_p0047.json",
+    "chunk_id": "C252_p0023_p0047",
+    "dist_m": 709.4
+   },
+   {
+    "file": "C252_p0023_p0048.json",
+    "chunk_id": "C252_p0023_p0048",
+    "dist_m": 917.8
+   },
+   {
+    "file": "C252_p0023_p0049.json",
+    "chunk_id": "C252_p0023_p0049",
+    "dist_m": 1120.0
+   },
+   {
+    "file": "C252_p0024_p0025.json",
+    "chunk_id": "C252_p0024_p0025",
+    "dist_m": 1081.9
+   },
+   {
+    "file": "C252_p0024_p0026.json",
+    "chunk_id": "C252_p0024_p0026",
+    "dist_m": 880.2
+   },
+   {
+    "file": "C252_p0024_p0027.json",
+    "chunk_id": "C252_p0024_p0027",
+    "dist_m": 678.6
+   },
+   {
+    "file": "C252_p0024_p0031.json",
+    "chunk_id": "C252_p0024_p0031",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0024_p0032.json",
+    "chunk_id": "C252_p0024_p0032",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0024_p0033.json",
+    "chunk_id": "C252_p0024_p0033",
+    "dist_m": 162.8
+   },
+   {
+    "file": "C252_p0024_p0035.json",
+    "chunk_id": "C252_p0024_p0035",
+    "dist_m": 566.2
+   },
+   {
+    "file": "C252_p0024_p0036.json",
+    "chunk_id": "C252_p0024_p0036",
+    "dist_m": 717.8
+   },
+   {
+    "file": "C252_p0024_p0037.json",
+    "chunk_id": "C252_p0024_p0037",
+    "dist_m": 657.2
+   },
+   {
+    "file": "C252_p0024_p0038.json",
+    "chunk_id": "C252_p0024_p0038",
+    "dist_m": 656.0
+   },
+   {
+    "file": "C252_p0024_p0039.json",
+    "chunk_id": "C252_p0024_p0039",
+    "dist_m": 689.6
+   },
+   {
+    "file": "C252_p0024_p0040.json",
+    "chunk_id": "C252_p0024_p0040",
+    "dist_m": 544.6
+   },
+   {
+    "file": "C252_p0024_p0041.json",
+    "chunk_id": "C252_p0024_p0041",
+    "dist_m": 395.3
+   },
+   {
+    "file": "C252_p0024_p0042.json",
+    "chunk_id": "C252_p0024_p0042",
+    "dist_m": 243.8
+   },
+   {
+    "file": "C252_p0024_p0043.json",
+    "chunk_id": "C252_p0024_p0043",
+    "dist_m": 63.7
+   },
+   {
+    "file": "C252_p0024_p0044.json",
+    "chunk_id": "C252_p0024_p0044",
+    "dist_m": 22.0
+   },
+   {
+    "file": "C252_p0024_p0045.json",
+    "chunk_id": "C252_p0024_p0045",
+    "dist_m": 147.5
+   },
+   {
+    "file": "C252_p0024_p0046.json",
+    "chunk_id": "C252_p0024_p0046",
+    "dist_m": 363.8
+   },
+   {
+    "file": "C252_p0024_p0047.json",
+    "chunk_id": "C252_p0024_p0047",
+    "dist_m": 564.8
+   },
+   {
+    "file": "C252_p0024_p0048.json",
+    "chunk_id": "C252_p0024_p0048",
+    "dist_m": 771.7
+   },
+   {
+    "file": "C252_p0025_p0027.json",
+    "chunk_id": "C252_p0025_p0027",
+    "dist_m": 829.8
+   },
+   {
+    "file": "C252_p0025_p0028.json",
+    "chunk_id": "C252_p0025_p0028",
+    "dist_m": 628.1
+   },
+   {
+    "file": "C252_p0025_p0029.json",
+    "chunk_id": "C252_p0025_p0029",
+    "dist_m": 426.5
+   },
+   {
+    "file": "C252_p0025_p0032.json",
+    "chunk_id": "C252_p0025_p0032",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0025_p0035.json",
+    "chunk_id": "C252_p0025_p0035",
+    "dist_m": 415.1
+   },
+   {
+    "file": "C252_p0025_p0036.json",
+    "chunk_id": "C252_p0025_p0036",
+    "dist_m": 498.1
+   },
+   {
+    "file": "C252_p0025_p0037.json",
+    "chunk_id": "C252_p0025_p0037",
+    "dist_m": 405.9
+   },
+   {
+    "file": "C252_p0025_p0038.json",
+    "chunk_id": "C252_p0025_p0038",
+    "dist_m": 404.0
+   },
+   {
+    "file": "C252_p0025_p0040.json",
+    "chunk_id": "C252_p0025_p0040",
+    "dist_m": 341.5
+   },
+   {
+    "file": "C252_p0025_p0041.json",
+    "chunk_id": "C252_p0025_p0041",
+    "dist_m": 192.3
+   },
+   {
+    "file": "C252_p0025_p0042.json",
+    "chunk_id": "C252_p0025_p0042",
+    "dist_m": 42.7
+   },
+   {
+    "file": "C252_p0025_p0043.json",
+    "chunk_id": "C252_p0025_p0043",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0025_p0044.json",
+    "chunk_id": "C252_p0025_p0044",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0025_p0045.json",
+    "chunk_id": "C252_p0025_p0045",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0025_p0046.json",
+    "chunk_id": "C252_p0025_p0046",
+    "dist_m": 212.0
+   },
+   {
+    "file": "C252_p0025_p0047.json",
+    "chunk_id": "C252_p0025_p0047",
+    "dist_m": 436.7
+   },
+   {
+    "file": "C252_p0025_p0048.json",
+    "chunk_id": "C252_p0025_p0048",
+    "dist_m": 680.7
+   },
+   {
+    "file": "C252_p0026_p0028.json",
+    "chunk_id": "C252_p0026_p0028",
+    "dist_m": 779.3
+   },
+   {
+    "file": "C252_p0026_p0029.json",
+    "chunk_id": "C252_p0026_p0029",
+    "dist_m": 577.7
+   },
+   {
+    "file": "C252_p0026_p0030.json",
+    "chunk_id": "C252_p0026_p0030",
+    "dist_m": 375.9
+   },
+   {
+    "file": "C252_p0026_p0031.json",
+    "chunk_id": "C252_p0026_p0031",
+    "dist_m": 173.3
+   },
+   {
+    "file": "C252_p0026_p0032.json",
+    "chunk_id": "C252_p0026_p0032",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0033.json",
+    "chunk_id": "C252_p0026_p0033",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0034.json",
+    "chunk_id": "C252_p0026_p0034",
+    "dist_m": 62.4
+   },
+   {
+    "file": "C252_p0026_p0035.json",
+    "chunk_id": "C252_p0026_p0035",
+    "dist_m": 261.6
+   },
+   {
+    "file": "C252_p0026_p0036.json",
+    "chunk_id": "C252_p0026_p0036",
+    "dist_m": 313.0
+   },
+   {
+    "file": "C252_p0026_p0037.json",
+    "chunk_id": "C252_p0026_p0037",
+    "dist_m": 157.0
+   },
+   {
+    "file": "C252_p0026_p0038.json",
+    "chunk_id": "C252_p0026_p0038",
+    "dist_m": 152.0
+   },
+   {
+    "file": "C252_p0026_p0039.json",
+    "chunk_id": "C252_p0026_p0039",
+    "dist_m": 261.3
+   },
+   {
+    "file": "C252_p0026_p0040.json",
+    "chunk_id": "C252_p0026_p0040",
+    "dist_m": 143.7
+   },
+   {
+    "file": "C252_p0026_p0041.json",
+    "chunk_id": "C252_p0026_p0041",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0042.json",
+    "chunk_id": "C252_p0026_p0042",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0043.json",
+    "chunk_id": "C252_p0026_p0043",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0044.json",
+    "chunk_id": "C252_p0026_p0044",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0045.json",
+    "chunk_id": "C252_p0026_p0045",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0046.json",
+    "chunk_id": "C252_p0026_p0046",
+    "dist_m": 162.9
+   },
+   {
+    "file": "C252_p0026_p0048.json",
+    "chunk_id": "C252_p0026_p0048",
+    "dist_m": 666.9
+   },
+   {
+    "file": "C252_p0026_p0049.json",
+    "chunk_id": "C252_p0026_p0049",
+    "dist_m": 918.9
+   },
+   {
+    "file": "C252_p0027_p0030.json",
+    "chunk_id": "C252_p0027_p0030",
+    "dist_m": 525.8
+   },
+   {
+    "file": "C252_p0027_p0031.json",
+    "chunk_id": "C252_p0027_p0031",
+    "dist_m": 323.1
+   },
+   {
+    "file": "C252_p0027_p0033.json",
+    "chunk_id": "C252_p0027_p0033",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0034.json",
+    "chunk_id": "C252_p0027_p0034",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0037.json",
+    "chunk_id": "C252_p0027_p0037",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0038.json",
+    "chunk_id": "C252_p0027_p0038",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0039.json",
+    "chunk_id": "C252_p0027_p0039",
+    "dist_m": 45.9
+   },
+   {
+    "file": "C252_p0027_p0040.json",
+    "chunk_id": "C252_p0027_p0040",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0041.json",
+    "chunk_id": "C252_p0027_p0041",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0042.json",
+    "chunk_id": "C252_p0027_p0042",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0043.json",
+    "chunk_id": "C252_p0027_p0043",
+    "dist_m": 160.0
+   },
+   {
+    "file": "C252_p0027_p0044.json",
+    "chunk_id": "C252_p0027_p0044",
+    "dist_m": 127.3
+   },
+   {
+    "file": "C252_p0027_p0049.json",
+    "chunk_id": "C252_p0027_p0049",
+    "dist_m": 926.1
+   },
+   {
+    "file": "C252_p0028_p0030.json",
+    "chunk_id": "C252_p0028_p0030",
+    "dist_m": 675.6
+   },
+   {
+    "file": "C252_p0028_p0032.json",
+    "chunk_id": "C252_p0028_p0032",
+    "dist_m": 272.1
+   },
+   {
+    "file": "C252_p0028_p0033.json",
+    "chunk_id": "C252_p0028_p0033",
+    "dist_m": 86.6
+   },
+   {
+    "file": "C252_p0028_p0034.json",
+    "chunk_id": "C252_p0028_p0034",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0035.json",
+    "chunk_id": "C252_p0028_p0035",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0036.json",
+    "chunk_id": "C252_p0028_p0036",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0037.json",
+    "chunk_id": "C252_p0028_p0037",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0038.json",
+    "chunk_id": "C252_p0028_p0038",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0039.json",
+    "chunk_id": "C252_p0028_p0039",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0040.json",
+    "chunk_id": "C252_p0028_p0040",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0041.json",
+    "chunk_id": "C252_p0028_p0041",
+    "dist_m": 16.1
+   },
+   {
+    "file": "C252_p0028_p0042.json",
+    "chunk_id": "C252_p0028_p0042",
+    "dist_m": 211.1
+   },
+   {
+    "file": "C252_p0028_p0043.json",
+    "chunk_id": "C252_p0028_p0043",
+    "dist_m": 363.1
+   },
+   {
+    "file": "C252_p0028_p0049.json",
+    "chunk_id": "C252_p0028_p0049",
+    "dist_m": 989.7
+   },
+   {
+    "file": "C252_p0029_p0031.json",
+    "chunk_id": "C252_p0029_p0031",
+    "dist_m": 627.4
+   },
+   {
+    "file": "C252_p0029_p0032.json",
+    "chunk_id": "C252_p0029_p0032",
+    "dist_m": 442.7
+   },
+   {
+    "file": "C252_p0029_p0035.json",
+    "chunk_id": "C252_p0029_p0035",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0029_p0036.json",
+    "chunk_id": "C252_p0029_p0036",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0029_p0037.json",
+    "chunk_id": "C252_p0029_p0037",
+    "dist_m": 36.4
+   },
+   {
+    "file": "C252_p0029_p0038.json",
+    "chunk_id": "C252_p0029_p0038",
+    "dist_m": 175.8
+   },
+   {
+    "file": "C252_p0029_p0039.json",
+    "chunk_id": "C252_p0029_p0039",
+    "dist_m": 173.7
+   },
+   {
+    "file": "C252_p0029_p0041.json",
+    "chunk_id": "C252_p0029_p0041",
+    "dist_m": 159.6
+   },
+   {
+    "file": "C252_p0029_p0042.json",
+    "chunk_id": "C252_p0029_p0042",
+    "dist_m": 332.4
+   },
+   {
+    "file": "C252_p0029_p0049.json",
+    "chunk_id": "C252_p0029_p0049",
+    "dist_m": 1108.3
+   },
+   {
+    "file": "C252_p0029_p0050.json",
+    "chunk_id": "C252_p0029_p0050",
+    "dist_m": 1324.7
+   },
+   {
+    "file": "C252_p0029_p0051.json",
+    "chunk_id": "C252_p0029_p0051",
+    "dist_m": 1551.9
+   },
+   {
+    "file": "C252_p0030_p0031.json",
+    "chunk_id": "C252_p0030_p0031",
+    "dist_m": 798.2
+   },
+   {
+    "file": "C252_p0030_p0035.json",
+    "chunk_id": "C252_p0030_p0035",
+    "dist_m": 66.0
+   },
+   {
+    "file": "C252_p0030_p0041.json",
+    "chunk_id": "C252_p0030_p0041",
+    "dist_m": 408.0
+   },
+   {
+    "file": "C252_p0030_p0042.json",
+    "chunk_id": "C252_p0030_p0042",
+    "dist_m": 501.5
+   },
+   {
+    "file": "C252_p0030_p0050.json",
+    "chunk_id": "C252_p0030_p0050",
+    "dist_m": 1459.7
+   },
+   {
+    "file": "C252_p0030_p0051.json",
+    "chunk_id": "C252_p0030_p0051",
+    "dist_m": 1668.6
+   },
+   {
+    "file": "C252_p0031_p0031.json",
+    "chunk_id": "C252_p0031_p0031",
+    "dist_m": 963.3
+   },
+   {
+    "file": "C252_p0031_p0032.json",
+    "chunk_id": "C252_p0031_p0032",
+    "dist_m": 773.1
+   },
+   {
+    "file": "C252_p0031_p0033.json",
+    "chunk_id": "C252_p0031_p0033",
+    "dist_m": 582.8
+   },
+   {
+    "file": "C252_p0031_p0034.json",
+    "chunk_id": "C252_p0031_p0034",
+    "dist_m": 401.1
+   },
+   {
+    "file": "C252_p0031_p0035.json",
+    "chunk_id": "C252_p0031_p0035",
+    "dist_m": 318.0
+   },
+   {
+    "file": "C252_p0031_p0041.json",
+    "chunk_id": "C252_p0031_p0041",
+    "dist_m": 659.2
+   },
+   {
+    "file": "C252_p0031_p0042.json",
+    "chunk_id": "C252_p0031_p0042",
+    "dist_m": 720.8
+   },
+   {
+    "file": "C252_p0031_p0050.json",
+    "chunk_id": "C252_p0031_p0050",
+    "dist_m": 1622.8
+   },
+   {
+    "file": "C252_p0031_p0051.json",
+    "chunk_id": "C252_p0031_p0051",
+    "dist_m": 1813.0
+   },
+   {
+    "file": "C252_p0031_p0052.json",
+    "chunk_id": "C252_p0031_p0052",
+    "dist_m": 2016.8
+   },
+   {
+    "file": "C252_p0032_p0034.json",
+    "chunk_id": "C252_p0032_p0034",
+    "dist_m": 620.2
+   },
+   {
+    "file": "C252_p0032_p0035.json",
+    "chunk_id": "C252_p0032_p0035",
+    "dist_m": 570.0
+   },
+   {
+    "file": "C252_p0032_p0036.json",
+    "chunk_id": "C252_p0032_p0036",
+    "dist_m": 570.0
+   },
+   {
+    "file": "C252_p0032_p0037.json",
+    "chunk_id": "C252_p0032_p0037",
+    "dist_m": 626.3
+   },
+   {
+    "file": "C252_p0032_p0038.json",
+    "chunk_id": "C252_p0032_p0038",
+    "dist_m": 765.8
+   },
+   {
+    "file": "C252_p0032_p0042.json",
+    "chunk_id": "C252_p0032_p0042",
+    "dist_m": 956.3
+   },
+   {
+    "file": "C252_p0032_p0050.json",
+    "chunk_id": "C252_p0032_p0050",
+    "dist_m": 1806.4
+   },
+   {
+    "file": "C252_p0032_p0051.json",
+    "chunk_id": "C252_p0032_p0051",
+    "dist_m": 1979.1
+   },
+   {
+    "file": "C252_p0032_p0052.json",
+    "chunk_id": "C252_p0032_p0052",
+    "dist_m": 2167.4
+   },
+   {
+    "file": "C252_p0033_p0034.json",
+    "chunk_id": "C252_p0033_p0034",
+    "dist_m": 857.6
+   },
+   {
+    "file": "C252_p0033_p0038.json",
+    "chunk_id": "C252_p0033_p0038",
+    "dist_m": 968.1
+   },
+   {
+    "file": "C252_p0033_p0039.json",
+    "chunk_id": "C252_p0033_p0039",
+    "dist_m": 1121.7
+   },
+   {
+    "file": "C252_p0033_p0042.json",
+    "chunk_id": "C252_p0033_p0042",
+    "dist_m": 1198.6
+   },
+   {
+    "file": "C252_p0033_p0043.json",
+    "chunk_id": "C252_p0033_p0043",
+    "dist_m": 1284.0
+   },
+   {
+    "file": "C252_p0034_p0034.json",
+    "chunk_id": "C252_p0034_p0034",
+    "dist_m": 1101.5
+   },
+   {
+    "file": "C252_p0034_p0039.json",
+    "chunk_id": "C252_p0034_p0039",
+    "dist_m": 1317.7
+   }
+  ],
+  "collision": [
+   {
+    "file": "C252_m0001_m0001.json",
+    "chunk_id": "C252_m0001_m0001",
+    "dist_m": 3.4
+   },
+   {
+    "file": "C252_m0001_m0002.json",
+    "chunk_id": "C252_m0001_m0002",
+    "dist_m": 251.7
+   },
+   {
+    "file": "C252_m0001_m0003.json",
+    "chunk_id": "C252_m0001_m0003",
+    "dist_m": 502.9
+   },
+   {
+    "file": "C252_m0001_m0004.json",
+    "chunk_id": "C252_m0001_m0004",
+    "dist_m": 754.7
+   },
+   {
+    "file": "C252_m0001_p0000.json",
+    "chunk_id": "C252_m0001_p0000",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0001.json",
+    "chunk_id": "C252_m0001_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0002.json",
+    "chunk_id": "C252_m0001_p0002",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0003.json",
+    "chunk_id": "C252_m0001_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0005.json",
+    "chunk_id": "C252_m0001_p0005",
+    "dist_m": 24.7
+   },
+   {
+    "file": "C252_m0001_p0006.json",
+    "chunk_id": "C252_m0001_p0006",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0007.json",
+    "chunk_id": "C252_m0001_p0007",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0010.json",
+    "chunk_id": "C252_m0001_p0010",
+    "dist_m": 281.8
+   },
+   {
+    "file": "C252_m0001_p0011.json",
+    "chunk_id": "C252_m0001_p0011",
+    "dist_m": 91.7
+   },
+   {
+    "file": "C252_m0001_p0012.json",
+    "chunk_id": "C252_m0001_p0012",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0013.json",
+    "chunk_id": "C252_m0001_p0013",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0001_p0016.json",
+    "chunk_id": "C252_m0001_p0016",
+    "dist_m": 490.2
+   },
+   {
+    "file": "C252_m0001_p0017.json",
+    "chunk_id": "C252_m0001_p0017",
+    "dist_m": 692.6
+   },
+   {
+    "file": "C252_m0001_p0019.json",
+    "chunk_id": "C252_m0001_p0019",
+    "dist_m": 1117.0
+   },
+   {
+    "file": "C252_m0001_p0020.json",
+    "chunk_id": "C252_m0001_p0020",
+    "dist_m": 1342.1
+   },
+   {
+    "file": "C252_m0001_p0025.json",
+    "chunk_id": "C252_m0001_p0025",
+    "dist_m": 2340.7
+   },
+   {
+    "file": "C252_m0002_m0001.json",
+    "chunk_id": "C252_m0002_m0001",
+    "dist_m": 203.0
+   },
+   {
+    "file": "C252_m0002_m0002.json",
+    "chunk_id": "C252_m0002_m0002",
+    "dist_m": 350.4
+   },
+   {
+    "file": "C252_m0002_m0003.json",
+    "chunk_id": "C252_m0002_m0003",
+    "dist_m": 561.3
+   },
+   {
+    "file": "C252_m0002_m0004.json",
+    "chunk_id": "C252_m0002_m0004",
+    "dist_m": 796.4
+   },
+   {
+    "file": "C252_m0002_m0005.json",
+    "chunk_id": "C252_m0002_m0005",
+    "dist_m": 1039.5
+   },
+   {
+    "file": "C252_m0002_p0000.json",
+    "chunk_id": "C252_m0002_p0000",
+    "dist_m": 178.5
+   },
+   {
+    "file": "C252_m0002_p0001.json",
+    "chunk_id": "C252_m0002_p0001",
+    "dist_m": 160.4
+   },
+   {
+    "file": "C252_m0002_p0002.json",
+    "chunk_id": "C252_m0002_p0002",
+    "dist_m": 98.8
+   },
+   {
+    "file": "C252_m0002_p0004.json",
+    "chunk_id": "C252_m0002_p0004",
+    "dist_m": 357.9
+   },
+   {
+    "file": "C252_m0002_p0005.json",
+    "chunk_id": "C252_m0002_p0005",
+    "dist_m": 235.6
+   },
+   {
+    "file": "C252_m0002_p0007.json",
+    "chunk_id": "C252_m0002_p0007",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0008.json",
+    "chunk_id": "C252_m0002_p0008",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0009.json",
+    "chunk_id": "C252_m0002_p0009",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0011.json",
+    "chunk_id": "C252_m0002_p0011",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0012.json",
+    "chunk_id": "C252_m0002_p0012",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0002_p0015.json",
+    "chunk_id": "C252_m0002_p0015",
+    "dist_m": 465.5
+   },
+   {
+    "file": "C252_m0002_p0016.json",
+    "chunk_id": "C252_m0002_p0016",
+    "dist_m": 656.3
+   },
+   {
+    "file": "C252_m0002_p0017.json",
+    "chunk_id": "C252_m0002_p0017",
+    "dist_m": 845.5
+   },
+   {
+    "file": "C252_m0002_p0018.json",
+    "chunk_id": "C252_m0002_p0018",
+    "dist_m": 1043.6
+   },
+   {
+    "file": "C252_m0002_p0019.json",
+    "chunk_id": "C252_m0002_p0019",
+    "dist_m": 1249.9
+   },
+   {
+    "file": "C252_m0003_m0002.json",
+    "chunk_id": "C252_m0003_m0002",
+    "dist_m": 550.4
+   },
+   {
+    "file": "C252_m0003_m0003.json",
+    "chunk_id": "C252_m0003_m0003",
+    "dist_m": 706.7
+   },
+   {
+    "file": "C252_m0003_m0004.json",
+    "chunk_id": "C252_m0003_m0004",
+    "dist_m": 904.8
+   },
+   {
+    "file": "C252_m0003_m0005.json",
+    "chunk_id": "C252_m0003_m0005",
+    "dist_m": 1124.7
+   },
+   {
+    "file": "C252_m0003_m0006.json",
+    "chunk_id": "C252_m0003_m0006",
+    "dist_m": 1355.8
+   },
+   {
+    "file": "C252_m0003_p0002.json",
+    "chunk_id": "C252_m0003_p0002",
+    "dist_m": 350.8
+   },
+   {
+    "file": "C252_m0003_p0003.json",
+    "chunk_id": "C252_m0003_p0003",
+    "dist_m": 369.8
+   },
+   {
+    "file": "C252_m0003_p0004.json",
+    "chunk_id": "C252_m0003_p0004",
+    "dist_m": 509.1
+   },
+   {
+    "file": "C252_m0003_p0008.json",
+    "chunk_id": "C252_m0003_p0008",
+    "dist_m": 51.5
+   },
+   {
+    "file": "C252_m0003_p0009.json",
+    "chunk_id": "C252_m0003_p0009",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0003_p0010.json",
+    "chunk_id": "C252_m0003_p0010",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0003_p0011.json",
+    "chunk_id": "C252_m0003_p0011",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0003_p0015.json",
+    "chunk_id": "C252_m0003_p0015",
+    "dist_m": 632.2
+   },
+   {
+    "file": "C252_m0003_p0016.json",
+    "chunk_id": "C252_m0003_p0016",
+    "dist_m": 821.2
+   },
+   {
+    "file": "C252_m0003_p0018.json",
+    "chunk_id": "C252_m0003_p0018",
+    "dist_m": 1201.2
+   },
+   {
+    "file": "C252_m0003_p0019.json",
+    "chunk_id": "C252_m0003_p0019",
+    "dist_m": 1395.4
+   },
+   {
+    "file": "C252_m0004_m0003.json",
+    "chunk_id": "C252_m0004_m0003",
+    "dist_m": 900.5
+   },
+   {
+    "file": "C252_m0004_m0005.json",
+    "chunk_id": "C252_m0004_m0005",
+    "dist_m": 1255.5
+   },
+   {
+    "file": "C252_m0004_m0006.json",
+    "chunk_id": "C252_m0004_m0006",
+    "dist_m": 1466.1
+   },
+   {
+    "file": "C252_m0004_p0001.json",
+    "chunk_id": "C252_m0004_p0001",
+    "dist_m": 617.8
+   },
+   {
+    "file": "C252_m0004_p0002.json",
+    "chunk_id": "C252_m0004_p0002",
+    "dist_m": 602.8
+   },
+   {
+    "file": "C252_m0004_p0008.json",
+    "chunk_id": "C252_m0004_p0008",
+    "dist_m": 262.5
+   },
+   {
+    "file": "C252_m0004_p0010.json",
+    "chunk_id": "C252_m0004_p0010",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_m0004_p0011.json",
+    "chunk_id": "C252_m0004_p0011",
+    "dist_m": 28.2
+   },
+   {
+    "file": "C252_m0004_p0012.json",
+    "chunk_id": "C252_m0004_p0012",
+    "dist_m": 221.2
+   },
+   {
+    "file": "C252_m0004_p0014.json",
+    "chunk_id": "C252_m0004_p0014",
+    "dist_m": 604.9
+   },
+   {
+    "file": "C252_m0004_p0015.json",
+    "chunk_id": "C252_m0004_p0015",
+    "dist_m": 797.9
+   },
+   {
+    "file": "C252_m0005_m0003.json",
+    "chunk_id": "C252_m0005_m0003",
+    "dist_m": 1109.0
+   },
+   {
+    "file": "C252_m0005_m0004.json",
+    "chunk_id": "C252_m0005_m0004",
+    "dist_m": 1252.4
+   },
+   {
+    "file": "C252_m0005_m0006.json",
+    "chunk_id": "C252_m0005_m0006",
+    "dist_m": 1608.7
+   },
+   {
+    "file": "C252_m0005_m0007.json",
+    "chunk_id": "C252_m0005_m0007",
+    "dist_m": 1813.4
+   },
+   {
+    "file": "C252_m0005_p0001.json",
+    "chunk_id": "C252_m0005_p0001",
+    "dist_m": 865.4
+   },
+   {
+    "file": "C252_m0005_p0002.json",
+    "chunk_id": "C252_m0005_p0002",
+    "dist_m": 854.8
+   },
+   {
+    "file": "C252_m0005_p0007.json",
+    "chunk_id": "C252_m0005_p0007",
+    "dist_m": 612.8
+   },
+   {
+    "file": "C252_m0005_p0008.json",
+    "chunk_id": "C252_m0005_p0008",
+    "dist_m": 468.7
+   },
+   {
+    "file": "C252_m0005_p0012.json",
+    "chunk_id": "C252_m0005_p0012",
+    "dist_m": 382.3
+   },
+   {
+    "file": "C252_m0005_p0013.json",
+    "chunk_id": "C252_m0005_p0013",
+    "dist_m": 576.4
+   },
+   {
+    "file": "C252_m0005_p0014.json",
+    "chunk_id": "C252_m0005_p0014",
+    "dist_m": 768.3
+   },
+   {
+    "file": "C252_m0006_m0004.json",
+    "chunk_id": "C252_m0006_m0004",
+    "dist_m": 1458.3
+   },
+   {
+    "file": "C252_m0006_m0006.json",
+    "chunk_id": "C252_m0006_m0006",
+    "dist_m": 1775.8
+   },
+   {
+    "file": "C252_m0006_m0007.json",
+    "chunk_id": "C252_m0006_m0007",
+    "dist_m": 1963.1
+   },
+   {
+    "file": "C252_m0006_p0000.json",
+    "chunk_id": "C252_m0006_p0000",
+    "dist_m": 1172.5
+   },
+   {
+    "file": "C252_m0006_p0001.json",
+    "chunk_id": "C252_m0006_p0001",
+    "dist_m": 1115.0
+   },
+   {
+    "file": "C252_m0006_p0007.json",
+    "chunk_id": "C252_m0006_p0007",
+    "dist_m": 820.0
+   },
+   {
+    "file": "C252_m0006_p0012.json",
+    "chunk_id": "C252_m0006_p0012",
+    "dist_m": 577.3
+   },
+   {
+    "file": "C252_m0006_p0013.json",
+    "chunk_id": "C252_m0006_p0013",
+    "dist_m": 737.9
+   },
+   {
+    "file": "C252_m0006_p0014.json",
+    "chunk_id": "C252_m0006_p0014",
+    "dist_m": 931.7
+   },
+   {
+    "file": "C252_m0007_m0001.json",
+    "chunk_id": "C252_m0007_m0001",
+    "dist_m": 1446.7
+   },
+   {
+    "file": "C252_m0007_m0007.json",
+    "chunk_id": "C252_m0007_m0007",
+    "dist_m": 2132.2
+   },
+   {
+    "file": "C252_m0007_m0008.json",
+    "chunk_id": "C252_m0007_m0008",
+    "dist_m": 2318.1
+   },
+   {
+    "file": "C252_m0007_p0000.json",
+    "chunk_id": "C252_m0007_p0000",
+    "dist_m": 1412.9
+   },
+   {
+    "file": "C252_m0007_p0012.json",
+    "chunk_id": "C252_m0007_p0012",
+    "dist_m": 804.7
+   },
+   {
+    "file": "C252_m0007_p0013.json",
+    "chunk_id": "C252_m0007_p0013",
+    "dist_m": 926.7
+   },
+   {
+    "file": "C252_m0008_m0007.json",
+    "chunk_id": "C252_m0008_m0007",
+    "dist_m": 2316.4
+   },
+   {
+    "file": "C252_m0008_m0008.json",
+    "chunk_id": "C252_m0008_m0008",
+    "dist_m": 2488.6
+   },
+   {
+    "file": "C252_m0009_m0008.json",
+    "chunk_id": "C252_m0009_m0008",
+    "dist_m": 2672.0
+   },
+   {
+    "file": "C252_m0010_m0008.json",
+    "chunk_id": "C252_m0010_m0008",
+    "dist_m": 2865.8
+   },
+   {
+    "file": "C252_m0010_m0009.json",
+    "chunk_id": "C252_m0010_m0009",
+    "dist_m": 3027.7
+   },
+   {
+    "file": "C252_m0011_m0009.json",
+    "chunk_id": "C252_m0011_m0009",
+    "dist_m": 3219.9
+   },
+   {
+    "file": "C252_m0012_m0009.json",
+    "chunk_id": "C252_m0012_m0009",
+    "dist_m": 3419.8
+   },
+   {
+    "file": "C252_m0012_m0010.json",
+    "chunk_id": "C252_m0012_m0010",
+    "dist_m": 3574.4
+   },
+   {
+    "file": "C252_p0000_m0001.json",
+    "chunk_id": "C252_p0000_m0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_m0002.json",
+    "chunk_id": "C252_p0000_m0002",
+    "dist_m": 250.2
+   },
+   {
+    "file": "C252_p0000_m0003.json",
+    "chunk_id": "C252_p0000_m0003",
+    "dist_m": 502.2
+   },
+   {
+    "file": "C252_p0000_m0004.json",
+    "chunk_id": "C252_p0000_m0004",
+    "dist_m": 754.2
+   },
+   {
+    "file": "C252_p0000_p0000.json",
+    "chunk_id": "C252_p0000_p0000",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0001.json",
+    "chunk_id": "C252_p0000_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0002.json",
+    "chunk_id": "C252_p0000_p0002",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0003.json",
+    "chunk_id": "C252_p0000_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0004.json",
+    "chunk_id": "C252_p0000_p0004",
+    "dist_m": 22.8
+   },
+   {
+    "file": "C252_p0000_p0005.json",
+    "chunk_id": "C252_p0000_p0005",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0006.json",
+    "chunk_id": "C252_p0000_p0006",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0010.json",
+    "chunk_id": "C252_p0000_p0010",
+    "dist_m": 446.9
+   },
+   {
+    "file": "C252_p0000_p0011.json",
+    "chunk_id": "C252_p0000_p0011",
+    "dist_m": 254.7
+   },
+   {
+    "file": "C252_p0000_p0013.json",
+    "chunk_id": "C252_p0000_p0013",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0014.json",
+    "chunk_id": "C252_p0000_p0014",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0000_p0015.json",
+    "chunk_id": "C252_p0000_p0015",
+    "dist_m": 135.4
+   },
+   {
+    "file": "C252_p0000_p0016.json",
+    "chunk_id": "C252_p0000_p0016",
+    "dist_m": 341.6
+   },
+   {
+    "file": "C252_p0000_p0017.json",
+    "chunk_id": "C252_p0000_p0017",
+    "dist_m": 553.8
+   },
+   {
+    "file": "C252_p0000_p0018.json",
+    "chunk_id": "C252_p0000_p0018",
+    "dist_m": 778.7
+   },
+   {
+    "file": "C252_p0000_p0019.json",
+    "chunk_id": "C252_p0000_p0019",
+    "dist_m": 992.3
+   },
+   {
+    "file": "C252_p0000_p0023.json",
+    "chunk_id": "C252_p0000_p0023",
+    "dist_m": 1795.3
+   },
+   {
+    "file": "C252_p0000_p0024.json",
+    "chunk_id": "C252_p0000_p0024",
+    "dist_m": 1984.9
+   },
+   {
+    "file": "C252_p0000_p0025.json",
+    "chunk_id": "C252_p0000_p0025",
+    "dist_m": 2179.7
+   },
+   {
+    "file": "C252_p0001_m0001.json",
+    "chunk_id": "C252_p0001_m0001",
+    "dist_m": 113.8
+   },
+   {
+    "file": "C252_p0001_m0002.json",
+    "chunk_id": "C252_p0001_m0002",
+    "dist_m": 318.7
+   },
+   {
+    "file": "C252_p0001_m0003.json",
+    "chunk_id": "C252_p0001_m0003",
+    "dist_m": 540.9
+   },
+   {
+    "file": "C252_p0001_p0000.json",
+    "chunk_id": "C252_p0001_p0000",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0001.json",
+    "chunk_id": "C252_p0001_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0002.json",
+    "chunk_id": "C252_p0001_p0002",
+    "dist_m": 136.4
+   },
+   {
+    "file": "C252_p0001_p0003.json",
+    "chunk_id": "C252_p0001_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0004.json",
+    "chunk_id": "C252_p0001_p0004",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0005.json",
+    "chunk_id": "C252_p0001_p0005",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0006.json",
+    "chunk_id": "C252_p0001_p0006",
+    "dist_m": 150.7
+   },
+   {
+    "file": "C252_p0001_p0011.json",
+    "chunk_id": "C252_p0001_p0011",
+    "dist_m": 419.2
+   },
+   {
+    "file": "C252_p0001_p0012.json",
+    "chunk_id": "C252_p0001_p0012",
+    "dist_m": 228.3
+   },
+   {
+    "file": "C252_p0001_p0013.json",
+    "chunk_id": "C252_p0001_p0013",
+    "dist_m": 38.5
+   },
+   {
+    "file": "C252_p0001_p0014.json",
+    "chunk_id": "C252_p0001_p0014",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0015.json",
+    "chunk_id": "C252_p0001_p0015",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0001_p0017.json",
+    "chunk_id": "C252_p0001_p0017",
+    "dist_m": 442.5
+   },
+   {
+    "file": "C252_p0001_p0018.json",
+    "chunk_id": "C252_p0001_p0018",
+    "dist_m": 639.7
+   },
+   {
+    "file": "C252_p0001_p0019.json",
+    "chunk_id": "C252_p0001_p0019",
+    "dist_m": 842.6
+   },
+   {
+    "file": "C252_p0001_p0022.json",
+    "chunk_id": "C252_p0001_p0022",
+    "dist_m": 1442.6
+   },
+   {
+    "file": "C252_p0001_p0023.json",
+    "chunk_id": "C252_p0001_p0023",
+    "dist_m": 1629.2
+   },
+   {
+    "file": "C252_p0002_m0001.json",
+    "chunk_id": "C252_p0002_m0001",
+    "dist_m": 254.8
+   },
+   {
+    "file": "C252_p0002_m0002.json",
+    "chunk_id": "C252_p0002_m0002",
+    "dist_m": 464.8
+   },
+   {
+    "file": "C252_p0002_m0003.json",
+    "chunk_id": "C252_p0002_m0003",
+    "dist_m": 671.0
+   },
+   {
+    "file": "C252_p0002_p0000.json",
+    "chunk_id": "C252_p0002_p0000",
+    "dist_m": 46.8
+   },
+   {
+    "file": "C252_p0002_p0001.json",
+    "chunk_id": "C252_p0002_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0002.json",
+    "chunk_id": "C252_p0002_p0002",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0003.json",
+    "chunk_id": "C252_p0002_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0004.json",
+    "chunk_id": "C252_p0002_p0004",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0005.json",
+    "chunk_id": "C252_p0002_p0005",
+    "dist_m": 126.4
+   },
+   {
+    "file": "C252_p0002_p0006.json",
+    "chunk_id": "C252_p0002_p0006",
+    "dist_m": 316.3
+   },
+   {
+    "file": "C252_p0002_p0007.json",
+    "chunk_id": "C252_p0002_p0007",
+    "dist_m": 506.6
+   },
+   {
+    "file": "C252_p0002_p0008.json",
+    "chunk_id": "C252_p0002_p0008",
+    "dist_m": 671.4
+   },
+   {
+    "file": "C252_p0002_p0009.json",
+    "chunk_id": "C252_p0002_p0009",
+    "dist_m": 805.6
+   },
+   {
+    "file": "C252_p0002_p0010.json",
+    "chunk_id": "C252_p0002_p0010",
+    "dist_m": 774.6
+   },
+   {
+    "file": "C252_p0002_p0011.json",
+    "chunk_id": "C252_p0002_p0011",
+    "dist_m": 583.7
+   },
+   {
+    "file": "C252_p0002_p0012.json",
+    "chunk_id": "C252_p0002_p0012",
+    "dist_m": 393.8
+   },
+   {
+    "file": "C252_p0002_p0013.json",
+    "chunk_id": "C252_p0002_p0013",
+    "dist_m": 199.8
+   },
+   {
+    "file": "C252_p0002_p0014.json",
+    "chunk_id": "C252_p0002_p0014",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0015.json",
+    "chunk_id": "C252_p0002_p0015",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0002_p0016.json",
+    "chunk_id": "C252_p0002_p0016",
+    "dist_m": 88.0
+   },
+   {
+    "file": "C252_p0002_p0017.json",
+    "chunk_id": "C252_p0002_p0017",
+    "dist_m": 287.3
+   },
+   {
+    "file": "C252_p0002_p0018.json",
+    "chunk_id": "C252_p0002_p0018",
+    "dist_m": 490.3
+   },
+   {
+    "file": "C252_p0002_p0019.json",
+    "chunk_id": "C252_p0002_p0019",
+    "dist_m": 690.7
+   },
+   {
+    "file": "C252_p0002_p0021.json",
+    "chunk_id": "C252_p0002_p0021",
+    "dist_m": 1089.7
+   },
+   {
+    "file": "C252_p0002_p0022.json",
+    "chunk_id": "C252_p0002_p0022",
+    "dist_m": 1274.0
+   },
+   {
+    "file": "C252_p0003_m0001.json",
+    "chunk_id": "C252_p0003_m0001",
+    "dist_m": 396.9
+   },
+   {
+    "file": "C252_p0003_m0002.json",
+    "chunk_id": "C252_p0003_m0002",
+    "dist_m": 605.3
+   },
+   {
+    "file": "C252_p0003_p0000.json",
+    "chunk_id": "C252_p0003_p0000",
+    "dist_m": 188.9
+   },
+   {
+    "file": "C252_p0003_p0001.json",
+    "chunk_id": "C252_p0003_p0001",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0002.json",
+    "chunk_id": "C252_p0003_p0002",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0003.json",
+    "chunk_id": "C252_p0003_p0003",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0004.json",
+    "chunk_id": "C252_p0003_p0004",
+    "dist_m": 123.3
+   },
+   {
+    "file": "C252_p0003_p0005.json",
+    "chunk_id": "C252_p0003_p0005",
+    "dist_m": 293.9
+   },
+   {
+    "file": "C252_p0003_p0010.json",
+    "chunk_id": "C252_p0003_p0010",
+    "dist_m": 939.1
+   },
+   {
+    "file": "C252_p0003_p0011.json",
+    "chunk_id": "C252_p0003_p0011",
+    "dist_m": 749.0
+   },
+   {
+    "file": "C252_p0003_p0012.json",
+    "chunk_id": "C252_p0003_p0012",
+    "dist_m": 553.4
+   },
+   {
+    "file": "C252_p0003_p0015.json",
+    "chunk_id": "C252_p0003_p0015",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0016.json",
+    "chunk_id": "C252_p0003_p0016",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0003_p0019.json",
+    "chunk_id": "C252_p0003_p0019",
+    "dist_m": 535.3
+   },
+   {
+    "file": "C252_p0003_p0020.json",
+    "chunk_id": "C252_p0003_p0020",
+    "dist_m": 733.4
+   },
+   {
+    "file": "C252_p0003_p0021.json",
+    "chunk_id": "C252_p0003_p0021",
+    "dist_m": 919.7
+   },
+   {
+    "file": "C252_p0004_m0001.json",
+    "chunk_id": "C252_p0004_m0001",
+    "dist_m": 540.5
+   },
+   {
+    "file": "C252_p0004_p0000.json",
+    "chunk_id": "C252_p0004_p0000",
+    "dist_m": 348.0
+   },
+   {
+    "file": "C252_p0004_p0001.json",
+    "chunk_id": "C252_p0004_p0001",
+    "dist_m": 162.6
+   },
+   {
+    "file": "C252_p0004_p0002.json",
+    "chunk_id": "C252_p0004_p0002",
+    "dist_m": 118.5
+   },
+   {
+    "file": "C252_p0004_p0003.json",
+    "chunk_id": "C252_p0004_p0003",
+    "dist_m": 157.0
+   },
+   {
+    "file": "C252_p0004_p0004.json",
+    "chunk_id": "C252_p0004_p0004",
+    "dist_m": 330.5
+   },
+   {
+    "file": "C252_p0004_p0005.json",
+    "chunk_id": "C252_p0004_p0005",
+    "dist_m": 470.7
+   },
+   {
+    "file": "C252_p0004_p0006.json",
+    "chunk_id": "C252_p0004_p0006",
+    "dist_m": 649.9
+   },
+   {
+    "file": "C252_p0004_p0010.json",
+    "chunk_id": "C252_p0004_p0010",
+    "dist_m": 1104.2
+   },
+   {
+    "file": "C252_p0004_p0011.json",
+    "chunk_id": "C252_p0004_p0011",
+    "dist_m": 894.0
+   },
+   {
+    "file": "C252_p0004_p0014.json",
+    "chunk_id": "C252_p0004_p0014",
+    "dist_m": 249.1
+   },
+   {
+    "file": "C252_p0004_p0015.json",
+    "chunk_id": "C252_p0004_p0015",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0004_p0016.json",
+    "chunk_id": "C252_p0004_p0016",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0004_p0017.json",
+    "chunk_id": "C252_p0004_p0017",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0004_p0018.json",
+    "chunk_id": "C252_p0004_p0018",
+    "dist_m": 182.7
+   },
+   {
+    "file": "C252_p0004_p0019.json",
+    "chunk_id": "C252_p0004_p0019",
+    "dist_m": 377.0
+   },
+   {
+    "file": "C252_p0004_p0020.json",
+    "chunk_id": "C252_p0004_p0020",
+    "dist_m": 567.8
+   },
+   {
+    "file": "C252_p0004_p0021.json",
+    "chunk_id": "C252_p0004_p0021",
+    "dist_m": 770.0
+   },
+   {
+    "file": "C252_p0004_p0022.json",
+    "chunk_id": "C252_p0004_p0022",
+    "dist_m": 972.5
+   },
+   {
+    "file": "C252_p0004_p0023.json",
+    "chunk_id": "C252_p0004_p0023",
+    "dist_m": 1176.1
+   },
+   {
+    "file": "C252_p0004_p0024.json",
+    "chunk_id": "C252_p0004_p0024",
+    "dist_m": 1373.7
+   },
+   {
+    "file": "C252_p0005_m0001.json",
+    "chunk_id": "C252_p0005_m0001",
+    "dist_m": 703.4
+   },
+   {
+    "file": "C252_p0005_p0000.json",
+    "chunk_id": "C252_p0005_p0000",
+    "dist_m": 518.0
+   },
+   {
+    "file": "C252_p0005_p0001.json",
+    "chunk_id": "C252_p0005_p0001",
+    "dist_m": 391.4
+   },
+   {
+    "file": "C252_p0005_p0002.json",
+    "chunk_id": "C252_p0005_p0002",
+    "dist_m": 370.5
+   },
+   {
+    "file": "C252_p0005_p0003.json",
+    "chunk_id": "C252_p0005_p0003",
+    "dist_m": 384.6
+   },
+   {
+    "file": "C252_p0005_p0004.json",
+    "chunk_id": "C252_p0005_p0004",
+    "dist_m": 513.1
+   },
+   {
+    "file": "C252_p0005_p0005.json",
+    "chunk_id": "C252_p0005_p0005",
+    "dist_m": 686.0
+   },
+   {
+    "file": "C252_p0005_p0012.json",
+    "chunk_id": "C252_p0005_p0012",
+    "dist_m": 800.7
+   },
+   {
+    "file": "C252_p0005_p0013.json",
+    "chunk_id": "C252_p0005_p0013",
+    "dist_m": 602.5
+   },
+   {
+    "file": "C252_p0005_p0014.json",
+    "chunk_id": "C252_p0005_p0014",
+    "dist_m": 402.5
+   },
+   {
+    "file": "C252_p0005_p0015.json",
+    "chunk_id": "C252_p0005_p0015",
+    "dist_m": 202.0
+   },
+   {
+    "file": "C252_p0005_p0016.json",
+    "chunk_id": "C252_p0005_p0016",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0005_p0017.json",
+    "chunk_id": "C252_p0005_p0017",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0005_p0018.json",
+    "chunk_id": "C252_p0005_p0018",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0005_p0021.json",
+    "chunk_id": "C252_p0005_p0021",
+    "dist_m": 620.4
+   },
+   {
+    "file": "C252_p0005_p0022.json",
+    "chunk_id": "C252_p0005_p0022",
+    "dist_m": 822.7
+   },
+   {
+    "file": "C252_p0005_p0025.json",
+    "chunk_id": "C252_p0005_p0025",
+    "dist_m": 1424.8
+   },
+   {
+    "file": "C252_p0006_m0001.json",
+    "chunk_id": "C252_p0006_m0001",
+    "dist_m": 874.2
+   },
+   {
+    "file": "C252_p0006_p0000.json",
+    "chunk_id": "C252_p0006_p0000",
+    "dist_m": 723.9
+   },
+   {
+    "file": "C252_p0006_p0001.json",
+    "chunk_id": "C252_p0006_p0001",
+    "dist_m": 637.0
+   },
+   {
+    "file": "C252_p0006_p0012.json",
+    "chunk_id": "C252_p0006_p0012",
+    "dist_m": 955.8
+   },
+   {
+    "file": "C252_p0006_p0013.json",
+    "chunk_id": "C252_p0006_p0013",
+    "dist_m": 755.8
+   },
+   {
+    "file": "C252_p0006_p0017.json",
+    "chunk_id": "C252_p0006_p0017",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0006_p0018.json",
+    "chunk_id": "C252_p0006_p0018",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0006_p0020.json",
+    "chunk_id": "C252_p0006_p0020",
+    "dist_m": 268.3
+   },
+   {
+    "file": "C252_p0006_p0021.json",
+    "chunk_id": "C252_p0006_p0021",
+    "dist_m": 468.2
+   },
+   {
+    "file": "C252_p0006_p0022.json",
+    "chunk_id": "C252_p0006_p0022",
+    "dist_m": 670.3
+   },
+   {
+    "file": "C252_p0006_p0024.json",
+    "chunk_id": "C252_p0006_p0024",
+    "dist_m": 1072.2
+   },
+   {
+    "file": "C252_p0006_p0025.json",
+    "chunk_id": "C252_p0006_p0025",
+    "dist_m": 1273.0
+   },
+   {
+    "file": "C252_p0007_p0001.json",
+    "chunk_id": "C252_p0007_p0001",
+    "dist_m": 885.5
+   },
+   {
+    "file": "C252_p0007_p0002.json",
+    "chunk_id": "C252_p0007_p0002",
+    "dist_m": 874.5
+   },
+   {
+    "file": "C252_p0007_p0011.json",
+    "chunk_id": "C252_p0007_p0011",
+    "dist_m": 1309.1
+   },
+   {
+    "file": "C252_p0007_p0012.json",
+    "chunk_id": "C252_p0007_p0012",
+    "dist_m": 1108.2
+   },
+   {
+    "file": "C252_p0007_p0018.json",
+    "chunk_id": "C252_p0007_p0018",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0007_p0019.json",
+    "chunk_id": "C252_p0007_p0019",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0007_p0020.json",
+    "chunk_id": "C252_p0007_p0020",
+    "dist_m": 113.7
+   },
+   {
+    "file": "C252_p0007_p0022.json",
+    "chunk_id": "C252_p0007_p0022",
+    "dist_m": 517.4
+   },
+   {
+    "file": "C252_p0007_p0023.json",
+    "chunk_id": "C252_p0007_p0023",
+    "dist_m": 719.4
+   },
+   {
+    "file": "C252_p0007_p0024.json",
+    "chunk_id": "C252_p0007_p0024",
+    "dist_m": 919.3
+   },
+   {
+    "file": "C252_p0007_p0025.json",
+    "chunk_id": "C252_p0007_p0025",
+    "dist_m": 1119.3
+   },
+   {
+    "file": "C252_p0008_p0002.json",
+    "chunk_id": "C252_p0008_p0002",
+    "dist_m": 1126.5
+   },
+   {
+    "file": "C252_p0008_p0003.json",
+    "chunk_id": "C252_p0008_p0003",
+    "dist_m": 1131.2
+   },
+   {
+    "file": "C252_p0008_p0009.json",
+    "chunk_id": "C252_p0008_p0009",
+    "dist_m": 1862.5
+   },
+   {
+    "file": "C252_p0008_p0010.json",
+    "chunk_id": "C252_p0008_p0010",
+    "dist_m": 1662.4
+   },
+   {
+    "file": "C252_p0008_p0011.json",
+    "chunk_id": "C252_p0008_p0011",
+    "dist_m": 1461.6
+   },
+   {
+    "file": "C252_p0008_p0018.json",
+    "chunk_id": "C252_p0008_p0018",
+    "dist_m": 72.9
+   },
+   {
+    "file": "C252_p0008_p0019.json",
+    "chunk_id": "C252_p0008_p0019",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0008_p0020.json",
+    "chunk_id": "C252_p0008_p0020",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0008_p0022.json",
+    "chunk_id": "C252_p0008_p0022",
+    "dist_m": 366.2
+   },
+   {
+    "file": "C252_p0008_p0023.json",
+    "chunk_id": "C252_p0008_p0023",
+    "dist_m": 565.7
+   },
+   {
+    "file": "C252_p0008_p0024.json",
+    "chunk_id": "C252_p0008_p0024",
+    "dist_m": 766.2
+   },
+   {
+    "file": "C252_p0008_p0025.json",
+    "chunk_id": "C252_p0008_p0025",
+    "dist_m": 967.2
+   },
+   {
+    "file": "C252_p0008_p0027.json",
+    "chunk_id": "C252_p0008_p0027",
+    "dist_m": 1369.0
+   },
+   {
+    "file": "C252_p0009_p0008.json",
+    "chunk_id": "C252_p0009_p0008",
+    "dist_m": 1937.0
+   },
+   {
+    "file": "C252_p0009_p0009.json",
+    "chunk_id": "C252_p0009_p0009",
+    "dist_m": 2015.7
+   },
+   {
+    "file": "C252_p0009_p0016.json",
+    "chunk_id": "C252_p0009_p0016",
+    "dist_m": 629.1
+   },
+   {
+    "file": "C252_p0009_p0017.json",
+    "chunk_id": "C252_p0009_p0017",
+    "dist_m": 426.1
+   },
+   {
+    "file": "C252_p0009_p0018.json",
+    "chunk_id": "C252_p0009_p0018",
+    "dist_m": 225.9
+   },
+   {
+    "file": "C252_p0009_p0020.json",
+    "chunk_id": "C252_p0009_p0020",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0009_p0021.json",
+    "chunk_id": "C252_p0009_p0021",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0009_p0022.json",
+    "chunk_id": "C252_p0009_p0022",
+    "dist_m": 212.4
+   },
+   {
+    "file": "C252_p0009_p0024.json",
+    "chunk_id": "C252_p0009_p0024",
+    "dist_m": 614.5
+   },
+   {
+    "file": "C252_p0009_p0025.json",
+    "chunk_id": "C252_p0009_p0025",
+    "dist_m": 816.5
+   },
+   {
+    "file": "C252_p0009_p0026.json",
+    "chunk_id": "C252_p0009_p0026",
+    "dist_m": 1016.0
+   },
+   {
+    "file": "C252_p0009_p0027.json",
+    "chunk_id": "C252_p0009_p0027",
+    "dist_m": 1182.0
+   },
+   {
+    "file": "C252_p0009_p0028.json",
+    "chunk_id": "C252_p0009_p0028",
+    "dist_m": 1352.7
+   },
+   {
+    "file": "C252_p0010_p0007.json",
+    "chunk_id": "C252_p0010_p0007",
+    "dist_m": 1973.0
+   },
+   {
+    "file": "C252_p0010_p0008.json",
+    "chunk_id": "C252_p0010_p0008",
+    "dist_m": 2125.2
+   },
+   {
+    "file": "C252_p0010_p0014.json",
+    "chunk_id": "C252_p0010_p0014",
+    "dist_m": 1184.4
+   },
+   {
+    "file": "C252_p0010_p0015.json",
+    "chunk_id": "C252_p0010_p0015",
+    "dist_m": 980.9
+   },
+   {
+    "file": "C252_p0010_p0016.json",
+    "chunk_id": "C252_p0010_p0016",
+    "dist_m": 780.1
+   },
+   {
+    "file": "C252_p0010_p0020.json",
+    "chunk_id": "C252_p0010_p0020",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0010_p0021.json",
+    "chunk_id": "C252_p0010_p0021",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0010_p0024.json",
+    "chunk_id": "C252_p0010_p0024",
+    "dist_m": 462.7
+   },
+   {
+    "file": "C252_p0010_p0025.json",
+    "chunk_id": "C252_p0010_p0025",
+    "dist_m": 663.2
+   },
+   {
+    "file": "C252_p0010_p0026.json",
+    "chunk_id": "C252_p0010_p0026",
+    "dist_m": 827.9
+   },
+   {
+    "file": "C252_p0010_p0027.json",
+    "chunk_id": "C252_p0010_p0027",
+    "dist_m": 996.4
+   },
+   {
+    "file": "C252_p0010_p0028.json",
+    "chunk_id": "C252_p0010_p0028",
+    "dist_m": 1190.8
+   },
+   {
+    "file": "C252_p0010_p0029.json",
+    "chunk_id": "C252_p0010_p0029",
+    "dist_m": 1400.8
+   },
+   {
+    "file": "C252_p0011_p0012.json",
+    "chunk_id": "C252_p0011_p0012",
+    "dist_m": 1738.8
+   },
+   {
+    "file": "C252_p0011_p0013.json",
+    "chunk_id": "C252_p0011_p0013",
+    "dist_m": 1537.1
+   },
+   {
+    "file": "C252_p0011_p0014.json",
+    "chunk_id": "C252_p0011_p0014",
+    "dist_m": 1332.7
+   },
+   {
+    "file": "C252_p0011_p0021.json",
+    "chunk_id": "C252_p0011_p0021",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0011_p0022.json",
+    "chunk_id": "C252_p0011_p0022",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0011_p0023.json",
+    "chunk_id": "C252_p0011_p0023",
+    "dist_m": 109.0
+   },
+   {
+    "file": "C252_p0011_p0024.json",
+    "chunk_id": "C252_p0011_p0024",
+    "dist_m": 309.8
+   },
+   {
+    "file": "C252_p0011_p0025.json",
+    "chunk_id": "C252_p0011_p0025",
+    "dist_m": 477.2
+   },
+   {
+    "file": "C252_p0011_p0026.json",
+    "chunk_id": "C252_p0011_p0026",
+    "dist_m": 640.1
+   },
+   {
+    "file": "C252_p0011_p0027.json",
+    "chunk_id": "C252_p0011_p0027",
+    "dist_m": 840.0
+   },
+   {
+    "file": "C252_p0011_p0028.json",
+    "chunk_id": "C252_p0011_p0028",
+    "dist_m": 1057.2
+   },
+   {
+    "file": "C252_p0012_p0010.json",
+    "chunk_id": "C252_p0012_p0010",
+    "dist_m": 2288.3
+   },
+   {
+    "file": "C252_p0012_p0011.json",
+    "chunk_id": "C252_p0012_p0011",
+    "dist_m": 2091.6
+   },
+   {
+    "file": "C252_p0012_p0012.json",
+    "chunk_id": "C252_p0012_p0012",
+    "dist_m": 1888.9
+   },
+   {
+    "file": "C252_p0012_p0013.json",
+    "chunk_id": "C252_p0012_p0013",
+    "dist_m": 1685.8
+   },
+   {
+    "file": "C252_p0012_p0022.json",
+    "chunk_id": "C252_p0012_p0022",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0012_p0023.json",
+    "chunk_id": "C252_p0012_p0023",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0012_p0025.json",
+    "chunk_id": "C252_p0012_p0025",
+    "dist_m": 284.1
+   },
+   {
+    "file": "C252_p0012_p0026.json",
+    "chunk_id": "C252_p0012_p0026",
+    "dist_m": 493.8
+   },
+   {
+    "file": "C252_p0012_p0027.json",
+    "chunk_id": "C252_p0012_p0027",
+    "dist_m": 724.7
+   },
+   {
+    "file": "C252_p0012_p0028.json",
+    "chunk_id": "C252_p0012_p0028",
+    "dist_m": 965.0
+   },
+   {
+    "file": "C252_p0013_p0023.json",
+    "chunk_id": "C252_p0013_p0023",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0013_p0024.json",
+    "chunk_id": "C252_p0013_p0024",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0013_p0025.json",
+    "chunk_id": "C252_p0013_p0025",
+    "dist_m": 170.1
+   },
+   {
+    "file": "C252_p0013_p0026.json",
+    "chunk_id": "C252_p0013_p0026",
+    "dist_m": 413.3
+   },
+   {
+    "file": "C252_p0013_p0027.json",
+    "chunk_id": "C252_p0013_p0027",
+    "dist_m": 615.7
+   },
+   {
+    "file": "C252_p0013_p0028.json",
+    "chunk_id": "C252_p0013_p0028",
+    "dist_m": 814.8
+   },
+   {
+    "file": "C252_p0014_p0023.json",
+    "chunk_id": "C252_p0014_p0023",
+    "dist_m": 51.5
+   },
+   {
+    "file": "C252_p0014_p0024.json",
+    "chunk_id": "C252_p0014_p0024",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0014_p0027.json",
+    "chunk_id": "C252_p0014_p0027",
+    "dist_m": 461.8
+   },
+   {
+    "file": "C252_p0014_p0028.json",
+    "chunk_id": "C252_p0014_p0028",
+    "dist_m": 663.5
+   },
+   {
+    "file": "C252_p0014_p0029.json",
+    "chunk_id": "C252_p0014_p0029",
+    "dist_m": 865.6
+   },
+   {
+    "file": "C252_p0014_p0031.json",
+    "chunk_id": "C252_p0014_p0031",
+    "dist_m": 1268.2
+   },
+   {
+    "file": "C252_p0014_p0032.json",
+    "chunk_id": "C252_p0014_p0032",
+    "dist_m": 1442.9
+   },
+   {
+    "file": "C252_p0015_p0020.json",
+    "chunk_id": "C252_p0015_p0020",
+    "dist_m": 730.6
+   },
+   {
+    "file": "C252_p0015_p0021.json",
+    "chunk_id": "C252_p0015_p0021",
+    "dist_m": 552.2
+   },
+   {
+    "file": "C252_p0015_p0022.json",
+    "chunk_id": "C252_p0015_p0022",
+    "dist_m": 357.8
+   },
+   {
+    "file": "C252_p0015_p0023.json",
+    "chunk_id": "C252_p0015_p0023",
+    "dist_m": 123.4
+   },
+   {
+    "file": "C252_p0015_p0024.json",
+    "chunk_id": "C252_p0015_p0024",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0015_p0025.json",
+    "chunk_id": "C252_p0015_p0025",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0015_p0026.json",
+    "chunk_id": "C252_p0015_p0026",
+    "dist_m": 109.0
+   },
+   {
+    "file": "C252_p0015_p0027.json",
+    "chunk_id": "C252_p0015_p0027",
+    "dist_m": 310.9
+   },
+   {
+    "file": "C252_p0015_p0028.json",
+    "chunk_id": "C252_p0015_p0028",
+    "dist_m": 512.9
+   },
+   {
+    "file": "C252_p0015_p0029.json",
+    "chunk_id": "C252_p0015_p0029",
+    "dist_m": 714.1
+   },
+   {
+    "file": "C252_p0015_p0030.json",
+    "chunk_id": "C252_p0015_p0030",
+    "dist_m": 914.6
+   },
+   {
+    "file": "C252_p0015_p0031.json",
+    "chunk_id": "C252_p0015_p0031",
+    "dist_m": 1086.9
+   },
+   {
+    "file": "C252_p0016_p0019.json",
+    "chunk_id": "C252_p0016_p0019",
+    "dist_m": 1085.9
+   },
+   {
+    "file": "C252_p0016_p0020.json",
+    "chunk_id": "C252_p0016_p0020",
+    "dist_m": 907.2
+   },
+   {
+    "file": "C252_p0016_p0022.json",
+    "chunk_id": "C252_p0016_p0022",
+    "dist_m": 472.8
+   },
+   {
+    "file": "C252_p0016_p0023.json",
+    "chunk_id": "C252_p0016_p0023",
+    "dist_m": 269.7
+   },
+   {
+    "file": "C252_p0016_p0024.json",
+    "chunk_id": "C252_p0016_p0024",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0016_p0025.json",
+    "chunk_id": "C252_p0016_p0025",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0016_p0026.json",
+    "chunk_id": "C252_p0016_p0026",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0016_p0029.json",
+    "chunk_id": "C252_p0016_p0029",
+    "dist_m": 562.4
+   },
+   {
+    "file": "C252_p0016_p0030.json",
+    "chunk_id": "C252_p0016_p0030",
+    "dist_m": 731.1
+   },
+   {
+    "file": "C252_p0017_p0018.json",
+    "chunk_id": "C252_p0017_p0018",
+    "dist_m": 1441.7
+   },
+   {
+    "file": "C252_p0017_p0019.json",
+    "chunk_id": "C252_p0017_p0019",
+    "dist_m": 1248.7
+   },
+   {
+    "file": "C252_p0017_p0021.json",
+    "chunk_id": "C252_p0017_p0021",
+    "dist_m": 824.3
+   },
+   {
+    "file": "C252_p0017_p0022.json",
+    "chunk_id": "C252_p0017_p0022",
+    "dist_m": 624.3
+   },
+   {
+    "file": "C252_p0017_p0023.json",
+    "chunk_id": "C252_p0017_p0023",
+    "dist_m": 429.3
+   },
+   {
+    "file": "C252_p0017_p0024.json",
+    "chunk_id": "C252_p0017_p0024",
+    "dist_m": 230.3
+   },
+   {
+    "file": "C252_p0017_p0025.json",
+    "chunk_id": "C252_p0017_p0025",
+    "dist_m": 28.9
+   },
+   {
+    "file": "C252_p0017_p0026.json",
+    "chunk_id": "C252_p0017_p0026",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0017_p0028.json",
+    "chunk_id": "C252_p0017_p0028",
+    "dist_m": 212.5
+   },
+   {
+    "file": "C252_p0017_p0029.json",
+    "chunk_id": "C252_p0017_p0029",
+    "dist_m": 376.6
+   },
+   {
+    "file": "C252_p0017_p0030.json",
+    "chunk_id": "C252_p0017_p0030",
+    "dist_m": 596.6
+   },
+   {
+    "file": "C252_p0017_p0032.json",
+    "chunk_id": "C252_p0017_p0032",
+    "dist_m": 1016.4
+   },
+   {
+    "file": "C252_p0017_p0033.json",
+    "chunk_id": "C252_p0017_p0033",
+    "dist_m": 1218.9
+   },
+   {
+    "file": "C252_p0018_p0020.json",
+    "chunk_id": "C252_p0018_p0020",
+    "dist_m": 1175.9
+   },
+   {
+    "file": "C252_p0018_p0021.json",
+    "chunk_id": "C252_p0018_p0021",
+    "dist_m": 978.9
+   },
+   {
+    "file": "C252_p0018_p0024.json",
+    "chunk_id": "C252_p0018_p0024",
+    "dist_m": 382.3
+   },
+   {
+    "file": "C252_p0018_p0026.json",
+    "chunk_id": "C252_p0018_p0026",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0018_p0027.json",
+    "chunk_id": "C252_p0018_p0027",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0018_p0028.json",
+    "chunk_id": "C252_p0018_p0028",
+    "dist_m": 40.7
+   },
+   {
+    "file": "C252_p0018_p0030.json",
+    "chunk_id": "C252_p0018_p0030",
+    "dist_m": 461.4
+   },
+   {
+    "file": "C252_p0018_p0031.json",
+    "chunk_id": "C252_p0018_p0031",
+    "dist_m": 663.8
+   },
+   {
+    "file": "C252_p0018_p0032.json",
+    "chunk_id": "C252_p0018_p0032",
+    "dist_m": 866.3
+   },
+   {
+    "file": "C252_p0018_p0035.json",
+    "chunk_id": "C252_p0018_p0035",
+    "dist_m": 1473.6
+   },
+   {
+    "file": "C252_p0019_p0024.json",
+    "chunk_id": "C252_p0019_p0024",
+    "dist_m": 529.3
+   },
+   {
+    "file": "C252_p0019_p0026.json",
+    "chunk_id": "C252_p0019_p0026",
+    "dist_m": 120.5
+   },
+   {
+    "file": "C252_p0019_p0027.json",
+    "chunk_id": "C252_p0019_p0027",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0019_p0028.json",
+    "chunk_id": "C252_p0019_p0028",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0019_p0029.json",
+    "chunk_id": "C252_p0019_p0029",
+    "dist_m": 108.9
+   },
+   {
+    "file": "C252_p0019_p0030.json",
+    "chunk_id": "C252_p0019_p0030",
+    "dist_m": 311.4
+   },
+   {
+    "file": "C252_p0019_p0031.json",
+    "chunk_id": "C252_p0019_p0031",
+    "dist_m": 513.8
+   },
+   {
+    "file": "C252_p0019_p0032.json",
+    "chunk_id": "C252_p0019_p0032",
+    "dist_m": 716.2
+   },
+   {
+    "file": "C252_p0019_p0034.json",
+    "chunk_id": "C252_p0019_p0034",
+    "dist_m": 1121.1
+   },
+   {
+    "file": "C252_p0019_p0035.json",
+    "chunk_id": "C252_p0019_p0035",
+    "dist_m": 1323.5
+   },
+   {
+    "file": "C252_p0020_p0024.json",
+    "chunk_id": "C252_p0020_p0024",
+    "dist_m": 674.2
+   },
+   {
+    "file": "C252_p0020_p0025.json",
+    "chunk_id": "C252_p0020_p0025",
+    "dist_m": 446.6
+   },
+   {
+    "file": "C252_p0020_p0026.json",
+    "chunk_id": "C252_p0020_p0026",
+    "dist_m": 259.2
+   },
+   {
+    "file": "C252_p0020_p0028.json",
+    "chunk_id": "C252_p0020_p0028",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0020_p0029.json",
+    "chunk_id": "C252_p0020_p0029",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0020_p0032.json",
+    "chunk_id": "C252_p0020_p0032",
+    "dist_m": 566.1
+   },
+   {
+    "file": "C252_p0020_p0033.json",
+    "chunk_id": "C252_p0020_p0033",
+    "dist_m": 768.5
+   },
+   {
+    "file": "C252_p0020_p0034.json",
+    "chunk_id": "C252_p0020_p0034",
+    "dist_m": 970.7
+   },
+   {
+    "file": "C252_p0021_p0024.json",
+    "chunk_id": "C252_p0021_p0024",
+    "dist_m": 796.5
+   },
+   {
+    "file": "C252_p0021_p0025.json",
+    "chunk_id": "C252_p0021_p0025",
+    "dist_m": 612.6
+   },
+   {
+    "file": "C252_p0021_p0027.json",
+    "chunk_id": "C252_p0021_p0027",
+    "dist_m": 225.2
+   },
+   {
+    "file": "C252_p0021_p0028.json",
+    "chunk_id": "C252_p0021_p0028",
+    "dist_m": 23.6
+   },
+   {
+    "file": "C252_p0021_p0029.json",
+    "chunk_id": "C252_p0021_p0029",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0021_p0031.json",
+    "chunk_id": "C252_p0021_p0031",
+    "dist_m": 213.6
+   },
+   {
+    "file": "C252_p0021_p0032.json",
+    "chunk_id": "C252_p0021_p0032",
+    "dist_m": 416.0
+   },
+   {
+    "file": "C252_p0021_p0033.json",
+    "chunk_id": "C252_p0021_p0033",
+    "dist_m": 617.7
+   },
+   {
+    "file": "C252_p0021_p0036.json",
+    "chunk_id": "C252_p0021_p0036",
+    "dist_m": 1221.2
+   },
+   {
+    "file": "C252_p0021_p0037.json",
+    "chunk_id": "C252_p0021_p0037",
+    "dist_m": 1412.5
+   },
+   {
+    "file": "C252_p0021_p0041.json",
+    "chunk_id": "C252_p0021_p0041",
+    "dist_m": 965.7
+   },
+   {
+    "file": "C252_p0021_p0045.json",
+    "chunk_id": "C252_p0021_p0045",
+    "dist_m": 795.7
+   },
+   {
+    "file": "C252_p0021_p0048.json",
+    "chunk_id": "C252_p0021_p0048",
+    "dist_m": 1200.6
+   },
+   {
+    "file": "C252_p0021_p0049.json",
+    "chunk_id": "C252_p0021_p0049",
+    "dist_m": 1399.8
+   },
+   {
+    "file": "C252_p0022_p0023.json",
+    "chunk_id": "C252_p0022_p0023",
+    "dist_m": 1150.3
+   },
+   {
+    "file": "C252_p0022_p0024.json",
+    "chunk_id": "C252_p0022_p0024",
+    "dist_m": 968.2
+   },
+   {
+    "file": "C252_p0022_p0026.json",
+    "chunk_id": "C252_p0022_p0026",
+    "dist_m": 578.5
+   },
+   {
+    "file": "C252_p0022_p0027.json",
+    "chunk_id": "C252_p0022_p0027",
+    "dist_m": 376.3
+   },
+   {
+    "file": "C252_p0022_p0028.json",
+    "chunk_id": "C252_p0022_p0028",
+    "dist_m": 174.7
+   },
+   {
+    "file": "C252_p0022_p0029.json",
+    "chunk_id": "C252_p0022_p0029",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0022_p0030.json",
+    "chunk_id": "C252_p0022_p0030",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0022_p0031.json",
+    "chunk_id": "C252_p0022_p0031",
+    "dist_m": 63.5
+   },
+   {
+    "file": "C252_p0022_p0032.json",
+    "chunk_id": "C252_p0022_p0032",
+    "dist_m": 264.8
+   },
+   {
+    "file": "C252_p0022_p0033.json",
+    "chunk_id": "C252_p0022_p0033",
+    "dist_m": 465.9
+   },
+   {
+    "file": "C252_p0022_p0034.json",
+    "chunk_id": "C252_p0022_p0034",
+    "dist_m": 667.1
+   },
+   {
+    "file": "C252_p0022_p0035.json",
+    "chunk_id": "C252_p0022_p0035",
+    "dist_m": 868.3
+   },
+   {
+    "file": "C252_p0022_p0036.json",
+    "chunk_id": "C252_p0022_p0036",
+    "dist_m": 1070.0
+   },
+   {
+    "file": "C252_p0022_p0041.json",
+    "chunk_id": "C252_p0022_p0041",
+    "dist_m": 775.1
+   },
+   {
+    "file": "C252_p0022_p0042.json",
+    "chunk_id": "C252_p0022_p0042",
+    "dist_m": 616.8
+   },
+   {
+    "file": "C252_p0022_p0043.json",
+    "chunk_id": "C252_p0022_p0043",
+    "dist_m": 531.3
+   },
+   {
+    "file": "C252_p0022_p0045.json",
+    "chunk_id": "C252_p0022_p0045",
+    "dist_m": 551.8
+   },
+   {
+    "file": "C252_p0022_p0046.json",
+    "chunk_id": "C252_p0022_p0046",
+    "dist_m": 668.5
+   },
+   {
+    "file": "C252_p0022_p0047.json",
+    "chunk_id": "C252_p0022_p0047",
+    "dist_m": 845.7
+   },
+   {
+    "file": "C252_p0022_p0048.json",
+    "chunk_id": "C252_p0022_p0048",
+    "dist_m": 1050.9
+   },
+   {
+    "file": "C252_p0023_p0024.json",
+    "chunk_id": "C252_p0023_p0024",
+    "dist_m": 1131.8
+   },
+   {
+    "file": "C252_p0023_p0025.json",
+    "chunk_id": "C252_p0023_p0025",
+    "dist_m": 931.1
+   },
+   {
+    "file": "C252_p0023_p0026.json",
+    "chunk_id": "C252_p0023_p0026",
+    "dist_m": 729.1
+   },
+   {
+    "file": "C252_p0023_p0030.json",
+    "chunk_id": "C252_p0023_p0030",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0023_p0031.json",
+    "chunk_id": "C252_p0023_p0031",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0023_p0033.json",
+    "chunk_id": "C252_p0023_p0033",
+    "dist_m": 314.1
+   },
+   {
+    "file": "C252_p0023_p0034.json",
+    "chunk_id": "C252_p0023_p0034",
+    "dist_m": 515.5
+   },
+   {
+    "file": "C252_p0023_p0035.json",
+    "chunk_id": "C252_p0023_p0035",
+    "dist_m": 717.2
+   },
+   {
+    "file": "C252_p0023_p0037.json",
+    "chunk_id": "C252_p0023_p0037",
+    "dist_m": 908.9
+   },
+   {
+    "file": "C252_p0023_p0038.json",
+    "chunk_id": "C252_p0023_p0038",
+    "dist_m": 908.0
+   },
+   {
+    "file": "C252_p0023_p0039.json",
+    "chunk_id": "C252_p0023_p0039",
+    "dist_m": 896.9
+   },
+   {
+    "file": "C252_p0023_p0040.json",
+    "chunk_id": "C252_p0023_p0040",
+    "dist_m": 747.6
+   },
+   {
+    "file": "C252_p0023_p0041.json",
+    "chunk_id": "C252_p0023_p0041",
+    "dist_m": 596.7
+   },
+   {
+    "file": "C252_p0023_p0042.json",
+    "chunk_id": "C252_p0023_p0042",
+    "dist_m": 419.0
+   },
+   {
+    "file": "C252_p0023_p0043.json",
+    "chunk_id": "C252_p0023_p0043",
+    "dist_m": 283.7
+   },
+   {
+    "file": "C252_p0023_p0044.json",
+    "chunk_id": "C252_p0023_p0044",
+    "dist_m": 274.0
+   },
+   {
+    "file": "C252_p0023_p0045.json",
+    "chunk_id": "C252_p0023_p0045",
+    "dist_m": 318.7
+   },
+   {
+    "file": "C252_p0023_p0046.json",
+    "chunk_id": "C252_p0023_p0046",
+    "dist_m": 491.7
+   },
+   {
+    "file": "C252_p0023_p0047.json",
+    "chunk_id": "C252_p0023_p0047",
+    "dist_m": 709.4
+   },
+   {
+    "file": "C252_p0023_p0048.json",
+    "chunk_id": "C252_p0023_p0048",
+    "dist_m": 917.8
+   },
+   {
+    "file": "C252_p0023_p0049.json",
+    "chunk_id": "C252_p0023_p0049",
+    "dist_m": 1120.0
+   },
+   {
+    "file": "C252_p0024_p0025.json",
+    "chunk_id": "C252_p0024_p0025",
+    "dist_m": 1081.9
+   },
+   {
+    "file": "C252_p0024_p0026.json",
+    "chunk_id": "C252_p0024_p0026",
+    "dist_m": 880.2
+   },
+   {
+    "file": "C252_p0024_p0027.json",
+    "chunk_id": "C252_p0024_p0027",
+    "dist_m": 678.6
+   },
+   {
+    "file": "C252_p0024_p0031.json",
+    "chunk_id": "C252_p0024_p0031",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0024_p0032.json",
+    "chunk_id": "C252_p0024_p0032",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0024_p0033.json",
+    "chunk_id": "C252_p0024_p0033",
+    "dist_m": 162.8
+   },
+   {
+    "file": "C252_p0024_p0035.json",
+    "chunk_id": "C252_p0024_p0035",
+    "dist_m": 566.2
+   },
+   {
+    "file": "C252_p0024_p0036.json",
+    "chunk_id": "C252_p0024_p0036",
+    "dist_m": 717.8
+   },
+   {
+    "file": "C252_p0024_p0037.json",
+    "chunk_id": "C252_p0024_p0037",
+    "dist_m": 657.2
+   },
+   {
+    "file": "C252_p0024_p0038.json",
+    "chunk_id": "C252_p0024_p0038",
+    "dist_m": 656.0
+   },
+   {
+    "file": "C252_p0024_p0039.json",
+    "chunk_id": "C252_p0024_p0039",
+    "dist_m": 689.6
+   },
+   {
+    "file": "C252_p0024_p0040.json",
+    "chunk_id": "C252_p0024_p0040",
+    "dist_m": 544.6
+   },
+   {
+    "file": "C252_p0024_p0041.json",
+    "chunk_id": "C252_p0024_p0041",
+    "dist_m": 395.3
+   },
+   {
+    "file": "C252_p0024_p0042.json",
+    "chunk_id": "C252_p0024_p0042",
+    "dist_m": 243.8
+   },
+   {
+    "file": "C252_p0024_p0043.json",
+    "chunk_id": "C252_p0024_p0043",
+    "dist_m": 63.7
+   },
+   {
+    "file": "C252_p0024_p0044.json",
+    "chunk_id": "C252_p0024_p0044",
+    "dist_m": 22.0
+   },
+   {
+    "file": "C252_p0024_p0045.json",
+    "chunk_id": "C252_p0024_p0045",
+    "dist_m": 147.5
+   },
+   {
+    "file": "C252_p0024_p0046.json",
+    "chunk_id": "C252_p0024_p0046",
+    "dist_m": 363.8
+   },
+   {
+    "file": "C252_p0024_p0047.json",
+    "chunk_id": "C252_p0024_p0047",
+    "dist_m": 564.8
+   },
+   {
+    "file": "C252_p0024_p0048.json",
+    "chunk_id": "C252_p0024_p0048",
+    "dist_m": 771.7
+   },
+   {
+    "file": "C252_p0025_p0027.json",
+    "chunk_id": "C252_p0025_p0027",
+    "dist_m": 829.8
+   },
+   {
+    "file": "C252_p0025_p0028.json",
+    "chunk_id": "C252_p0025_p0028",
+    "dist_m": 628.1
+   },
+   {
+    "file": "C252_p0025_p0029.json",
+    "chunk_id": "C252_p0025_p0029",
+    "dist_m": 426.5
+   },
+   {
+    "file": "C252_p0025_p0032.json",
+    "chunk_id": "C252_p0025_p0032",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0025_p0035.json",
+    "chunk_id": "C252_p0025_p0035",
+    "dist_m": 415.1
+   },
+   {
+    "file": "C252_p0025_p0036.json",
+    "chunk_id": "C252_p0025_p0036",
+    "dist_m": 498.1
+   },
+   {
+    "file": "C252_p0025_p0037.json",
+    "chunk_id": "C252_p0025_p0037",
+    "dist_m": 405.9
+   },
+   {
+    "file": "C252_p0025_p0038.json",
+    "chunk_id": "C252_p0025_p0038",
+    "dist_m": 404.0
+   },
+   {
+    "file": "C252_p0025_p0040.json",
+    "chunk_id": "C252_p0025_p0040",
+    "dist_m": 341.5
+   },
+   {
+    "file": "C252_p0025_p0041.json",
+    "chunk_id": "C252_p0025_p0041",
+    "dist_m": 192.3
+   },
+   {
+    "file": "C252_p0025_p0042.json",
+    "chunk_id": "C252_p0025_p0042",
+    "dist_m": 42.7
+   },
+   {
+    "file": "C252_p0025_p0043.json",
+    "chunk_id": "C252_p0025_p0043",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0025_p0044.json",
+    "chunk_id": "C252_p0025_p0044",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0025_p0045.json",
+    "chunk_id": "C252_p0025_p0045",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0025_p0046.json",
+    "chunk_id": "C252_p0025_p0046",
+    "dist_m": 212.0
+   },
+   {
+    "file": "C252_p0025_p0047.json",
+    "chunk_id": "C252_p0025_p0047",
+    "dist_m": 436.7
+   },
+   {
+    "file": "C252_p0025_p0048.json",
+    "chunk_id": "C252_p0025_p0048",
+    "dist_m": 680.7
+   },
+   {
+    "file": "C252_p0026_p0028.json",
+    "chunk_id": "C252_p0026_p0028",
+    "dist_m": 779.3
+   },
+   {
+    "file": "C252_p0026_p0029.json",
+    "chunk_id": "C252_p0026_p0029",
+    "dist_m": 577.7
+   },
+   {
+    "file": "C252_p0026_p0030.json",
+    "chunk_id": "C252_p0026_p0030",
+    "dist_m": 375.9
+   },
+   {
+    "file": "C252_p0026_p0031.json",
+    "chunk_id": "C252_p0026_p0031",
+    "dist_m": 173.3
+   },
+   {
+    "file": "C252_p0026_p0032.json",
+    "chunk_id": "C252_p0026_p0032",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0033.json",
+    "chunk_id": "C252_p0026_p0033",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0034.json",
+    "chunk_id": "C252_p0026_p0034",
+    "dist_m": 62.4
+   },
+   {
+    "file": "C252_p0026_p0035.json",
+    "chunk_id": "C252_p0026_p0035",
+    "dist_m": 261.6
+   },
+   {
+    "file": "C252_p0026_p0036.json",
+    "chunk_id": "C252_p0026_p0036",
+    "dist_m": 313.0
+   },
+   {
+    "file": "C252_p0026_p0037.json",
+    "chunk_id": "C252_p0026_p0037",
+    "dist_m": 157.0
+   },
+   {
+    "file": "C252_p0026_p0038.json",
+    "chunk_id": "C252_p0026_p0038",
+    "dist_m": 152.0
+   },
+   {
+    "file": "C252_p0026_p0039.json",
+    "chunk_id": "C252_p0026_p0039",
+    "dist_m": 261.3
+   },
+   {
+    "file": "C252_p0026_p0040.json",
+    "chunk_id": "C252_p0026_p0040",
+    "dist_m": 143.7
+   },
+   {
+    "file": "C252_p0026_p0041.json",
+    "chunk_id": "C252_p0026_p0041",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0042.json",
+    "chunk_id": "C252_p0026_p0042",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0043.json",
+    "chunk_id": "C252_p0026_p0043",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0044.json",
+    "chunk_id": "C252_p0026_p0044",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0045.json",
+    "chunk_id": "C252_p0026_p0045",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0026_p0046.json",
+    "chunk_id": "C252_p0026_p0046",
+    "dist_m": 162.9
+   },
+   {
+    "file": "C252_p0026_p0048.json",
+    "chunk_id": "C252_p0026_p0048",
+    "dist_m": 666.9
+   },
+   {
+    "file": "C252_p0026_p0049.json",
+    "chunk_id": "C252_p0026_p0049",
+    "dist_m": 918.9
+   },
+   {
+    "file": "C252_p0027_p0030.json",
+    "chunk_id": "C252_p0027_p0030",
+    "dist_m": 525.8
+   },
+   {
+    "file": "C252_p0027_p0031.json",
+    "chunk_id": "C252_p0027_p0031",
+    "dist_m": 323.1
+   },
+   {
+    "file": "C252_p0027_p0033.json",
+    "chunk_id": "C252_p0027_p0033",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0034.json",
+    "chunk_id": "C252_p0027_p0034",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0037.json",
+    "chunk_id": "C252_p0027_p0037",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0038.json",
+    "chunk_id": "C252_p0027_p0038",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0039.json",
+    "chunk_id": "C252_p0027_p0039",
+    "dist_m": 45.9
+   },
+   {
+    "file": "C252_p0027_p0040.json",
+    "chunk_id": "C252_p0027_p0040",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0041.json",
+    "chunk_id": "C252_p0027_p0041",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0027_p0049.json",
+    "chunk_id": "C252_p0027_p0049",
+    "dist_m": 926.1
+   },
+   {
+    "file": "C252_p0028_p0030.json",
+    "chunk_id": "C252_p0028_p0030",
+    "dist_m": 675.6
+   },
+   {
+    "file": "C252_p0028_p0032.json",
+    "chunk_id": "C252_p0028_p0032",
+    "dist_m": 272.1
+   },
+   {
+    "file": "C252_p0028_p0033.json",
+    "chunk_id": "C252_p0028_p0033",
+    "dist_m": 86.6
+   },
+   {
+    "file": "C252_p0028_p0034.json",
+    "chunk_id": "C252_p0028_p0034",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0035.json",
+    "chunk_id": "C252_p0028_p0035",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0036.json",
+    "chunk_id": "C252_p0028_p0036",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0037.json",
+    "chunk_id": "C252_p0028_p0037",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0038.json",
+    "chunk_id": "C252_p0028_p0038",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0039.json",
+    "chunk_id": "C252_p0028_p0039",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0040.json",
+    "chunk_id": "C252_p0028_p0040",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0028_p0041.json",
+    "chunk_id": "C252_p0028_p0041",
+    "dist_m": 16.1
+   },
+   {
+    "file": "C252_p0028_p0042.json",
+    "chunk_id": "C252_p0028_p0042",
+    "dist_m": 211.1
+   },
+   {
+    "file": "C252_p0028_p0049.json",
+    "chunk_id": "C252_p0028_p0049",
+    "dist_m": 989.7
+   },
+   {
+    "file": "C252_p0029_p0031.json",
+    "chunk_id": "C252_p0029_p0031",
+    "dist_m": 627.4
+   },
+   {
+    "file": "C252_p0029_p0032.json",
+    "chunk_id": "C252_p0029_p0032",
+    "dist_m": 442.7
+   },
+   {
+    "file": "C252_p0029_p0035.json",
+    "chunk_id": "C252_p0029_p0035",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0029_p0036.json",
+    "chunk_id": "C252_p0029_p0036",
+    "dist_m": 0.0
+   },
+   {
+    "file": "C252_p0029_p0049.json",
+    "chunk_id": "C252_p0029_p0049",
+    "dist_m": 1108.3
+   },
+   {
+    "file": "C252_p0029_p0050.json",
+    "chunk_id": "C252_p0029_p0050",
+    "dist_m": 1324.7
+   },
+   {
+    "file": "C252_p0029_p0051.json",
+    "chunk_id": "C252_p0029_p0051",
+    "dist_m": 1551.9
+   },
+   {
+    "file": "C252_p0030_p0031.json",
+    "chunk_id": "C252_p0030_p0031",
+    "dist_m": 798.2
+   },
+   {
+    "file": "C252_p0030_p0035.json",
+    "chunk_id": "C252_p0030_p0035",
+    "dist_m": 66.0
+   },
+   {
+    "file": "C252_p0030_p0051.json",
+    "chunk_id": "C252_p0030_p0051",
+    "dist_m": 1668.6
+   },
+   {
+    "file": "C252_p0031_p0031.json",
+    "chunk_id": "C252_p0031_p0031",
+    "dist_m": 963.3
+   },
+   {
+    "file": "C252_p0031_p0032.json",
+    "chunk_id": "C252_p0031_p0032",
+    "dist_m": 773.1
+   },
+   {
+    "file": "C252_p0031_p0033.json",
+    "chunk_id": "C252_p0031_p0033",
+    "dist_m": 582.8
+   },
+   {
+    "file": "C252_p0031_p0034.json",
+    "chunk_id": "C252_p0031_p0034",
+    "dist_m": 401.1
+   },
+   {
+    "file": "C252_p0031_p0035.json",
+    "chunk_id": "C252_p0031_p0035",
+    "dist_m": 318.0
+   },
+   {
+    "file": "C252_p0031_p0050.json",
+    "chunk_id": "C252_p0031_p0050",
+    "dist_m": 1622.8
+   },
+   {
+    "file": "C252_p0031_p0051.json",
+    "chunk_id": "C252_p0031_p0051",
+    "dist_m": 1813.0
+   },
+   {
+    "file": "C252_p0031_p0052.json",
+    "chunk_id": "C252_p0031_p0052",
+    "dist_m": 2016.8
+   },
+   {
+    "file": "C252_p0032_p0034.json",
+    "chunk_id": "C252_p0032_p0034",
+    "dist_m": 620.2
+   },
+   {
+    "file": "C252_p0032_p0035.json",
+    "chunk_id": "C252_p0032_p0035",
+    "dist_m": 570.0
+   },
+   {
+    "file": "C252_p0032_p0036.json",
+    "chunk_id": "C252_p0032_p0036",
+    "dist_m": 570.0
+   },
+   {
+    "file": "C252_p0032_p0037.json",
+    "chunk_id": "C252_p0032_p0037",
+    "dist_m": 626.3
+   },
+   {
+    "file": "C252_p0032_p0038.json",
+    "chunk_id": "C252_p0032_p0038",
+    "dist_m": 765.8
+   },
+   {
+    "file": "C252_p0032_p0050.json",
+    "chunk_id": "C252_p0032_p0050",
+    "dist_m": 1806.4
+   },
+   {
+    "file": "C252_p0032_p0051.json",
+    "chunk_id": "C252_p0032_p0051",
+    "dist_m": 1979.1
+   },
+   {
+    "file": "C252_p0032_p0052.json",
+    "chunk_id": "C252_p0032_p0052",
+    "dist_m": 2167.4
+   },
+   {
+    "file": "C252_p0033_p0034.json",
+    "chunk_id": "C252_p0033_p0034",
+    "dist_m": 857.6
+   },
+   {
+    "file": "C252_p0033_p0038.json",
+    "chunk_id": "C252_p0033_p0038",
+    "dist_m": 968.1
+   },
+   {
+    "file": "C252_p0033_p0039.json",
+    "chunk_id": "C252_p0033_p0039",
+    "dist_m": 1121.7
+   },
+   {
+    "file": "C252_p0034_p0034.json",
+    "chunk_id": "C252_p0034_p0034",
+    "dist_m": 1101.5
+   },
+   {
+    "file": "C252_p0034_p0039.json",
+    "chunk_id": "C252_p0034_p0039",
+    "dist_m": 1317.7
+   }
+  ],
+  "foliage": [
+   {
+    "file": "C252_m0001_m0001.json",
+    "dist_m": 3.4,
+    "props": 813
+   },
+   {
+    "file": "C252_m0001_p0000.json",
+    "dist_m": 0.0,
+    "props": 636
+   },
+   {
+    "file": "C252_m0001_p0001.json",
+    "dist_m": 105.0,
+    "props": 223
+   },
+   {
+    "file": "C252_m0001_p0002.json",
+    "dist_m": 88.1,
+    "props": 11
+   },
+   {
+    "file": "C252_m0001_p0005.json",
+    "dist_m": 70.2,
+    "props": 175
+   },
+   {
+    "file": "C252_m0001_p0006.json",
+    "dist_m": 0.0,
+    "props": 410
+   },
+   {
+    "file": "C252_m0001_p0007.json",
+    "dist_m": 0.0,
+    "props": 375
+   },
+   {
+    "file": "C252_m0001_p0012.json",
+    "dist_m": 0.0,
+    "props": 406
+   },
+   {
+    "file": "C252_m0001_p0013.json",
+    "dist_m": 0.0,
+    "props": 359
+   },
+   {
+    "file": "C252_m0001_p0016.json",
+    "dist_m": 528.4,
+    "props": 131
+   },
+   {
+    "file": "C252_m0002_p0001.json",
+    "dist_m": 222.0,
+    "props": 33
+   },
+   {
+    "file": "C252_m0002_p0004.json",
+    "dist_m": 547.4,
+    "props": 25
+   },
+   {
+    "file": "C252_m0002_p0005.json",
+    "dist_m": 285.1,
+    "props": 238
+   },
+   {
+    "file": "C252_m0002_p0007.json",
+    "dist_m": 0.0,
+    "props": 75
+   },
+   {
+    "file": "C252_m0002_p0008.json",
+    "dist_m": 0.0,
+    "props": 465
+   },
+   {
+    "file": "C252_m0002_p0009.json",
+    "dist_m": 0.0,
+    "props": 173
+   },
+   {
+    "file": "C252_m0002_p0011.json",
+    "dist_m": 0.0,
+    "props": 281
+   },
+   {
+    "file": "C252_m0002_p0012.json",
+    "dist_m": 0.0,
+    "props": 438
+   },
+   {
+    "file": "C252_m0003_p0004.json",
+    "dist_m": 583.3,
+    "props": 211
+   },
+   {
+    "file": "C252_m0003_p0008.json",
+    "dist_m": 173.3,
+    "props": 123
+   },
+   {
+    "file": "C252_m0003_p0009.json",
+    "dist_m": 0.0,
+    "props": 493
+   },
+   {
+    "file": "C252_m0003_p0010.json",
+    "dist_m": 0.0,
+    "props": 621
+   },
+   {
+    "file": "C252_m0003_p0011.json",
+    "dist_m": 0.0,
+    "props": 628
+   },
+   {
+    "file": "C252_m0004_p0008.json",
+    "dist_m": 285.3,
+    "props": 354
+   },
+   {
+    "file": "C252_m0004_p0010.json",
+    "dist_m": 0.0,
+    "props": 122
+   },
+   {
+    "file": "C252_m0004_p0011.json",
+    "dist_m": 31.3,
+    "props": 746
+   },
+   {
+    "file": "C252_m0004_p0012.json",
+    "dist_m": 327.1,
+    "props": 22
+   },
+   {
+    "file": "C252_m0005_p0007.json",
+    "dist_m": 649.3,
+    "props": 261
+   },
+   {
+    "file": "C252_m0005_p0008.json",
+    "dist_m": 582.4,
+    "props": 94
+   },
+   {
+    "file": "C252_m0006_p0007.json",
+    "dist_m": 880.2,
+    "props": 171
+   },
+   {
+    "file": "C252_p0000_m0001.json",
+    "dist_m": 0.0,
+    "props": 861
+   },
+   {
+    "file": "C252_p0000_m0002.json",
+    "dist_m": 286.4,
+    "props": 117
+   },
+   {
+    "file": "C252_p0000_p0000.json",
+    "dist_m": 0.0,
+    "props": 869
+   },
+   {
+    "file": "C252_p0000_p0001.json",
+    "dist_m": 0.0,
+    "props": 440
+   },
+   {
+    "file": "C252_p0000_p0002.json",
+    "dist_m": 41.5,
+    "props": 117
+   },
+   {
+    "file": "C252_p0000_p0003.json",
+    "dist_m": 0.0,
+    "props": 92
+   },
+   {
+    "file": "C252_p0000_p0004.json",
+    "dist_m": 98.2,
+    "props": 171
+   },
+   {
+    "file": "C252_p0000_p0005.json",
+    "dist_m": 0.0,
+    "props": 399
+   },
+   {
+    "file": "C252_p0000_p0006.json",
+    "dist_m": 0.0,
+    "props": 231
+   },
+   {
+    "file": "C252_p0000_p0013.json",
+    "dist_m": 0.0,
+    "props": 508
+   },
+   {
+    "file": "C252_p0000_p0014.json",
+    "dist_m": 0.0,
+    "props": 269
+   },
+   {
+    "file": "C252_p0000_p0015.json",
+    "dist_m": 139.2,
+    "props": 266
+   },
+   {
+    "file": "C252_p0000_p0016.json",
+    "dist_m": 452.2,
+    "props": 67
+   },
+   {
+    "file": "C252_p0001_m0001.json",
+    "dist_m": 139.2,
+    "props": 159
+   },
+   {
+    "file": "C252_p0001_m0002.json",
+    "dist_m": 328.7,
+    "props": 510
+   },
+   {
+    "file": "C252_p0001_p0000.json",
+    "dist_m": 0.0,
+    "props": 892
+   },
+   {
+    "file": "C252_p0001_p0001.json",
+    "dist_m": 0.0,
+    "props": 584
+   },
+   {
+    "file": "C252_p0001_p0002.json",
+    "dist_m": 163.1,
+    "props": 152
+   },
+   {
+    "file": "C252_p0001_p0003.json",
+    "dist_m": 0.0,
+    "props": 83
+   },
+   {
+    "file": "C252_p0001_p0004.json",
+    "dist_m": 0.0,
+    "props": 738
+   },
+   {
+    "file": "C252_p0001_p0005.json",
+    "dist_m": 0.0,
+    "props": 160
+   },
+   {
+    "file": "C252_p0001_p0006.json",
+    "dist_m": 243.3,
+    "props": 165
+   },
+   {
+    "file": "C252_p0001_p0013.json",
+    "dist_m": 152.2,
+    "props": 99
+   },
+   {
+    "file": "C252_p0001_p0014.json",
+    "dist_m": 0.0,
+    "props": 684
+   },
+   {
+    "file": "C252_p0001_p0015.json",
+    "dist_m": 0.0,
+    "props": 16
+   },
+   {
+    "file": "C252_p0001_p0017.json",
+    "dist_m": 522.4,
+    "props": 102
+   },
+   {
+    "file": "C252_p0001_p0018.json",
+    "dist_m": 700.2,
+    "props": 43
+   },
+   {
+    "file": "C252_p0002_m0001.json",
+    "dist_m": 286.3,
+    "props": 399
+   },
+   {
+    "file": "C252_p0002_m0002.json",
+    "dist_m": 534.3,
+    "props": 74
+   },
+   {
+    "file": "C252_p0002_p0000.json",
+    "dist_m": 56.7,
+    "props": 54
+   },
+   {
+    "file": "C252_p0002_p0001.json",
+    "dist_m": 0.0,
+    "props": 985
+   },
+   {
+    "file": "C252_p0002_p0002.json",
+    "dist_m": 0.0,
+    "props": 312
+   },
+   {
+    "file": "C252_p0002_p0003.json",
+    "dist_m": 0.0,
+    "props": 625
+   },
+   {
+    "file": "C252_p0002_p0004.json",
+    "dist_m": 0.0,
+    "props": 663
+   },
+   {
+    "file": "C252_p0002_p0005.json",
+    "dist_m": 255.7,
+    "props": 36
+   },
+   {
+    "file": "C252_p0002_p0006.json",
+    "dist_m": 466.3,
+    "props": 55
+   },
+   {
+    "file": "C252_p0002_p0007.json",
+    "dist_m": 547.9,
+    "props": 194
+   },
+   {
+    "file": "C252_p0002_p0008.json",
+    "dist_m": 808.6,
+    "props": 150
+   },
+   {
+    "file": "C252_p0002_p0009.json",
+    "dist_m": 947.4,
+    "props": 148
+   },
+   {
+    "file": "C252_p0002_p0010.json",
+    "dist_m": 958.6,
+    "props": 88
+   },
+   {
+    "file": "C252_p0002_p0012.json",
+    "dist_m": 484.0,
+    "props": 17
+   },
+   {
+    "file": "C252_p0002_p0013.json",
+    "dist_m": 237.5,
+    "props": 248
+   },
+   {
+    "file": "C252_p0002_p0014.json",
+    "dist_m": 0.0,
+    "props": 12
+   },
+   {
+    "file": "C252_p0002_p0015.json",
+    "dist_m": 0.0,
+    "props": 454
+   },
+   {
+    "file": "C252_p0002_p0016.json",
+    "dist_m": 169.1,
+    "props": 97
+   },
+   {
+    "file": "C252_p0002_p0017.json",
+    "dist_m": 343.6,
+    "props": 113
+   },
+   {
+    "file": "C252_p0003_p0000.json",
+    "dist_m": 219.9,
+    "props": 177
+   },
+   {
+    "file": "C252_p0003_p0001.json",
+    "dist_m": 0.0,
+    "props": 335
+   },
+   {
+    "file": "C252_p0003_p0002.json",
+    "dist_m": 0.0,
+    "props": 833
+   },
+   {
+    "file": "C252_p0003_p0003.json",
+    "dist_m": 0.0,
+    "props": 495
+   },
+   {
+    "file": "C252_p0003_p0005.json",
+    "dist_m": 313.6,
+    "props": 186
+   },
+   {
+    "file": "C252_p0003_p0015.json",
+    "dist_m": 0.0,
+    "props": 278
+   },
+   {
+    "file": "C252_p0003_p0016.json",
+    "dist_m": 0.0,
+    "props": 294
+   },
+   {
+    "file": "C252_p0003_p0019.json",
+    "dist_m": 669.3,
+    "props": 72
+   },
+   {
+    "file": "C252_p0003_p0020.json",
+    "dist_m": 758.6,
+    "props": 35
+   },
+   {
+    "file": "C252_p0004_m0001.json",
+    "dist_m": 549.9,
+    "props": 47
+   },
+   {
+    "file": "C252_p0004_p0000.json",
+    "dist_m": 513.0,
+    "props": 20
+   },
+   {
+    "file": "C252_p0004_p0001.json",
+    "dist_m": 217.8,
+    "props": 346
+   },
+   {
+    "file": "C252_p0004_p0002.json",
+    "dist_m": 121.6,
+    "props": 199
+   },
+   {
+    "file": "C252_p0004_p0005.json",
+    "dist_m": 557.7,
+    "props": 112
+   },
+   {
+    "file": "C252_p0004_p0006.json",
+    "dist_m": 660.6,
+    "props": 94
+   },
+   {
+    "file": "C252_p0004_p0015.json",
+    "dist_m": 129.3,
+    "props": 22
+   },
+   {
+    "file": "C252_p0004_p0016.json",
+    "dist_m": 0.0,
+    "props": 532
+   },
+   {
+    "file": "C252_p0004_p0017.json",
+    "dist_m": 0.0,
+    "props": 38
+   },
+   {
+    "file": "C252_p0004_p0018.json",
+    "dist_m": 250.7,
+    "props": 172
+   },
+   {
+    "file": "C252_p0004_p0019.json",
+    "dist_m": 448.8,
+    "props": 192
+   },
+   {
+    "file": "C252_p0005_p0004.json",
+    "dist_m": 705.8,
+    "props": 72
+   },
+   {
+    "file": "C252_p0005_p0005.json",
+    "dist_m": 688.0,
+    "props": 100
+   },
+   {
+    "file": "C252_p0005_p0016.json",
+    "dist_m": 0.0,
+    "props": 3
+   },
+   {
+    "file": "C252_p0005_p0017.json",
+    "dist_m": 0.0,
+    "props": 587
+   },
+   {
+    "file": "C252_p0005_p0018.json",
+    "dist_m": 134.8,
+    "props": 102
+   },
+   {
+    "file": "C252_p0006_p0017.json",
+    "dist_m": 0.0,
+    "props": 92
+   },
+   {
+    "file": "C252_p0006_p0018.json",
+    "dist_m": 0.0,
+    "props": 448
+   },
+   {
+    "file": "C252_p0006_p0020.json",
+    "dist_m": 433.0,
+    "props": 50
+   },
+   {
+    "file": "C252_p0006_p0021.json",
+    "dist_m": 512.9,
+    "props": 68
+   },
+   {
+    "file": "C252_p0007_p0018.json",
+    "dist_m": 0.0,
+    "props": 286
+   },
+   {
+    "file": "C252_p0007_p0019.json",
+    "dist_m": 0.0,
+    "props": 251
+   },
+   {
+    "file": "C252_p0007_p0020.json",
+    "dist_m": 114.8,
+    "props": 245
+   },
+   {
+    "file": "C252_p0008_p0018.json",
+    "dist_m": 75.5,
+    "props": 35
+   },
+   {
+    "file": "C252_p0008_p0019.json",
+    "dist_m": 0.0,
+    "props": 496
+   },
+   {
+    "file": "C252_p0008_p0020.json",
+    "dist_m": 0.0,
+    "props": 96
+   },
+   {
+    "file": "C252_p0009_p0020.json",
+    "dist_m": 0.0,
+    "props": 524
+   },
+   {
+    "file": "C252_p0009_p0021.json",
+    "dist_m": 0.0,
+    "props": 57
+   },
+   {
+    "file": "C252_p0010_p0020.json",
+    "dist_m": 0.0,
+    "props": 65
+   },
+   {
+    "file": "C252_p0010_p0021.json",
+    "dist_m": 0.0,
+    "props": 485
+   },
+   {
+    "file": "C252_p0010_p0024.json",
+    "dist_m": 479.3,
+    "props": 335
+   },
+   {
+    "file": "C252_p0011_p0021.json",
+    "dist_m": 0.0,
+    "props": 232
+   },
+   {
+    "file": "C252_p0011_p0022.json",
+    "dist_m": 0.0,
+    "props": 281
+   },
+   {
+    "file": "C252_p0011_p0023.json",
+    "dist_m": 150.2,
+    "props": 299
+   },
+   {
+    "file": "C252_p0011_p0024.json",
+    "dist_m": 408.1,
+    "props": 88
+   },
+   {
+    "file": "C252_p0012_p0022.json",
+    "dist_m": 0.0,
+    "props": 407
+   },
+   {
+    "file": "C252_p0012_p0023.json",
+    "dist_m": 0.0,
+    "props": 222
+   },
+   {
+    "file": "C252_p0012_p0025.json",
+    "dist_m": 470.2,
+    "props": 31
+   },
+   {
+    "file": "C252_p0012_p0026.json",
+    "dist_m": 496.0,
+    "props": 317
+   },
+   {
+    "file": "C252_p0013_p0023.json",
+    "dist_m": 0.0,
+    "props": 450
+   },
+   {
+    "file": "C252_p0013_p0024.json",
+    "dist_m": 0.0,
+    "props": 310
+   },
+   {
+    "file": "C252_p0013_p0025.json",
+    "dist_m": 180.4,
+    "props": 525
+   },
+   {
+    "file": "C252_p0013_p0026.json",
+    "dist_m": 491.9,
+    "props": 2
+   },
+   {
+    "file": "C252_p0014_p0023.json",
+    "dist_m": 89.4,
+    "props": 220
+   },
+   {
+    "file": "C252_p0014_p0024.json",
+    "dist_m": 0.0,
+    "props": 677
+   },
+   {
+    "file": "C252_p0015_p0023.json",
+    "dist_m": 123.8,
+    "props": 318
+   },
+   {
+    "file": "C252_p0015_p0024.json",
+    "dist_m": 0.0,
+    "props": 366
+   },
+   {
+    "file": "C252_p0015_p0025.json",
+    "dist_m": 0.0,
+    "props": 281
+   },
+   {
+    "file": "C252_p0015_p0026.json",
+    "dist_m": 237.6,
+    "props": 60
+   },
+   {
+    "file": "C252_p0015_p0027.json",
+    "dist_m": 342.7,
+    "props": 163
+   },
+   {
+    "file": "C252_p0015_p0028.json",
+    "dist_m": 597.8,
+    "props": 93
+   },
+   {
+    "file": "C252_p0016_p0023.json",
+    "dist_m": 270.3,
+    "props": 118
+   },
+   {
+    "file": "C252_p0016_p0024.json",
+    "dist_m": 353.9,
+    "props": 27
+   },
+   {
+    "file": "C252_p0016_p0025.json",
+    "dist_m": 0.0,
+    "props": 375
+   },
+   {
+    "file": "C252_p0016_p0026.json",
+    "dist_m": 0.0,
+    "props": 189
+   },
+   {
+    "file": "C252_p0016_p0029.json",
+    "dist_m": 632.9,
+    "props": 28
+   },
+   {
+    "file": "C252_p0017_p0023.json",
+    "dist_m": 432.5,
+    "props": 6
+   },
+   {
+    "file": "C252_p0017_p0024.json",
+    "dist_m": 230.9,
+    "props": 206
+   },
+   {
+    "file": "C252_p0017_p0025.json",
+    "dist_m": 83.4,
+    "props": 128
+   },
+   {
+    "file": "C252_p0017_p0026.json",
+    "dist_m": 0.0,
+    "props": 502
+   },
+   {
+    "file": "C252_p0017_p0028.json",
+    "dist_m": 307.6,
+    "props": 199
+   },
+   {
+    "file": "C252_p0017_p0029.json",
+    "dist_m": 421.5,
+    "props": 325
+   },
+   {
+    "file": "C252_p0018_p0026.json",
+    "dist_m": 0.0,
+    "props": 64
+   },
+   {
+    "file": "C252_p0018_p0027.json",
+    "dist_m": 0.0,
+    "props": 530
+   },
+   {
+    "file": "C252_p0018_p0028.json",
+    "dist_m": 72.0,
+    "props": 386
+   },
+   {
+    "file": "C252_p0019_p0026.json",
+    "dist_m": 152.4,
+    "props": 499
+   },
+   {
+    "file": "C252_p0019_p0027.json",
+    "dist_m": 0.0,
+    "props": 620
+   },
+   {
+    "file": "C252_p0019_p0028.json",
+    "dist_m": 0.0,
+    "props": 283
+   },
+   {
+    "file": "C252_p0019_p0029.json",
+    "dist_m": 231.6,
+    "props": 114
+   },
+   {
+    "file": "C252_p0019_p0030.json",
+    "dist_m": 339.3,
+    "props": 322
+   },
+   {
+    "file": "C252_p0019_p0031.json",
+    "dist_m": 595.6,
+    "props": 2
+   },
+   {
+    "file": "C252_p0020_p0025.json",
+    "dist_m": 478.6,
+    "props": 398
+   },
+   {
+    "file": "C252_p0020_p0026.json",
+    "dist_m": 308.5,
+    "props": 459
+   },
+   {
+    "file": "C252_p0020_p0028.json",
+    "dist_m": 0.0,
+    "props": 378
+   },
+   {
+    "file": "C252_p0020_p0029.json",
+    "dist_m": 0.0,
+    "props": 291
+   },
+   {
+    "file": "C252_p0021_p0024.json",
+    "dist_m": 822.0,
+    "props": 491
+   },
+   {
+    "file": "C252_p0021_p0025.json",
+    "dist_m": 721.8,
+    "props": 159
+   },
+   {
+    "file": "C252_p0021_p0027.json",
+    "dist_m": 376.2,
+    "props": 1
+   },
+   {
+    "file": "C252_p0021_p0028.json",
+    "dist_m": 28.9,
+    "props": 353
+   },
+   {
+    "file": "C252_p0021_p0029.json",
+    "dist_m": 0.0,
+    "props": 506
+   },
+   {
+    "file": "C252_p0021_p0031.json",
+    "dist_m": 412.9,
+    "props": 1
+   },
+   {
+    "file": "C252_p0021_p0032.json",
+    "dist_m": 416.1,
+    "props": 12
+   },
+   {
+    "file": "C252_p0022_p0023.json",
+    "dist_m": 1165.2,
+    "props": 97
+   },
+   {
+    "file": "C252_p0022_p0024.json",
+    "dist_m": 1100.9,
+    "props": 104
+   },
+   {
+    "file": "C252_p0022_p0026.json",
+    "dist_m": 718.5,
+    "props": 13
+   },
+   {
+    "file": "C252_p0022_p0027.json",
+    "dist_m": 378.1,
+    "props": 199
+   },
+   {
+    "file": "C252_p0022_p0028.json",
+    "dist_m": 362.4,
+    "props": 9
+   },
+   {
+    "file": "C252_p0022_p0029.json",
+    "dist_m": 0.0,
+    "props": 67
+   },
+   {
+    "file": "C252_p0022_p0030.json",
+    "dist_m": 0.0,
+    "props": 486
+   },
+   {
+    "file": "C252_p0022_p0031.json",
+    "dist_m": 65.5,
+    "props": 505
+   },
+   {
+    "file": "C252_p0022_p0032.json",
+    "dist_m": 406.4,
+    "props": 8
+   },
+   {
+    "file": "C252_p0023_p0026.json",
+    "dist_m": 736.9,
+    "props": 186
+   },
+   {
+    "file": "C252_p0023_p0030.json",
+    "dist_m": 0.0,
+    "props": 216
+   },
+   {
+    "file": "C252_p0023_p0031.json",
+    "dist_m": 0.0,
+    "props": 279
+   },
+   {
+    "file": "C252_p0023_p0033.json",
+    "dist_m": 438.2,
+    "props": 143
+   },
+   {
+    "file": "C252_p0023_p0034.json",
+    "dist_m": 559.6,
+    "props": 141
+   },
+   {
+    "file": "C252_p0023_p0045.json",
+    "dist_m": 467.9,
+    "props": 16
+   },
+   {
+    "file": "C252_p0023_p0046.json",
+    "dist_m": 494.8,
+    "props": 152
+   },
+   {
+    "file": "C252_p0024_p0026.json",
+    "dist_m": 1037.7,
+    "props": 5
+   },
+   {
+    "file": "C252_p0024_p0031.json",
+    "dist_m": 0.0,
+    "props": 423
+   },
+   {
+    "file": "C252_p0024_p0032.json",
+    "dist_m": 0.0,
+    "props": 138
+   },
+   {
+    "file": "C252_p0024_p0033.json",
+    "dist_m": 167.4,
+    "props": 338
+   },
+   {
+    "file": "C252_p0024_p0043.json",
+    "dist_m": 64.7,
+    "props": 564
+   },
+   {
+    "file": "C252_p0024_p0044.json",
+    "dist_m": 22.1,
+    "props": 350
+   },
+   {
+    "file": "C252_p0024_p0045.json",
+    "dist_m": 147.9,
+    "props": 309
+   },
+   {
+    "file": "C252_p0024_p0046.json",
+    "dist_m": 493.0,
+    "props": 2
+   },
+   {
+    "file": "C252_p0025_p0032.json",
+    "dist_m": 0.0,
+    "props": 603
+   },
+   {
+    "file": "C252_p0025_p0035.json",
+    "dist_m": 516.2,
+    "props": 134
+   },
+   {
+    "file": "C252_p0025_p0036.json",
+    "dist_m": 675.3,
+    "props": 14
+   },
+   {
+    "file": "C252_p0025_p0040.json",
+    "dist_m": 345.9,
+    "props": 31
+   },
+   {
+    "file": "C252_p0025_p0042.json",
+    "dist_m": 43.0,
+    "props": 111
+   },
+   {
+    "file": "C252_p0025_p0043.json",
+    "dist_m": 0.0,
+    "props": 477
+   },
+   {
+    "file": "C252_p0025_p0044.json",
+    "dist_m": 0.0,
+    "props": 744
+   },
+   {
+    "file": "C252_p0025_p0045.json",
+    "dist_m": 0.0,
+    "props": 384
+   },
+   {
+    "file": "C252_p0025_p0046.json",
+    "dist_m": 217.2,
+    "props": 170
+   },
+   {
+    "file": "C252_p0026_p0031.json",
+    "dist_m": 202.9,
+    "props": 136
+   },
+   {
+    "file": "C252_p0026_p0032.json",
+    "dist_m": 0.0,
+    "props": 118
+   },
+   {
+    "file": "C252_p0026_p0033.json",
+    "dist_m": 0.0,
+    "props": 467
+   },
+   {
+    "file": "C252_p0026_p0034.json",
+    "dist_m": 143.5,
+    "props": 157
+   },
+   {
+    "file": "C252_p0026_p0035.json",
+    "dist_m": 340.6,
+    "props": 149
+   },
+   {
+    "file": "C252_p0026_p0037.json",
+    "dist_m": 184.0,
+    "props": 378
+   },
+   {
+    "file": "C252_p0026_p0038.json",
+    "dist_m": 222.7,
+    "props": 12
+   },
+   {
+    "file": "C252_p0026_p0039.json",
+    "dist_m": 299.3,
+    "props": 22
+   },
+   {
+    "file": "C252_p0026_p0040.json",
+    "dist_m": 307.8,
+    "props": 54
+   },
+   {
+    "file": "C252_p0026_p0041.json",
+    "dist_m": 0.0,
+    "props": 574
+   },
+   {
+    "file": "C252_p0026_p0042.json",
+    "dist_m": 0.0,
+    "props": 429
+   },
+   {
+    "file": "C252_p0026_p0043.json",
+    "dist_m": 0.0,
+    "props": 130
+   },
+   {
+    "file": "C252_p0026_p0044.json",
+    "dist_m": 0.0,
+    "props": 281
+   },
+   {
+    "file": "C252_p0026_p0045.json",
+    "dist_m": 0.0,
+    "props": 366
+   },
+   {
+    "file": "C252_p0026_p0046.json",
+    "dist_m": 192.2,
+    "props": 27
+   },
+   {
+    "file": "C252_p0027_p0031.json",
+    "dist_m": 426.3,
+    "props": 48
+   },
+   {
+    "file": "C252_p0027_p0033.json",
+    "dist_m": 0.0,
+    "props": 577
+   },
+   {
+    "file": "C252_p0027_p0034.json",
+    "dist_m": 0.0,
+    "props": 458
+   },
+   {
+    "file": "C252_p0027_p0037.json",
+    "dist_m": 0.0,
+    "props": 363
+   },
+   {
+    "file": "C252_p0027_p0038.json",
+    "dist_m": 0.0,
+    "props": 332
+   },
+   {
+    "file": "C252_p0027_p0039.json",
+    "dist_m": 47.1,
+    "props": 391
+   },
+   {
+    "file": "C252_p0027_p0040.json",
+    "dist_m": 0.0,
+    "props": 22
+   },
+   {
+    "file": "C252_p0027_p0041.json",
+    "dist_m": 0.0,
+    "props": 241
+   },
+   {
+    "file": "C252_p0028_p0034.json",
+    "dist_m": 0.0,
+    "props": 307
+   },
+   {
+    "file": "C252_p0028_p0035.json",
+    "dist_m": 0.0,
+    "props": 230
+   },
+   {
+    "file": "C252_p0028_p0036.json",
+    "dist_m": 0.0,
+    "props": 142
+   },
+   {
+    "file": "C252_p0028_p0037.json",
+    "dist_m": 0.0,
+    "props": 478
+   },
+   {
+    "file": "C252_p0028_p0038.json",
+    "dist_m": 0.0,
+    "props": 265
+   },
+   {
+    "file": "C252_p0028_p0039.json",
+    "dist_m": 0.0,
+    "props": 460
+   },
+   {
+    "file": "C252_p0028_p0040.json",
+    "dist_m": 0.0,
+    "props": 408
+   },
+   {
+    "file": "C252_p0028_p0041.json",
+    "dist_m": 42.6,
+    "props": 163
+   },
+   {
+    "file": "C252_p0028_p0042.json",
+    "dist_m": 306.7,
+    "props": 41
+   },
+   {
+    "file": "C252_p0029_p0035.json",
+    "dist_m": 0.0,
+    "props": 508
+   },
+   {
+    "file": "C252_p0029_p0036.json",
+    "dist_m": 0.0,
+    "props": 413
+   },
+   {
+    "file": "C252_p0030_p0035.json",
+    "dist_m": 92.9,
+    "props": 82
+   }
+  ],
+  "buildings": [
+   {
+    "file": "BLD256_m001_m001.json",
+    "dist_m": 29.3,
+    "buildings": 18
+   },
+   {
+    "file": "BLD256_m001_m002.json",
+    "dist_m": 266.1,
+    "buildings": 44
+   },
+   {
+    "file": "BLD256_m001_m003.json",
+    "dist_m": 511.7,
+    "buildings": 19
+   },
+   {
+    "file": "BLD256_m001_m004.json",
+    "dist_m": 935.6,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_m001_p000.json",
+    "dist_m": 0.0,
+    "buildings": 32
+   },
+   {
+    "file": "BLD256_m001_p001.json",
+    "dist_m": 0.0,
+    "buildings": 34
+   },
+   {
+    "file": "BLD256_m001_p002.json",
+    "dist_m": 0.0,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_m001_p003.json",
+    "dist_m": 91.1,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_m001_p004.json",
+    "dist_m": 215.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_m001_p005.json",
+    "dist_m": 24.5,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_m001_p006.json",
+    "dist_m": 0.0,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_m001_p007.json",
+    "dist_m": 0.0,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_m001_p008.json",
+    "dist_m": 80.5,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_m001_p009.json",
+    "dist_m": 198.8,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_m001_p010.json",
+    "dist_m": 251.8,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_m001_p011.json",
+    "dist_m": 62.9,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_m001_p012.json",
+    "dist_m": 0.0,
+    "buildings": 16
+   },
+   {
+    "file": "BLD256_m001_p013.json",
+    "dist_m": 0.0,
+    "buildings": 14
+   },
+   {
+    "file": "BLD256_m001_p014.json",
+    "dist_m": 173.3,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_m001_p015.json",
+    "dist_m": 409.9,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_m001_p016.json",
+    "dist_m": 565.2,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_m002_m001.json",
+    "dist_m": 209.6,
+    "buildings": 13
+   },
+   {
+    "file": "BLD256_m002_m002.json",
+    "dist_m": 363.3,
+    "buildings": 41
+   },
+   {
+    "file": "BLD256_m002_m003.json",
+    "dist_m": 571.8,
+    "buildings": 28
+   },
+   {
+    "file": "BLD256_m002_m004.json",
+    "dist_m": 989.7,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_m002_p000.json",
+    "dist_m": 192.0,
+    "buildings": 38
+   },
+   {
+    "file": "BLD256_m002_p001.json",
+    "dist_m": 228.2,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_m002_p002.json",
+    "dist_m": 144.5,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_m002_p003.json",
+    "dist_m": 168.1,
+    "buildings": 69
+   },
+   {
+    "file": "BLD256_m002_p004.json",
+    "dist_m": 410.0,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_m002_p005.json",
+    "dist_m": 373.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_m002_p006.json",
+    "dist_m": 99.0,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_m002_p007.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_m002_p008.json",
+    "dist_m": 0.0,
+    "buildings": 17
+   },
+   {
+    "file": "BLD256_m002_p009.json",
+    "dist_m": 0.0,
+    "buildings": 14
+   },
+   {
+    "file": "BLD256_m002_p010.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_m002_p011.json",
+    "dist_m": 0.0,
+    "buildings": 16
+   },
+   {
+    "file": "BLD256_m002_p012.json",
+    "dist_m": 0.0,
+    "buildings": 16
+   },
+   {
+    "file": "BLD256_m002_p013.json",
+    "dist_m": 155.5,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_m002_p014.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_m002_p015.json",
+    "dist_m": 539.2,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_m003_m002.json",
+    "dist_m": 600.7,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_m003_m003.json",
+    "dist_m": 759.9,
+    "buildings": 17
+   },
+   {
+    "file": "BLD256_m003_p002.json",
+    "dist_m": 371.4,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_m003_p003.json",
+    "dist_m": 385.6,
+    "buildings": 73
+   },
+   {
+    "file": "BLD256_m003_p004.json",
+    "dist_m": 671.7,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_m003_p005.json",
+    "dist_m": 645.5,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_m003_p006.json",
+    "dist_m": 352.3,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_m003_p007.json",
+    "dist_m": 196.1,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_m003_p008.json",
+    "dist_m": 60.6,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_m003_p009.json",
+    "dist_m": 0.0,
+    "buildings": 13
+   },
+   {
+    "file": "BLD256_m003_p010.json",
+    "dist_m": 0.0,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_m003_p011.json",
+    "dist_m": 0.0,
+    "buildings": 13
+   },
+   {
+    "file": "BLD256_m003_p012.json",
+    "dist_m": 0.0,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_m003_p013.json",
+    "dist_m": 325.1,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_m003_p014.json",
+    "dist_m": 575.1,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_m004_m001.json",
+    "dist_m": 809.6,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_m004_m002.json",
+    "dist_m": 791.0,
+    "buildings": 24
+   },
+   {
+    "file": "BLD256_m004_m003.json",
+    "dist_m": 932.4,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_m004_p000.json",
+    "dist_m": 771.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_m004_p002.json",
+    "dist_m": 795.4,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_m004_p005.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_m004_p006.json",
+    "dist_m": 573.4,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_m004_p007.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_m004_p008.json",
+    "dist_m": 295.6,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_m004_p009.json",
+    "dist_m": 118.0,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_m004_p010.json",
+    "dist_m": 52.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_m004_p011.json",
+    "dist_m": 194.3,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_m004_p012.json",
+    "dist_m": 327.1,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_m004_p013.json",
+    "dist_m": 648.5,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_m005_p007.json",
+    "dist_m": 609.2,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_m005_p008.json",
+    "dist_m": 630.5,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_m005_p009.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_m005_p013.json",
+    "dist_m": 669.3,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_m006_p008.json",
+    "dist_m": 680.8,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p000_m001.json",
+    "dist_m": 43.8,
+    "buildings": 40
+   },
+   {
+    "file": "BLD256_p000_m002.json",
+    "dist_m": 254.9,
+    "buildings": 58
+   },
+   {
+    "file": "BLD256_p000_m003.json",
+    "dist_m": 530.6,
+    "buildings": 14
+   },
+   {
+    "file": "BLD256_p000_m004.json",
+    "dist_m": 852.1,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p000_p000.json",
+    "dist_m": 0.0,
+    "buildings": 42
+   },
+   {
+    "file": "BLD256_p000_p001.json",
+    "dist_m": 0.0,
+    "buildings": 22
+   },
+   {
+    "file": "BLD256_p000_p002.json",
+    "dist_m": 0.0,
+    "buildings": 40
+   },
+   {
+    "file": "BLD256_p000_p003.json",
+    "dist_m": 0.0,
+    "buildings": 27
+   },
+   {
+    "file": "BLD256_p000_p004.json",
+    "dist_m": 75.6,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p000_p005.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p000_p006.json",
+    "dist_m": 25.5,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p000_p007.json",
+    "dist_m": 196.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p000_p008.json",
+    "dist_m": 297.7,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p000_p009.json",
+    "dist_m": 522.6,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p000_p010.json",
+    "dist_m": 551.1,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p000_p011.json",
+    "dist_m": 291.6,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p000_p012.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p000_p013.json",
+    "dist_m": 0.0,
+    "buildings": 14
+   },
+   {
+    "file": "BLD256_p000_p014.json",
+    "dist_m": 0.0,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p000_p015.json",
+    "dist_m": 195.3,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p000_p016.json",
+    "dist_m": 410.0,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p000_p017.json",
+    "dist_m": 659.7,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p001_m001.json",
+    "dist_m": 132.4,
+    "buildings": 34
+   },
+   {
+    "file": "BLD256_p001_m002.json",
+    "dist_m": 331.0,
+    "buildings": 17
+   },
+   {
+    "file": "BLD256_p001_m003.json",
+    "dist_m": 553.9,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p001_p000.json",
+    "dist_m": 0.0,
+    "buildings": 23
+   },
+   {
+    "file": "BLD256_p001_p001.json",
+    "dist_m": 0.0,
+    "buildings": 45
+   },
+   {
+    "file": "BLD256_p001_p002.json",
+    "dist_m": 134.5,
+    "buildings": 53
+   },
+   {
+    "file": "BLD256_p001_p003.json",
+    "dist_m": 0.0,
+    "buildings": 50
+   },
+   {
+    "file": "BLD256_p001_p004.json",
+    "dist_m": 0.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p001_p005.json",
+    "dist_m": 6.2,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p001_p006.json",
+    "dist_m": 198.2,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p001_p007.json",
+    "dist_m": 366.1,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p001_p008.json",
+    "dist_m": 575.7,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p001_p009.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p001_p010.json",
+    "dist_m": 634.7,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p001_p011.json",
+    "dist_m": 393.9,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p001_p012.json",
+    "dist_m": 393.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p001_p013.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p001_p014.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p001_p015.json",
+    "dist_m": 47.3,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p001_p016.json",
+    "dist_m": 374.8,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p001_p017.json",
+    "dist_m": 614.1,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p002_m001.json",
+    "dist_m": 313.7,
+    "buildings": 19
+   },
+   {
+    "file": "BLD256_p002_m002.json",
+    "dist_m": 514.5,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p002_p000.json",
+    "dist_m": 53.2,
+    "buildings": 48
+   },
+   {
+    "file": "BLD256_p002_p001.json",
+    "dist_m": 0.0,
+    "buildings": 43
+   },
+   {
+    "file": "BLD256_p002_p002.json",
+    "dist_m": 0.0,
+    "buildings": 53
+   },
+   {
+    "file": "BLD256_p002_p003.json",
+    "dist_m": 65.6,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p002_p004.json",
+    "dist_m": 0.0,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p002_p005.json",
+    "dist_m": 175.8,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p002_p006.json",
+    "dist_m": 389.2,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p002_p007.json",
+    "dist_m": 628.2,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p002_p012.json",
+    "dist_m": 392.2,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p002_p013.json",
+    "dist_m": 202.6,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p002_p014.json",
+    "dist_m": 0.0,
+    "buildings": 13
+   },
+   {
+    "file": "BLD256_p002_p015.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p002_p016.json",
+    "dist_m": 178.0,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p002_p018.json",
+    "dist_m": 620.2,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p003_m001.json",
+    "dist_m": 410.3,
+    "buildings": 28
+   },
+   {
+    "file": "BLD256_p003_p000.json",
+    "dist_m": 195.6,
+    "buildings": 47
+   },
+   {
+    "file": "BLD256_p003_p001.json",
+    "dist_m": 0.0,
+    "buildings": 49
+   },
+   {
+    "file": "BLD256_p003_p002.json",
+    "dist_m": 0.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p003_p003.json",
+    "dist_m": 154.9,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p003_p004.json",
+    "dist_m": 333.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p003_p005.json",
+    "dist_m": 341.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p003_p006.json",
+    "dist_m": 534.7,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p003_p012.json",
+    "dist_m": 626.3,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p003_p013.json",
+    "dist_m": 348.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p003_p014.json",
+    "dist_m": 95.7,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p003_p015.json",
+    "dist_m": 0.0,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_p003_p016.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p003_p017.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p003_p018.json",
+    "dist_m": 410.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p003_p019.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p004_p001.json",
+    "dist_m": 389.1,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p004_p002.json",
+    "dist_m": 215.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p004_p003.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p004_p004.json",
+    "dist_m": 391.0,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p004_p005.json",
+    "dist_m": 652.8,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p004_p012.json",
+    "dist_m": 674.2,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p004_p013.json",
+    "dist_m": 672.9,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p004_p014.json",
+    "dist_m": 323.5,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p004_p015.json",
+    "dist_m": 76.3,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p004_p016.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p004_p017.json",
+    "dist_m": 30.3,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p004_p018.json",
+    "dist_m": 316.9,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p004_p019.json",
+    "dist_m": 649.7,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p004_p020.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p005_p002.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p005_p004.json",
+    "dist_m": 627.1,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p005_p013.json",
+    "dist_m": 633.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p005_p014.json",
+    "dist_m": 395.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p005_p015.json",
+    "dist_m": 201.8,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p005_p016.json",
+    "dist_m": 0.0,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p005_p017.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p005_p018.json",
+    "dist_m": 63.5,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p005_p019.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p005_p020.json",
+    "dist_m": 585.2,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p005_p021.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p006_p014.json",
+    "dist_m": 602.5,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p006_p015.json",
+    "dist_m": 334.4,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p006_p016.json",
+    "dist_m": 176.3,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p006_p017.json",
+    "dist_m": 0.0,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p006_p018.json",
+    "dist_m": 0.0,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_p006_p019.json",
+    "dist_m": 133.6,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p006_p021.json",
+    "dist_m": 607.7,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p007_p015.json",
+    "dist_m": 567.9,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p007_p016.json",
+    "dist_m": 373.1,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p007_p017.json",
+    "dist_m": 101.3,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p007_p018.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p007_p019.json",
+    "dist_m": 0.0,
+    "buildings": 13
+   },
+   {
+    "file": "BLD256_p007_p020.json",
+    "dist_m": 175.3,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p007_p021.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p007_p022.json",
+    "dist_m": 649.8,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p008_p016.json",
+    "dist_m": 582.8,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p008_p017.json",
+    "dist_m": 292.1,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p008_p018.json",
+    "dist_m": 56.6,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p008_p019.json",
+    "dist_m": 0.0,
+    "buildings": 14
+   },
+   {
+    "file": "BLD256_p008_p020.json",
+    "dist_m": 17.0,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p008_p021.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p008_p023.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p009_p017.json",
+    "dist_m": 658.2,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p009_p018.json",
+    "dist_m": 200.6,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p009_p019.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p009_p020.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p009_p021.json",
+    "dist_m": 112.3,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p009_p022.json",
+    "dist_m": 326.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p009_p023.json",
+    "dist_m": 586.2,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p010_p017.json",
+    "dist_m": 564.1,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p010_p018.json",
+    "dist_m": 376.8,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p010_p019.json",
+    "dist_m": 140.6,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p010_p020.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p010_p021.json",
+    "dist_m": 0.0,
+    "buildings": 14
+   },
+   {
+    "file": "BLD256_p010_p022.json",
+    "dist_m": 113.2,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p010_p023.json",
+    "dist_m": 374.8,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p010_p024.json",
+    "dist_m": 546.5,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p011_p018.json",
+    "dist_m": 552.8,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p011_p019.json",
+    "dist_m": 293.9,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p011_p020.json",
+    "dist_m": 0.0,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p011_p021.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p011_p022.json",
+    "dist_m": 0.0,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p011_p023.json",
+    "dist_m": 215.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p011_p024.json",
+    "dist_m": 389.6,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p011_p025.json",
+    "dist_m": 600.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p012_p019.json",
+    "dist_m": 610.2,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p012_p020.json",
+    "dist_m": 241.6,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p012_p021.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p012_p022.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p012_p023.json",
+    "dist_m": 0.0,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p012_p024.json",
+    "dist_m": 172.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p012_p026.json",
+    "dist_m": 655.5,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p013_p019.json",
+    "dist_m": 648.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p013_p020.json",
+    "dist_m": 667.6,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p013_p021.json",
+    "dist_m": 192.7,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p013_p022.json",
+    "dist_m": 0.0,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p013_p023.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p013_p024.json",
+    "dist_m": 28.0,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p013_p025.json",
+    "dist_m": 374.3,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p013_p026.json",
+    "dist_m": 597.5,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p013_p027.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p014_p020.json",
+    "dist_m": 605.1,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p014_p021.json",
+    "dist_m": 546.7,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p014_p022.json",
+    "dist_m": 346.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p014_p023.json",
+    "dist_m": 9.1,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p014_p024.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p014_p025.json",
+    "dist_m": 160.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p014_p026.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p014_p027.json",
+    "dist_m": 582.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p015_p021.json",
+    "dist_m": 566.8,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p015_p022.json",
+    "dist_m": 311.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p015_p023.json",
+    "dist_m": 108.2,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p015_p024.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p015_p025.json",
+    "dist_m": 0.0,
+    "buildings": 13
+   },
+   {
+    "file": "BLD256_p015_p026.json",
+    "dist_m": 389.8,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p015_p027.json",
+    "dist_m": 410.0,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p015_p028.json",
+    "dist_m": 631.0,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p016_p023.json",
+    "dist_m": 390.4,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p016_p024.json",
+    "dist_m": 44.1,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p016_p025.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p016_p026.json",
+    "dist_m": 30.6,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p016_p027.json",
+    "dist_m": 290.4,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p016_p028.json",
+    "dist_m": 637.3,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p016_p029.json",
+    "dist_m": 673.4,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p017_p022.json",
+    "dist_m": 660.7,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p017_p023.json",
+    "dist_m": 617.4,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p017_p024.json",
+    "dist_m": 275.7,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p017_p025.json",
+    "dist_m": 19.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p017_p026.json",
+    "dist_m": 0.0,
+    "buildings": 16
+   },
+   {
+    "file": "BLD256_p017_p027.json",
+    "dist_m": 97.4,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p017_p028.json",
+    "dist_m": 358.4,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p017_p029.json",
+    "dist_m": 634.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p017_p030.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p018_p023.json",
+    "dist_m": 677.5,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p018_p024.json",
+    "dist_m": 356.7,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p018_p025.json",
+    "dist_m": 175.7,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p018_p026.json",
+    "dist_m": 0.0,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p018_p027.json",
+    "dist_m": 0.0,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p018_p028.json",
+    "dist_m": 112.2,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p018_p029.json",
+    "dist_m": 369.8,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p018_p030.json",
+    "dist_m": 629.6,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p019_p024.json",
+    "dist_m": 552.6,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p019_p025.json",
+    "dist_m": 302.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p019_p026.json",
+    "dist_m": 165.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p019_p027.json",
+    "dist_m": 17.5,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p019_p028.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p019_p029.json",
+    "dist_m": 174.6,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p019_p030.json",
+    "dist_m": 389.9,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p019_p031.json",
+    "dist_m": 609.6,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p020_p024.json",
+    "dist_m": 646.3,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p020_p025.json",
+    "dist_m": 647.6,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p020_p026.json",
+    "dist_m": 274.4,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p020_p027.json",
+    "dist_m": 0.0,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p020_p028.json",
+    "dist_m": 0.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p020_p029.json",
+    "dist_m": 0.0,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p020_p031.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p021_p025.json",
+    "dist_m": 608.7,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p021_p026.json",
+    "dist_m": 611.9,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p021_p027.json",
+    "dist_m": 197.6,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p021_p028.json",
+    "dist_m": 0.0,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p021_p029.json",
+    "dist_m": 0.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p021_p030.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p021_p031.json",
+    "dist_m": 291.1,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p021_p032.json",
+    "dist_m": 609.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p021_p033.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p021_p041.json",
+    "dist_m": 911.2,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p021_p042.json",
+    "dist_m": 831.2,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p021_p043.json",
+    "dist_m": 804.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p021_p044.json",
+    "dist_m": 994.3,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p021_p045.json",
+    "dist_m": 777.0,
+    "buildings": 19
+   },
+   {
+    "file": "BLD256_p021_p046.json",
+    "dist_m": 939.5,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p022_p026.json",
+    "dist_m": 592.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p022_p027.json",
+    "dist_m": 393.6,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p022_p028.json",
+    "dist_m": 0.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p022_p029.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p022_p030.json",
+    "dist_m": 0.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p022_p031.json",
+    "dist_m": 0.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p022_p032.json",
+    "dist_m": 349.4,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p022_p033.json",
+    "dist_m": 548.6,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p022_p040.json",
+    "dist_m": 848.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p022_p041.json",
+    "dist_m": 668.1,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p022_p044.json",
+    "dist_m": 464.8,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_p022_p045.json",
+    "dist_m": 761.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p022_p046.json",
+    "dist_m": 763.9,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p022_p047.json",
+    "dist_m": 960.5,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p023_p027.json",
+    "dist_m": 654.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p023_p028.json",
+    "dist_m": 375.5,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p023_p029.json",
+    "dist_m": 104.0,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p023_p030.json",
+    "dist_m": 0.0,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p023_p031.json",
+    "dist_m": 0.0,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p023_p032.json",
+    "dist_m": 174.6,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p023_p033.json",
+    "dist_m": 410.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p023_p034.json",
+    "dist_m": 629.6,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p023_p040.json",
+    "dist_m": 594.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p023_p041.json",
+    "dist_m": 634.2,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p023_p043.json",
+    "dist_m": 197.9,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p023_p044.json",
+    "dist_m": 355.4,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p023_p045.json",
+    "dist_m": 411.1,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p023_p046.json",
+    "dist_m": 610.0,
+    "buildings": 17
+   },
+   {
+    "file": "BLD256_p023_p047.json",
+    "dist_m": 828.3,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p024_p028.json",
+    "dist_m": 572.1,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p024_p029.json",
+    "dist_m": 294.5,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p024_p030.json",
+    "dist_m": 0.0,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p024_p031.json",
+    "dist_m": 0.0,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p024_p032.json",
+    "dist_m": 0.0,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p024_p033.json",
+    "dist_m": 289.1,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p024_p034.json",
+    "dist_m": 669.8,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p024_p035.json",
+    "dist_m": 669.8,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p024_p039.json",
+    "dist_m": 610.2,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p024_p040.json",
+    "dist_m": 690.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p024_p042.json",
+    "dist_m": 97.8,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p024_p043.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p024_p044.json",
+    "dist_m": 48.6,
+    "buildings": 21
+   },
+   {
+    "file": "BLD256_p024_p045.json",
+    "dist_m": 254.9,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p024_p046.json",
+    "dist_m": 538.9,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p024_p048.json",
+    "dist_m": 941.0,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p025_p029.json",
+    "dist_m": 674.9,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p025_p030.json",
+    "dist_m": 274.3,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p025_p031.json",
+    "dist_m": 41.4,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p025_p032.json",
+    "dist_m": 0.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p025_p033.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p025_p034.json",
+    "dist_m": 276.3,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p025_p035.json",
+    "dist_m": 532.7,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p025_p036.json",
+    "dist_m": 486.1,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p025_p038.json",
+    "dist_m": 560.1,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p025_p039.json",
+    "dist_m": 421.3,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p025_p041.json",
+    "dist_m": 0.0,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p025_p042.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p025_p043.json",
+    "dist_m": 0.0,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_p025_p044.json",
+    "dist_m": 0.0,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_p025_p045.json",
+    "dist_m": 114.0,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p025_p048.json",
+    "dist_m": 935.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p026_p029.json",
+    "dist_m": 673.6,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p026_p031.json",
+    "dist_m": 136.9,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p026_p032.json",
+    "dist_m": 0.0,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p026_p033.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p026_p034.json",
+    "dist_m": 164.7,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p026_p035.json",
+    "dist_m": 309.3,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p026_p036.json",
+    "dist_m": 184.8,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p026_p037.json",
+    "dist_m": 139.1,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p026_p038.json",
+    "dist_m": 118.0,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p026_p039.json",
+    "dist_m": 195.7,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p026_p040.json",
+    "dist_m": 13.7,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p026_p041.json",
+    "dist_m": 0.0,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p026_p042.json",
+    "dist_m": 35.1,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p026_p043.json",
+    "dist_m": 67.9,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p026_p044.json",
+    "dist_m": 0.0,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p026_p046.json",
+    "dist_m": 365.4,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p026_p047.json",
+    "dist_m": 793.4,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p026_p048.json",
+    "dist_m": 871.1,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p027_p030.json",
+    "dist_m": 551.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p027_p031.json",
+    "dist_m": 310.6,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p027_p032.json",
+    "dist_m": 98.9,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p027_p033.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p027_p034.json",
+    "dist_m": 0.0,
+    "buildings": 16
+   },
+   {
+    "file": "BLD256_p027_p035.json",
+    "dist_m": 143.2,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p027_p036.json",
+    "dist_m": 0.0,
+    "buildings": 16
+   },
+   {
+    "file": "BLD256_p027_p037.json",
+    "dist_m": 0.0,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p027_p038.json",
+    "dist_m": 0.0,
+    "buildings": 11
+   },
+   {
+    "file": "BLD256_p027_p039.json",
+    "dist_m": 0.0,
+    "buildings": 15
+   },
+   {
+    "file": "BLD256_p027_p040.json",
+    "dist_m": 0.0,
+    "buildings": 17
+   },
+   {
+    "file": "BLD256_p027_p041.json",
+    "dist_m": 59.9,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p027_p042.json",
+    "dist_m": 215.0,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p027_p043.json",
+    "dist_m": 286.2,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p027_p048.json",
+    "dist_m": 893.6,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p028_p030.json",
+    "dist_m": 670.8,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p028_p031.json",
+    "dist_m": 629.8,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p028_p032.json",
+    "dist_m": 380.4,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p028_p033.json",
+    "dist_m": 68.6,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p028_p034.json",
+    "dist_m": 0.0,
+    "buildings": 14
+   },
+   {
+    "file": "BLD256_p028_p035.json",
+    "dist_m": 0.0,
+    "buildings": 17
+   },
+   {
+    "file": "BLD256_p028_p036.json",
+    "dist_m": 0.0,
+    "buildings": 14
+   },
+   {
+    "file": "BLD256_p028_p037.json",
+    "dist_m": 0.0,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p028_p038.json",
+    "dist_m": 37.1,
+    "buildings": 12
+   },
+   {
+    "file": "BLD256_p028_p039.json",
+    "dist_m": 41.7,
+    "buildings": 10
+   },
+   {
+    "file": "BLD256_p028_p041.json",
+    "dist_m": 215.0,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p028_p042.json",
+    "dist_m": 576.4,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p028_p043.json",
+    "dist_m": 547.1,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p029_p031.json",
+    "dist_m": 635.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p029_p032.json",
+    "dist_m": 617.6,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p029_p033.json",
+    "dist_m": 296.2,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p029_p034.json",
+    "dist_m": 43.9,
+    "buildings": 9
+   },
+   {
+    "file": "BLD256_p029_p035.json",
+    "dist_m": 0.0,
+    "buildings": 7
+   },
+   {
+    "file": "BLD256_p029_p036.json",
+    "dist_m": 0.0,
+    "buildings": 8
+   },
+   {
+    "file": "BLD256_p029_p037.json",
+    "dist_m": 322.5,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p029_p038.json",
+    "dist_m": 391.5,
+    "buildings": 6
+   },
+   {
+    "file": "BLD256_p029_p039.json",
+    "dist_m": 368.7,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p029_p042.json",
+    "dist_m": 643.7,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p030_p032.json",
+    "dist_m": 617.6,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p030_p033.json",
+    "dist_m": 398.4,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p030_p034.json",
+    "dist_m": 397.9,
+    "buildings": 1
+   },
+   {
+    "file": "BLD256_p030_p036.json",
+    "dist_m": 356.9,
+    "buildings": 2
+   },
+   {
+    "file": "BLD256_p030_p037.json",
+    "dist_m": 444.3,
+    "buildings": 4
+   },
+   {
+    "file": "BLD256_p030_p038.json",
+    "dist_m": 560.5,
+    "buildings": 5
+   },
+   {
+    "file": "BLD256_p030_p039.json",
+    "dist_m": 653.3,
+    "buildings": 3
+   },
+   {
+    "file": "BLD256_p031_p037.json",
+    "dist_m": 678.7,
+    "buildings": 1
+   }
+  ]
+ },
+ "start": {
+  "enu_m": [
+   -12.09,
+   3.41
+  ],
+  "z_m": -0.234,
+  "heading_enu_deg": 90.88
+ },
+ "goal": {
+  "enu_m": [
+   6676.73,
+   11285.26
+  ],
+  "z_m": 60.69
+ },
+ "arrival_pad": {
+  "center_enu_m": [
+   6676.73,
+   11285.26
+  ],
+  "z_m": 60.69,
+  "size_m": [
+   30.0,
+   20.0
+  ],
+  "heading_enu_deg": -49.95,
+  "note": "collision-enabled arrival/stopping pad at the route goal, seated on road Z"
+ },
+ "junction_patches": [],
+ "reverse_start": {
+  "enu_m": [
+   6676.73,
+   11285.26
+  ],
+  "z_m": 60.69,
+  "heading_enu_deg": 130.05
+ },
+ "reverse_arrival_pad": {
+  "center_enu_m": [
+   -12.09,
+   3.4
+  ],
+  "z_m": -0.234,
+  "size_m": [
+   30.0,
+   20.0
+  ],
+  "heading_enu_deg": -89.12,
+  "note": "Amity 82A arrival pad for the Sukhna -> 82A trip (also the forward spawn area)"
+ },
+ "reverse_route": {
+  "length_m": 17385.1,
+  "samples": 8557,
+  "covered": 8557,
+  "fraction": 1.0,
+  "uncovered_points_first": [],
+  "start_z_m": 60.68999999999999,
+  "end_z_m": -0.23400000000000004
+ },
+ "coverage": {
+  "samples": 8858,
+  "covered": 8858,
+  "fraction": 1.0,
+  "holes": [],
+  "hole_total_m": 0,
+  "z_min_m": -2.44,
+  "z_max_m": 62.32
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "schema": "tricity-building-context-profile",
+ "id": "BLD_CHD_CONTEXT",
+ "version": "1.1.0",
+ "notes": "Exterior-only context buildings from the existing Overture/Google/Microsoft/OSM footprints (stable IDs kept). No interiors, no hand modelling. Facade detail is a grammar evaluated in the facade material from metre UVs (UV0 = perimeter metres, height metres; UV1 = building height, per-building random). Grammar assignment uses the footprint class + size; styles are plausible reconstructions of Chandigarh typologies (confidence C), not surveyed facades.",
+ "chunk_m": 64.0,
+ "base": {
+  "bury_m": 0.25,
+  "plinth_m": 0.45,
+  "why": "base sits on the M3.7 landscape (lowest ground under the footprint) so no building floats after the DSM filter"
+ },
+ "parapet": {
+  "height_m": 0.9,
+  "thickness_m": 0.2
+ },
+ "grammars": {
+  "CHD_HOUSE": {
+   "match": {
+    "class": [
+     "residential",
+     "house",
+     "detached",
+     "chandigarh_residential"
+    ],
+    "max_height_m": 11.0
+   },
+   "storey_m": 3.2,
+   "bay_m": 3.2,
+   "window_w_m": 1.3,
+   "window_h_m": 1.4,
+   "sill_m": 0.9,
+   "shop_ground_floor": false,
+   "fins": false,
+   "wall": "plaster",
+   "tints": [
+    [
+     0.93,
+     0.88,
+     0.76
+    ],
+    [
+     0.95,
+     0.94,
+     0.9
+    ],
+    [
+     0.86,
+     0.8,
+     0.66
+    ],
+    [
+     0.9,
+     0.84,
+     0.74
+    ]
+   ]
+  },
+  "CHD_APARTMENT": {
+   "match": {
+    "class": [
+     "residential",
+     "apartments",
+     "chandigarh_residential"
+    ],
+    "min_height_m": 11.0
+   },
+   "storey_m": 3.0,
+   "bay_m": 3.6,
+   "window_w_m": 1.6,
+   "window_h_m": 1.5,
+   "sill_m": 0.85,
+   "shop_ground_floor": false,
+   "fins": false,
+   "balcony_bands": true,
+   "wall": "plaster",
+   "tints": [
+    [
+     0.92,
+     0.9,
+     0.84
+    ],
+    [
+     0.84,
+     0.82,
+     0.78
+    ],
+    [
+     0.9,
+     0.85,
+     0.74
+    ]
+   ]
+  },
+  "CHD_SCO_COMMERCIAL": {
+   "match": {
+    "class": [
+     "commercial",
+     "retail",
+     "office"
+    ]
+   },
+   "storey_m": 3.6,
+   "bay_m": 4.2,
+   "window_w_m": 2.4,
+   "window_h_m": 1.8,
+   "sill_m": 0.9,
+   "shop_ground_floor": true,
+   "fins": false,
+   "wall": "brick",
+   "tints": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.92,
+     0.86,
+     0.8
+    ]
+   ]
+  },
+  "CHD_INSTITUTIONAL": {
+   "match": {
+    "class": [
+     "institutional",
+     "education",
+     "government",
+     "public",
+     "civic",
+     "hospital"
+    ]
+   },
+   "storey_m": 3.8,
+   "bay_m": 2.4,
+   "window_w_m": 1.2,
+   "window_h_m": 2.0,
+   "sill_m": 0.6,
+   "shop_ground_floor": false,
+   "fins": true,
+   "wall": "brick",
+   "tints": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.95,
+     0.92,
+     0.88
+    ]
+   ],
+   "why": "Chandigarh Capitol-era exposed brick + concrete fins (brise-soleil) typology"
+  },
+  "CHD_INDUSTRIAL": {
+   "match": {
+    "class": [
+     "industrial",
+     "warehouse"
+    ]
+   },
+   "storey_m": 4.5,
+   "bay_m": 4.0,
+   "window_w_m": 2.6,
+   "window_h_m": 1.6,
+   "sill_m": 1.2,
+   "shop_ground_floor": false,
+   "fins": false,
+   "wall": "concrete",
+   "tints": [
+    [
+     0.74,
+     0.75,
+     0.75
+    ],
+    [
+     0.66,
+     0.67,
+     0.67
+    ]
+   ],
+   "why": "Industrial Area plots near Tribune Chowk: 2-3 storey factory/office blocks; class comes from the building registry (known issue: some 'industrial' labels derive from a single address tag, see OpenWorldStreaming hand-over)"
+  },
+  "CHD_UTILITY": {
+   "match": {
+    "max_height_m": 4.0,
+    "max_area_m2": 40.0
+   },
+   "storey_m": 3.0,
+   "bay_m": 99.0,
+   "window_w_m": 0.0,
+   "window_h_m": 0.0,
+   "sill_m": 0.0,
+   "shop_ground_floor": false,
+   "fins": false,
+   "wall": "concrete",
+   "tints": [
+    [
+     0.8,
+     0.8,
+     0.78
+    ]
+   ]
+  }
+ },
+ "grammar_order": [
+  "CHD_UTILITY",
+  "CHD_INSTITUTIONAL",
+  "CHD_SCO_COMMERCIAL",
+  "CHD_INDUSTRIAL",
+  "CHD_APARTMENT",
+  "CHD_HOUSE"
+ ],
+ "fallback": "CHD_HOUSE",
+ "walls": {
+  "plaster": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_plaster_cream_v01/T_mat_plaster_cream_v01",
+  "brick": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_brick_aged_v01/T_mat_brick_aged_v01",
+  "concrete": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_render_grey_cement_v01/T_mat_render_grey_cement_v01",
+  "roof": "/Game/Tricity_UT/Shared/Exchange/material_set/mat_concrete_parapet_aged_v01/T_mat_concrete_parapet_aged_v01"
+ },
+ "boundary_walls": {
+  "enabled": true,
+  "classes": [
+   "CHD_HOUSE"
+  ],
+  "offset_m": 3.0,
+  "height_m": 1.5,
+  "thickness_m": 0.23,
+  "gate_w_m": 3.2,
+  "max_band_m": 120.0,
+  "why": "Chandigarh plotted houses sit behind ~1.5 m compound walls; plot lines are not in the data, so the wall follows the footprint OBB grown 3 m and is dropped wherever it would cross paving or another building (plausible reconstruction)"
+ },
+ "changelog": [
+  {
+   "version": "1.1.0",
+   "change": "slice review: industrial render tints greyed (cement texture read too warm)"
+  }
+ ]
+}

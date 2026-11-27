@@ -1,0 +1,430 @@
+[
+ {
+  "file": "000_openWorld_flower_01_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_01_01"
+ },
+ {
+  "file": "001_openWorld_flower_01_02.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_01_02"
+ },
+ {
+  "file": "002_openWorld_flower_02_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_02_01"
+ },
+ {
+  "file": "003_openWorld_flower_02_02.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_02_02"
+ },
+ {
+  "file": "004_openWorld_flower_03_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_03_01"
+ },
+ {
+  "file": "005_openWorld_flower_03_02.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_03_02"
+ },
+ {
+  "file": "006_openWorld_flower_04_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_04_01"
+ },
+ {
+  "file": "007_openWorld_flower_04_02.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_04_02"
+ },
+ {
+  "file": "008_openWorld_flower_05_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_05_01"
+ },
+ {
+  "file": "009_openWorld_flower_05_02.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_05_02"
+ },
+ {
+  "file": "010_openWorld_flower_06_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_06_01"
+ },
+ {
+  "file": "011_openWorld_flower_06_02.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_flower_06_02"
+ },
+ {
+  "file": "012_openWorld_grass_01_01_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_01_01"
+ },
+ {
+  "file": "013_openWorld_grass_01_02_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_02_01"
+ },
+ {
+  "file": "014_openWorld_grass_01_03_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_01_03_01"
+ },
+ {
+  "file": "015_openWorld_grass_02_01_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_01_01"
+ },
+ {
+  "file": "016_openWorld_grass_02_02_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_02_01"
+ },
+ {
+  "file": "017_openWorld_grass_02_03_01.png",
+  "mesh": "/Game/PN_OpenWorldFoliage/Meshes/openWorld_grass_02_03_01"
+ },
+ {
+  "file": "018_S_Thatching_Grass_uddmcgbia_Var12_lod1.png",
+  "mesh": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var12_lod1"
+ },
+ {
+  "file": "019_S_Thatching_Grass_uddmcgbia_Var16_lod1.png",
+  "mesh": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var16_lod1"
+ },
+ {
+  "file": "020_S_Thatching_Grass_uddmcgbia_Var1_lod1.png",
+  "mesh": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var1_lod1"
+ },
+ {
+  "file": "021_S_Thatching_Grass_uddmcgbia_Var4_lod1.png",
+  "mesh": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var4_lod1"
+ },
+ {
+  "file": "022_S_Thatching_Grass_uddmcgbia_Var8_lod1.png",
+  "mesh": "/Game/Megascans/3D_Plants/Thatching_Grass_uddmcgbia/S_Thatching_Grass_uddmcgbia_Var8_lod1"
+ },
+ {
+  "file": "023_SM_BoughGroup01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/SM_BoughGroup01"
+ },
+ {
+  "file": "024_SM_BoughGroup02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/SM_BoughGroup02"
+ },
+ {
+  "file": "025_SM_BoughGroup03.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bough/SM_BoughGroup03"
+ },
+ {
+  "file": "026_SM_tree_dead.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/BrokenTree/SM_tree_dead"
+ },
+ {
+  "file": "027_SM_bush01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Bush/SM_bush01"
+ },
+ {
+  "file": "028_SM_clover01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover01"
+ },
+ {
+  "file": "029_SM_clover02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover02"
+ },
+ {
+  "file": "030_SM_clover03.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Clover/SM_clover03"
+ },
+ {
+  "file": "031_SM_dead-tree01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree01/SM_dead-tree01"
+ },
+ {
+  "file": "032_SM_dead-tree02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree02/SM_dead-tree02"
+ },
+ {
+  "file": "033_SM_dead-tree03.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree03/SM_dead-tree03"
+ },
+ {
+  "file": "034_SM_dead-tree04.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree04/SM_dead-tree04"
+ },
+ {
+  "file": "035_SM_dead-tree05.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/DeadTrees/tree05/SM_dead-tree05"
+ },
+ {
+  "file": "036_SM_new_farn01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/Farn2/SM_new_farn01"
+ },
+ {
+  "file": "037_SM_new_farn02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/Farn2/SM_new_farn02"
+ },
+ {
+  "file": "038_SM_FarnGroup01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/SM_FarnGroup01"
+ },
+ {
+  "file": "039_SM_FarnGroup02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/SM_FarnGroup02"
+ },
+ {
+  "file": "040_SM_FarnGroup03.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Farn/SM_FarnGroup03"
+ },
+ {
+  "file": "041_SM_FlowerGroup01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_FlowerGroup01"
+ },
+ {
+  "file": "042_SM_FlowerGroup02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_FlowerGroup02"
+ },
+ {
+  "file": "043_SM_GrassGroup01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup01"
+ },
+ {
+  "file": "044_SM_GrassGroup02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup02"
+ },
+ {
+  "file": "045_SM_GrassGroup03.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_GrassGroup03"
+ },
+ {
+  "file": "046_SM_LargePlant.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_LargePlant"
+ },
+ {
+  "file": "047_SM_PlantGroup01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_PlantGroup01"
+ },
+ {
+  "file": "048_SM_WeathGroup01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_WeathGroup01"
+ },
+ {
+  "file": "049_SM_WeathGroup02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Grass/SM_WeathGroup02"
+ },
+ {
+  "file": "050_SM_grass_bush01_lod00.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush01_lod00"
+ },
+ {
+  "file": "051_SM_grass_bush02_lod00.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush02_lod00"
+ },
+ {
+  "file": "052_SM_grass_bush03_lod00.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush03_lod00"
+ },
+ {
+  "file": "053_SM_grass_bush04_lod00.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GrassBush/SM_grass_bush04_lod00"
+ },
+ {
+  "file": "054_SM_green-tree01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree01/SM_green-tree01"
+ },
+ {
+  "file": "055_SM_green-tree02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree02/SM_green-tree02"
+ },
+ {
+  "file": "056_SM_dead-tree03.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree03/SM_dead-tree03"
+ },
+ {
+  "file": "057_SM_dead-tree04.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree04/SM_dead-tree04"
+ },
+ {
+  "file": "058_SM_dead-tree05.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/GreenTrees/tree05/SM_dead-tree05"
+ },
+ {
+  "file": "059_SM_NettleGroup01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/SM_NettleGroup01"
+ },
+ {
+  "file": "060_SM_NettleGroup02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Nettel/SM_NettleGroup02"
+ },
+ {
+  "file": "061_SM_pine-small01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small01/SM_pine-small01"
+ },
+ {
+  "file": "062_SM_pine-small02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small02/SM_pine-small02"
+ },
+ {
+  "file": "063_SM_pine-small03.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine-small03/SM_pine-small03"
+ },
+ {
+  "file": "064_SM_pine01.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine01/SM_pine01"
+ },
+ {
+  "file": "065_SM_pine02.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine02/SM_pine02"
+ },
+ {
+  "file": "066_SM_pine03.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine03/SM_pine03"
+ },
+ {
+  "file": "067_SM_pine04.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine04/SM_pine04"
+ },
+ {
+  "file": "068_SM_pine05.png",
+  "mesh": "/Game/STF/Pack03-LandscapePro/Environment/Foliage/Pines/pine05/SM_pine05"
+ },
+ {
+  "file": "069_SM_Foliage_treesflatcluster_01.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_Foliage_treesflatcluster_01"
+ },
+ {
+  "file": "070_SM_Foliage_treesflatcluster_02.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_Foliage_treesflatcluster_02"
+ },
+ {
+  "file": "071_SM_Grass_LargeClump.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_Grass_LargeClump"
+ },
+ {
+  "file": "072_SM_Grass_smallClump.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_Grass_smallClump"
+ },
+ {
+  "file": "073_SM_GrassClump_02.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_GrassClump_02"
+ },
+ {
+  "file": "074_SM_GrassTuft.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_GrassTuft"
+ },
+ {
+  "file": "075_SM_Ivy_Clump.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_Ivy_Clump"
+ },
+ {
+  "file": "076_SM_Ivy_Planter_01.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_Ivy_Planter_01"
+ },
+ {
+  "file": "077_SM_IvyWall_01.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_IvyWall_01"
+ },
+ {
+  "file": "078_SM_Oaktree.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_Oaktree"
+ },
+ {
+  "file": "079_SM_OaktreeCanopy.png",
+  "mesh": "/Game/EnvironmentPack1/Meshes/Props/SM_OaktreeCanopy"
+ },
+ {
+  "file": "080_SM_Grass_01.png",
+  "mesh": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Grass_01"
+ },
+ {
+  "file": "081_SM_Weeds_01.png",
+  "mesh": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_01"
+ },
+ {
+  "file": "082_SM_Weeds_02.png",
+  "mesh": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_02"
+ },
+ {
+  "file": "083_SM_Weeds_03.png",
+  "mesh": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_03"
+ },
+ {
+  "file": "084_SM_Weeds_04.png",
+  "mesh": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_04"
+ },
+ {
+  "file": "085_SM_Weeds_05.png",
+  "mesh": "/Game/AutomotiveBridgeScene/Meshes/Foliage/SM_Weeds_05"
+ },
+ {
+  "file": "086_SM_Realism_MedianHedge_A.png",
+  "mesh": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_MedianHedge_A"
+ },
+ {
+  "file": "087_SM_Realism_MedianHedge_B.png",
+  "mesh": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_MedianHedge_B"
+ },
+ {
+  "file": "088_SM_Realism_Palm_01.png",
+  "mesh": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_Palm_01"
+ },
+ {
+  "file": "089_SM_Realism_Palm_02.png",
+  "mesh": "/Game/Tricity_UT/Simulation/SukhnaLakeRealismAssets/Foliage/SM_Realism_Palm_02"
+ },
+ {
+  "file": "090_SM_EuropeanBeech_Field_01.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Field_01"
+ },
+ {
+  "file": "091_SM_EuropeanBeech_Forest_01.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_01"
+ },
+ {
+  "file": "092_SM_EuropeanBeech_Forest_02.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_02"
+ },
+ {
+  "file": "093_SM_EuropeanBeech_Forest_03.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_03"
+ },
+ {
+  "file": "094_SM_EuropeanBeech_Forest_04.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_04"
+ },
+ {
+  "file": "095_SM_EuropeanBeech_Forest_05.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_05"
+ },
+ {
+  "file": "096_SM_EuropeanBeech_Forest_06.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_06"
+ },
+ {
+  "file": "097_SM_EuropeanBeech_Forest_07.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_07"
+ },
+ {
+  "file": "098_SM_EuropeanBeech_Forest_08.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Forest_08"
+ },
+ {
+  "file": "099_SM_EuropeanBeech_Sapling_01.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Sapling_01"
+ },
+ {
+  "file": "100_SM_EuropeanBeech_Sapling_02.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Sapling_02"
+ },
+ {
+  "file": "101_SM_EuropeanBeech_Sapling_03.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Sapling_03"
+ },
+ {
+  "file": "102_SM_EuropeanBeech_Sapling_04.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Sapling_04"
+ },
+ {
+  "file": "103_SM_EuropeanBeech_Seedling_01.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Seedling_01"
+ },
+ {
+  "file": "104_SM_EuropeanBeech_Seedling_02.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Seedling_02"
+ },
+ {
+  "file": "105_SM_EuropeanBeech_Seedling_03.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Seedling_03"
+ },
+ {
+  "file": "106_SM_EuropeanBeech_Seedling_04.png",
+  "mesh": "/Game/EuropeanBeech/Geometry/SimpleWind/SM_EuropeanBeech_Seedling_04"
+ }
+]

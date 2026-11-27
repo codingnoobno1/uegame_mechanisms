@@ -1,0 +1,274 @@
+{
+  "schema": "tricity-regions-v1",
+  "notes": "Single source of truth for the Tricity hierarchy (Tricity -> City -> Sector/Spot -> Tile -> Actor). Add a sector or spot here and re-run create_content_folders.py / extract_map.py; no C++ changes needed.",
+  "world_origin": {
+    "label": "Amity University Punjab (official site coordinate, Block D, Sector 82A)",
+    "lat": 30.641744,
+    "lon": 76.738906,
+    "elevation_m": 0.0,
+    "source": "https://www.amity.edu/mohali/pdf/compliance-report.pdf (30 38'30.28\"N, 76 44'20.06\"E)"
+  },
+  "projection": {
+    "crs": "EPSG:32643",
+    "name": "WGS 84 / UTM zone 43N",
+    "unreal_axes": "X = East, Y = South (left-handed, matches Cesium ESU), Z = Up; 1 m = 100 uu"
+  },
+  "driving_side": "left",
+  "content_root": "/Game/Tricity_UT",
+  "folder_templates": {
+    "sector": [
+      "Buildings",
+      "Residential",
+      "Commercial",
+      "Roads",
+      "Footpaths",
+      "Vegetation",
+      "WaterBodies",
+      "PublicInfrastructure",
+      "Interiors",
+      "Gameplay",
+      "GeneratedAssets",
+      "Landmarks"
+    ],
+    "spot": [
+      "Buildings",
+      "Roads",
+      "Footpaths",
+      "Vegetation",
+      "WaterBodies",
+      "PublicInfrastructure",
+      "Interiors",
+      "Gameplay",
+      "GeneratedAssets",
+      "Landmarks"
+    ],
+    "corridor": [
+      "Roads",
+      "Footpaths",
+      "Vegetation",
+      "PublicInfrastructure",
+      "GeneratedAssets"
+    ]
+  },
+  "shared_folders": [
+    "MasterWorld",
+    "Shared/Materials",
+    "Shared/Meshes/Greybox",
+    "Shared/Meshes/Modular",
+    "Shared/Blueprints",
+    "Shared/DataLayers",
+    "Data"
+  ],
+  "cities": [
+    {
+      "id": "mohali",
+      "folder": "Mohali",
+      "name": "Sahibzada Ajit Singh Nagar (Mohali)",
+      "places": [
+        {
+          "id": "Sector_82A",
+          "kind": "sector",
+          "query": "Sector 82A, Mohali, Punjab, India",
+          "neighbours": [
+            "Sector_83A",
+            "Sector_82"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "Sector_83A",
+          "kind": "sector",
+          "query": "Sector 83A, Mohali, Punjab, India",
+          "neighbours": [
+            "Sector_82A"
+          ]
+        },
+        {
+          "id": "Sector_66",
+          "kind": "sector",
+          "query": "Sector 66, Mohali, Punjab, India",
+          "match": [
+            "Sector 66"
+          ],
+          "alt_queries": [
+            "Sector 66, Sahibzada Ajit Singh Nagar, Punjab"
+          ]
+        },
+        {
+          "id": "Sector_67",
+          "kind": "sector",
+          "query": "Sector 67, Mohali, Punjab, India"
+        },
+        {
+          "id": "Sector_68",
+          "kind": "sector",
+          "query": "Sector 68, Mohali, Punjab, India"
+        },
+        {
+          "id": "AirportRoad",
+          "kind": "corridor",
+          "query": "Airport Road, Mohali, Punjab, India",
+          "match": [
+            "Airport Road"
+          ]
+        },
+        {
+          "id": "PunjabCricketStadium",
+          "kind": "spot",
+          "query": "Punjab Cricket Association IS Bindra Stadium, Mohali",
+          "match": [
+            "Bindra",
+            "Cricket",
+            "PCA"
+          ],
+          "alt_queries": [
+            "Inderjit Singh Bindra Stadium Mohali",
+            "PCA Stadium, Mohali",
+            "Cricket Stadium, Sector 63, Mohali"
+          ]
+        },
+        {
+          "id": "VRPunjab",
+          "kind": "spot",
+          "query": "VR Punjab, Mohali",
+          "match": [
+            "VR"
+          ],
+          "alt_queries": [
+            "VR Punjab Mall",
+            "VR Mall, Kharar Road, Mohali",
+            "VR Punjab, Sahibzada Ajit Singh Nagar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chandigarh",
+      "folder": "Chandigarh",
+      "name": "Chandigarh (UT)",
+      "places": [
+        {
+          "id": "Sector_01",
+          "kind": "sector",
+          "query": "Sector 1, Chandigarh, India"
+        },
+        {
+          "id": "Sector_17",
+          "kind": "sector",
+          "query": "Sector 17, Chandigarh, India"
+        },
+        {
+          "id": "Sector_22",
+          "kind": "sector",
+          "query": "Sector 22, Chandigarh, India"
+        },
+        {
+          "id": "Sector_34",
+          "kind": "sector",
+          "query": "Sector 34, Chandigarh, India"
+        },
+        {
+          "id": "SukhnaLake",
+          "kind": "spot",
+          "query": "Sukhna Lake, Chandigarh",
+          "match": [
+            "Sukhna"
+          ]
+        },
+        {
+          "id": "RockGarden",
+          "kind": "spot",
+          "query": "Rock Garden of Chandigarh",
+          "match": [
+            "Rock Garden"
+          ],
+          "alt_queries": [
+            "Rock Garden, Chandigarh",
+            "Nek Chand Rock Garden"
+          ]
+        },
+        {
+          "id": "RoseGarden",
+          "kind": "spot",
+          "query": "Zakir Hussain Rose Garden, Chandigarh",
+          "match": [
+            "Rose Garden"
+          ],
+          "alt_queries": [
+            "Rose Garden, Chandigarh",
+            "Zakir Rose Garden"
+          ]
+        },
+        {
+          "id": "ElanteMall",
+          "kind": "spot",
+          "query": "Elante Mall, Chandigarh",
+          "match": [
+            "Elante"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "panchkula",
+      "folder": "Panchkula",
+      "name": "Panchkula",
+      "places": [
+        {
+          "id": "Sector_05",
+          "kind": "sector",
+          "query": "Sector 5, Panchkula, Haryana, India"
+        },
+        {
+          "id": "Sector_10",
+          "kind": "sector",
+          "query": "Sector 10, Panchkula, Haryana, India"
+        },
+        {
+          "id": "Sector_20",
+          "kind": "sector",
+          "query": "Sector 20, Panchkula, Haryana, India"
+        },
+        {
+          "id": "NadaSahib",
+          "kind": "spot",
+          "query": "Gurudwara Nada Sahib, Panchkula",
+          "match": [
+            "Nada Sahib"
+          ],
+          "alt_queries": [
+            "Nada Sahib, Panchkula",
+            "Gurdwara Nada Sahib",
+            "Nada Sahib, Haryana"
+          ]
+        },
+        {
+          "id": "MansaDeviTemple",
+          "kind": "spot",
+          "query": "Mansa Devi Temple, Panchkula",
+          "match": [
+            "Mansa Devi"
+          ]
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "mohali_82a_amity",
+      "city": "mohali",
+      "sector": "Sector_82A",
+      "description": "Initial dev region: ~2 x 2 km around Amity University Punjab",
+      "center": {
+        "lat": 30.641744,
+        "lon": 76.738906
+      },
+      "half_size_m": 1000,
+      "tile_size_m": 128,
+      "sources": [
+        "osm_api",
+        "overture_buildings"
+      ]
+    }
+  ]
+}

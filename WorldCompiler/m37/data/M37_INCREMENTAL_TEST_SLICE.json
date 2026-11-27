@@ -1,0 +1,41 @@
+{
+ "config": "slice",
+ "outputs_total": 613,
+ "scenarios": {
+  "grass_density_edit": {
+   "changed_outputs": 31,
+   "unchanged_outputs": 582,
+   "changed_by_kind": {
+    "veg/GR_MAINTAINED": 31
+   },
+   "landscape_material_params_changed": false
+  },
+  "hedge_edit": {
+   "changed_outputs": 1,
+   "unchanged_outputs": 612,
+   "changed_by_kind": {
+    "veg/hedge.json": 1
+   },
+   "landscape_material_params_changed": false
+  },
+  "terrain_material_edit": {
+   "changed_outputs": 0,
+   "unchanged_outputs": 613,
+   "changed_by_kind": {},
+   "landscape_material_params_changed": true
+  },
+  "weight_rule_edit": {
+   "changed_outputs": 59,
+   "unchanged_outputs": 554,
+   "changed_by_kind": {
+    "terrain/weightmap_GrassDry.r8": 1,
+    "terrain/weightmap_GrassGreen.r8": 1,
+    "terrain/weightmap_RoadsideDust.r8": 1,
+    "terrain/weightmap_Rock.r8": 1,
+    "veg/GR_MAINTAINED": 30,
+    "veg/GR_ROADSIDE": 25
+   },
+   "landscape_material_params_changed": false
+  }
+ }
+}

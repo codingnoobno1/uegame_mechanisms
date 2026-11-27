@@ -1,0 +1,6537 @@
+{
+ "schema": "m35-lod-registry-v1",
+ "lod_screen_sizes": [
+  3.5,
+  1.4,
+  0.72
+ ],
+ "lod1_layers": [
+  "asphalt",
+  "bridge_deck",
+  "bridge_parapet",
+  "kerb",
+  "median_cap",
+  "median_kerb",
+  "pavement",
+  "retaining_wall"
+ ],
+ "lod2_layers": [
+  "asphalt",
+  "bridge_deck",
+  "median_cap"
+ ],
+ "collision": "separate collision chunks on CollisionGrid (independent of visual LODs)",
+ "visual_chunks": [
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_m0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_m0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_m0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0006",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0013",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0016",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0017",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0001_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_m0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_m0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_m0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_m0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0000",
+   "layers": [
+    "asphalt",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0009",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0016",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0017",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0002_p0019",
+   "layers": [
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod2"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_m0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_m0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_m0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_m0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_m0006",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0009",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0016",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0003_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_m0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_m0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_m0006",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_p0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_p0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0004_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_m0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_m0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_m0006",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_m0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_p0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_p0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_p0013",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0005_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0006_m0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0006_m0006",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0006_m0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0006_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0006_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0006_p0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0006_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0006_p0013",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0006_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0007_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0007_m0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0007_m0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0007_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0007_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0007_p0013",
+   "layers": [
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod2"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0008_m0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0008_m0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0009_m0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0010_m0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0010_m0009",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0011_m0009",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0012_m0009",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_m0012_m0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_m0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_m0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_m0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0005",
+   "layers": [
+    "asphalt",
+    "bridge_deck",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt",
+    "bridge_parapet",
+    "bridge_pier",
+    "retaining_wall"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0006",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0013",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0016",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0017",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0000_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_m0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_m0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0006",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0013",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0017",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0019",
+   "layers": [
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod2"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0001_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_m0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_m0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0006",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0009",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0013",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0016",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0017",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0002_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_m0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0016",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0003_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0006",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0016",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0017",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0004_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0004",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0005",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0013",
+   "layers": [
+    "asphalt",
+    "bridge_deck",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt",
+    "bridge_parapet",
+    "bridge_pier"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0016",
+   "layers": [
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod2"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0017",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0005_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_m0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0000",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0013",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0017",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0006_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0001",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0007_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0002",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0003",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0009",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0018",
+   "layers": [
+    "asphalt",
+    "bridge_deck",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt",
+    "bridge_parapet",
+    "bridge_pier"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0008_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0009",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0016",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0017",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0009_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0007",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0008",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0015",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0016",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0010_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0012",
+   "layers": [
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod2"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0013",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0014",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0011_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0010",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0011",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0012",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0013",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0012_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0013_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0013_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0013_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0013_p0026",
+   "layers": [
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod2"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0013_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0013_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0014_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0014_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0014_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0014_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0014_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0014_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0014_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0015_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0016_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0016_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0016_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0016_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0016_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0016_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0016_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0016_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0016_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0018",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0019",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0022",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0023",
+   "layers": [
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod2"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0017_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0020",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0021",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0018_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0019_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0020_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0020_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0020_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0020_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0020_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0020_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0020_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0020_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0031",
+   "layers": [
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod2"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt",
+    "retaining_wall"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0036",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0037",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0041",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0045",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0048",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0021_p0049",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0023",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0036",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0041",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0042",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0043",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0045",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0046",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0047",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0022_p0048",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0024",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0037",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0038",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0039",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0040",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0041",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0042",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0043",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0044",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0045",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0046",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0047",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0048",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0023_p0049",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0025",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0026",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0036",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0037",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0038",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0039",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0040",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0041",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0042",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0043",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0044",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0045",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0046",
+   "layers": [
+    "asphalt",
+    "marking",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0047",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0024_p0048",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0027",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0028",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0036",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0037",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0038",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0040",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0041",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0042",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0043",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0044",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0045",
+   "layers": [
+    "asphalt",
+    "marking",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0046",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0047",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0025_p0048",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0028",
+   "layers": [
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod2"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0029",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0036",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0037",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0038",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0039",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0040",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0041",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0042",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0043",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0044",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0045",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0046",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0048",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0026_p0049",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0037",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0038",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0039",
+   "layers": [
+    "asphalt",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0040",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0041",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "cycleway",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0042",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0043",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0044",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0027_p0049",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0030",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0036",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0037",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0038",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0039",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0040",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0041",
+   "layers": [
+    "asphalt",
+    "marking",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0042",
+   "layers": [
+    "asphalt",
+    "marking",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0043",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0028_p0049",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0031",
+   "layers": [
+    "asphalt",
+    "bridge_deck",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt",
+    "bridge_parapet",
+    "bridge_pier"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0032",
+   "layers": [
+    "asphalt",
+    "bridge_deck",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt",
+    "bridge_parapet",
+    "bridge_pier"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0036",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "footpath",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0037",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0038",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0039",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0041",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0042",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0049",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0050",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0029_p0051",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0030_p0031",
+   "layers": [
+    "asphalt",
+    "bridge_deck",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt",
+    "bridge_parapet",
+    "bridge_pier"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0030_p0035",
+   "layers": [
+    "asphalt",
+    "bridge_deck",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt",
+    "bridge_parapet",
+    "bridge_pier"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0030_p0041",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0030_p0042",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0030_p0050",
+   "layers": [
+    "visual_skirt"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0030_p0051",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0031",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0032",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0033",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0041",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0042",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0050",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0051",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0031_p0052",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0032_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0032_p0035",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0032_p0036",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0032_p0037",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0032_p0038",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0032_p0042",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0032_p0050",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0032_p0051",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0032_p0052",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0033_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "median_kerb",
+    "median_cap",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0033_p0038",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0033_p0039",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0033_p0042",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0033_p0043",
+   "layers": [
+    "footpath"
+   ],
+   "lods": "single"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0034_p0034",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  },
+  {
+   "asset": "/Game/Tricity_UT/Gameplay/FreeRoam/Meshes/Vis/SM_CorrVis_C252_p0034_p0039",
+   "layers": [
+    "asphalt",
+    "marking",
+    "kerb",
+    "pavement",
+    "visual_skirt"
+   ],
+   "lods": "lod3"
+  }
+ ]
+}

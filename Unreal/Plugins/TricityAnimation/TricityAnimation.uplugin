@@ -1,0 +1,45 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Tricity Animation Spine",
+	"Description": "Unified UE 5.3.2 character locomotion, linked combat animation layers (ALI_TricityCombat), Aim Offsets, Motion Warping, Hand/Foot IK, and vehicle driving pose integration for Tricity.",
+	"Category": "Tricity",
+	"CreatedBy": "Tricity Engineering",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "TricityAnimation",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "MotionWarping",
+			"Enabled": true
+		},
+		{
+			"Name": "IKRig",
+			"Enabled": true
+		},
+		{
+			"Name": "FullBodyIK",
+			"Enabled": true
+		},
+		{
+			"Name": "ControlRig",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityVehicleInteraction",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityWeapons",
+			"Enabled": true
+		}
+	]
+}

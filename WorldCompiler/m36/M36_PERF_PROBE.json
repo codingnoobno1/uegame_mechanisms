@@ -1,0 +1,192 @@
+{
+ "materials": {
+  "M_RoadV4_Paint": {
+   "ps": 410,
+   "vs": 139,
+   "tex_samples_ps": 2,
+   "samplers": 4
+  },
+  "M_RoadV4_Surface": {
+   "ps": 498,
+   "vs": 141,
+   "tex_samples_ps": 5,
+   "samplers": 7
+  },
+  "MI_RoadV4_Asphalt_ChdAged": {
+   "ps": 525,
+   "vs": 141,
+   "tex_samples_ps": 9,
+   "samplers": 7
+  },
+  "MI_RoadV4_Footpath": {
+   "ps": 498,
+   "vs": 141,
+   "tex_samples_ps": 5,
+   "samplers": 7
+  },
+  "MI_RoadV4_Gutter": {
+   "ps": 498,
+   "vs": 141,
+   "tex_samples_ps": 5,
+   "samplers": 7
+  },
+  "MI_RoadV4_Kerb": {
+   "ps": 498,
+   "vs": 141,
+   "tex_samples_ps": 5,
+   "samplers": 7
+  },
+  "MI_RoadV4_Kerb_BW": {
+   "ps": 498,
+   "vs": 141,
+   "tex_samples_ps": 5,
+   "samplers": 7
+  },
+  "MI_RoadV4_MedianSoil": {
+   "ps": 498,
+   "vs": 141,
+   "tex_samples_ps": 5,
+   "samplers": 7
+  },
+  "MI_RoadV4_Paint_White": {
+   "ps": 410,
+   "vs": 139,
+   "tex_samples_ps": 2,
+   "samplers": 4
+  }
+ },
+ "v4_meshes": {
+  "SM_V4Col_COR_CHD_PURV_MARG_A_c000": {
+   "tris": 120,
+   "sections": 2,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_A_c001": {
+   "tris": 180,
+   "sections": 2,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_A_c002": {
+   "tris": 120,
+   "sections": 2,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_A_c003": {
+   "tris": 100,
+   "sections": 2,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_A_c004": {
+   "tris": 180,
+   "sections": 2,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_A_c005": {
+   "tris": 100,
+   "sections": 2,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_B_c000": {
+   "tris": 162,
+   "sections": 1,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_B_c001": {
+   "tris": 108,
+   "sections": 1,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_B_c002": {
+   "tris": 144,
+   "sections": 1,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_B_c003": {
+   "tris": 90,
+   "sections": 1,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_B_c004": {
+   "tris": 216,
+   "sections": 1,
+   "lods": 1
+  },
+  "SM_V4Col_COR_CHD_PURV_MARG_B_c005": {
+   "tris": 36,
+   "sections": 1,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_A_c000": {
+   "tris": 160,
+   "sections": 7,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_A_c001": {
+   "tris": 252,
+   "sections": 7,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_A_c002": {
+   "tris": 166,
+   "sections": 7,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_A_c003": {
+   "tris": 146,
+   "sections": 7,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_A_c004": {
+   "tris": 248,
+   "sections": 7,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_A_c005": {
+   "tris": 134,
+   "sections": 7,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_B_c000": {
+   "tris": 222,
+   "sections": 6,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_B_c001": {
+   "tris": 156,
+   "sections": 6,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_B_c002": {
+   "tris": 206,
+   "sections": 6,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_B_c003": {
+   "tris": 140,
+   "sections": 6,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_B_c004": {
+   "tris": 314,
+   "sections": 6,
+   "lods": 1
+  },
+  "SM_V4Vis_COR_CHD_PURV_MARG_B_c005": {
+   "tris": 50,
+   "sections": 6,
+   "lods": 1
+  }
+ },
+ "level": {
+  "actors": 104,
+  "static_mesh_components": 81,
+  "instances": 3012,
+  "v4_road_actors": 24,
+  "legacy_actors": 51,
+  "lights": 15
+ },
+ "v4_totals": {
+  "visual_tris_incl_markings": 2194,
+  "collision_tris": 1556
+ }
+}
