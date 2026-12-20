@@ -1,0 +1,143 @@
+name: Tricity Mechanisms CI/CD
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+      - "ci/**"
+      - "fix/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      run_ue53_ubt:
+        description: "Run full Unreal Engine 5.3 UBT compile on self-hosted Windows runner [self-hosted, windows, ue53]"
+        required: false
+        default: false
+        type: boolean
+      sync_multiplayer_sessions:
+        description: "Also stage ExternalPlugins/MultiplayerSessions before UBT build"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpp17-domain-kernel:
+    name: C++17 Domain Kernel (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile and run TricityDomainKernel C++17 tests (Linux g++)
+        if: runner.os == 'Linux'
+        run: |
+          g++ --version
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic \
+            -IUnreal/Plugins/TricityCore/Source/TricityCore/Public \
+            tests/cpp/test_tricity_domain_kernel.cpp \
+            -o test_tricity_domain_kernel
+          ./test_tricity_domain_kernel
+
+      - name: Compile and run TricityDomainKernel C++17 tests (Windows MSVC)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vsPath = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vsPath) { throw "Visual Studio C++ tools not found on runner" }
+          $vcvars = Join-Path $vsPath "VC\Auxiliary\Build\vcvars64.bat"
+          cmd /c "call `"$vcvars`" && cl /nologo /std:c++17 /EHsc /O2 /W4 /WX /IUnreal\Plugins\TricityCore\Source\TricityCore\Public tests\cpp\test_tricity_domain_kernel.cpp /Fe:test_tricity_domain_kernel.exe && test_tricity_domain_kernel.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  unreal-uht-and-hygiene:
+    name: Unreal Descriptors, UHT Rules & Repo Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate .uproject, 30+ .uplugin manifests, Build.cs, UHT headers/RPCs & secrets
+        run: python3 scripts/ci_validate_unreal_repo.py
+
+  worldcompiler-python-tests:
+    name: WorldCompiler Python Syntax & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install --upgrade pip && pip install numpy pillow shapely
+
+      - name: Syntax-check all WorldCompiler Python modules
+        run: python3 -m compileall -q WorldCompiler
+
+      - name: Run self-contained WorldCompiler unit test suites
+        run: |
+          python3 -m unittest -v \
+            WorldCompiler.tests.test_geo \
+            WorldCompiler.tests.test_hydrology_vegetation \
+            WorldCompiler.tests.test_phase3b_pipeline \
+            WorldCompiler.tests.test_pipeline \
+            WorldCompiler.tests.test_roads_buildings_3d \
+            WorldCompiler.tests.test_roads_v2 \
+            WorldCompiler.tests.test_sukhna \
+            WorldCompiler.tests.test_terrain
+
+  ue53-ubt-self-hosted:
+    name: UE 5.3 Full UBT Compile (Self-Hosted Windows Runner)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_ue53_ubt == true }}
+    needs: [cpp17-domain-kernel, unreal-uht-and-hygiene]
+    runs-on: [self-hosted, windows, ue53]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync updated plugins and compile amityhorrorEditor with UE 5.3 UBT
+        shell: pwsh
+        env:
+          UE53_ROOT: "C:\\Program Files\\Epic Games\\UE_5.3"
+          LIVE_PROJECT_DIR: "D:\\uegame\\amityhorror"
+          SYNC_MULTIPLAYER_SESSIONS: ${{ inputs.sync_multiplayer_sessions }}
+        run: |
+          $LockScript = Join-Path $env:LIVE_PROJECT_DIR "WorldCompiler\ows_arch\unreal_lock.ps1"
+          $Owner = "github-actions-ue53-ubt"
+          & powershell -NoProfile -ExecutionPolicy Bypass -File $LockScript -Action acquire -Owner $Owner -Purpose "GitHub Actions UE 5.3 UBT compile"
+          if ($LASTEXITCODE -ne 0) { throw "UNREAL_EXCLUSIVE.lock is currently held by another process." }
+          try {
+            $SrcPlugins = Join-Path $PWD "Unreal\Plugins"
+            $DstPlugins = Join-Path $env:LIVE_PROJECT_DIR "Plugins"
+            foreach ($dir in Get-ChildItem -Directory $SrcPlugins) {
+              robocopy $dir.FullName (Join-Path $DstPlugins $dir.Name) /E /NFL /NDL /NJH /NJS /NC /NS /XD Binaries Intermediate Saved | Out-Null
+            }
+            if ($env:SYNC_MULTIPLAYER_SESSIONS -eq "true") {
+              robocopy (Join-Path $PWD "Unreal\ExternalPlugins\MultiplayerSessions") (Join-Path $DstPlugins "MultiplayerSessions") /E /NFL /NDL /NJH /NJS /NC /NS /XD Binaries Intermediate Saved | Out-Null
+            }
+            $BuildBat = Join-Path $env:UE53_ROOT "Engine\Build\BatchFiles\Build.bat"
+            $UProject = Join-Path $env:LIVE_PROJECT_DIR "amityhorror.uproject"
+            & $BuildBat amityhorrorEditor Win64 Development "-Project=$UProject" -WaitMutex -FromMsBuild
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          finally {
+            & powershell -NoProfile -ExecutionPolicy Bypass -File $LockScript -Action release -Owner $Owner | Out-Null
+          }
