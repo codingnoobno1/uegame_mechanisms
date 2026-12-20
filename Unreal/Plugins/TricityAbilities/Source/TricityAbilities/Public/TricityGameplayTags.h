@@ -1,0 +1,49 @@
+// Copyright Amity Horror / Tricity Project. All Rights Reserved.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "NativeGameplayTags.h"
+
+/**
+ * Pillar 4: Native Hierarchical Gameplay Tags (Lyra pattern).
+ * Single source of truth for ability activation, status blocking, SetByCaller magnitudes, and Gameplay Cues.
+ */
+namespace TricityGameplayTags
+{
+	// ---- Status Tags ----
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dying);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dead);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_DamageImmune);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Burning);
+
+	// ---- Character / Combat State Tags ----
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Aiming);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Sprinting);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Reloading);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Stunned);
+
+	// ---- Ability Activation Tags ----
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_Sprint);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_Heal);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_ShieldRecharge);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_Dash);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Weapon_Fire);
+
+	// ---- Cooldown Tags ----
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Action_Dash);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Action_Heal);
+
+	// ---- SetByCaller Magnitude Tags ----
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Damage);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_DamageMultiplier);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Heal);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_ShieldRestore);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_StaminaCost);
+
+	// ---- Gameplay Cue Tags (Cosmetic Fan-Out) ----
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Combat_Damage);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Combat_Heal);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Combat_ShieldBreak);
+	TRICITYABILITIES_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Weapon_Fire);
+}

@@ -1,4 +1,6 @@
 #include "TricityAudioManagerSubsystem.h"
+#include "Components/AudioComponent.h"
+#include "Components/SceneComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundClass.h"
 #include "Sound/SoundMix.h"
@@ -132,4 +134,85 @@ void UTricityAudioManagerSubsystem::SaveAudioSettings() const
 	GConfig->SetFloat(AudioSection, TEXT("Vehicle"), Settings.Vehicle, GGameUserSettingsIni);
 	GConfig->SetFloat(AudioSection, TEXT("UI"), Settings.UI, GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
+}
+
+void UTricityAudioManagerSubsystem::SetAudioCatalog(UTricityAudioCatalog* NewCatalog)
+{
+	ActiveCatalog = NewCatalog;
+}
+
+void UTricityAudioManagerSubsystem::PlayEventAtLocation(ETricityAudioEvent Event, FVector WorldLoc, FRotator WorldRot)
+{
+	if (IsRunningDedicatedServer() || Settings.bMuted || !ActiveCatalog)
+	{
+		return;
+	}
+	FTricityAudioEntry Entry;
+	if (!ActiveCatalog->FindEntry(Event, Entry))
+	{
+		return;
+	}
+	if (USoundBase* Sound = Entry.Sound.LoadSynchronous())
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, Sound, WorldLoc, WorldRot, Entry.Volume * Settings.Master, Entry.Pitch);
+	}
+}
+
+UAudioComponent* UTricityAudioManagerSubsystem::StartPersistentEvent(FName HandleName, ETricityAudioEvent Event, USceneComponent* AttachTo, FName SocketName, float FadeInDuration)
+{
+	if (IsRunningDedicatedServer() || !ActiveCatalog || !AttachTo)
+	{
+		return nullptr;
+	}
+	StopPersistentEvent(HandleName, 0.0f);
+
+	FTricityAudioEntry Entry;
+	if (!ActiveCatalog->FindEntry(Event, Entry))
+	{
+		return nullptr;
+	}
+	USoundBase* Sound = Entry.Sound.LoadSynchronous();
+	if (!Sound)
+	{
+		return nullptr;
+	}
+	UAudioComponent* Comp = UGameplayStatics::SpawnSoundAttached(
+		Sound,
+		AttachTo,
+		SocketName,
+		FVector::ZeroVector,
+		FRotator::ZeroRotator,
+		EAttachLocation::KeepRelativeOffset,
+		true,
+		Entry.Volume * Settings.Master,
+		Entry.Pitch,
+		0.0f,
+		nullptr,
+		nullptr,
+		false);
+	if (Comp)
+	{
+		if (FadeInDuration > 0.0f)
+		{
+			Comp->FadeIn(FadeInDuration, Entry.Volume * Settings.Master);
+		}
+		PersistentHandles.Add(HandleName, Comp);
+	}
+	return Comp;
+}
+
+void UTricityAudioManagerSubsystem::StopPersistentEvent(FName HandleName, float FadeOutDuration)
+{
+	TObjectPtr<UAudioComponent> Existing;
+	if (PersistentHandles.RemoveAndCopyValue(HandleName, Existing) && Existing)
+	{
+		if (FadeOutDuration > 0.0f)
+		{
+			Existing->FadeOut(FadeOutDuration, 0.0f);
+		}
+		else
+		{
+			Existing->Stop();
+		}
+	}
 }

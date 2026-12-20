@@ -1,8 +1,11 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Subsystems/WorldSubsystem.h"
+#include "TricityAudioCatalog.h"
 #include "TricityAudioManagerSubsystem.generated.h"
 
+class UAudioComponent;
+class USceneComponent;
 class USoundClass;
 class USoundMix;
 
@@ -81,6 +84,18 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Audio|Settings")
 	void ResetAudioSettings(bool bSave = true);
 
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Audio|Catalog")
+	void SetAudioCatalog(UTricityAudioCatalog* NewCatalog);
+
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Audio|Catalog")
+	void PlayEventAtLocation(ETricityAudioEvent Event, FVector WorldLoc, FRotator WorldRot = FRotator::ZeroRotator);
+
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Audio|Catalog")
+	UAudioComponent* StartPersistentEvent(FName HandleName, ETricityAudioEvent Event, USceneComponent* AttachTo, FName SocketName = NAME_None, float FadeInDuration = 0.2f);
+
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Audio|Catalog")
+	void StopPersistentEvent(FName HandleName, float FadeOutDuration = 0.2f);
+
 private:
 	void ApplyAudioSettings();
 	void LoadAudioSettings();
@@ -89,6 +104,8 @@ private:
 	ETricityAmbientZone CurrentZone = ETricityAmbientZone::Sector82A;
 	bool bInteriorAcoustics = false;
 	UPROPERTY(Transient) TObjectPtr<UTricityAudioRoutingProfile> RoutingProfile;
+	UPROPERTY(Transient) TObjectPtr<UTricityAudioCatalog> ActiveCatalog;
+	UPROPERTY(Transient) TMap<FName, TObjectPtr<UAudioComponent>> PersistentHandles;
 	FTricityAudioSettings Settings;
 	TMap<FName, float> ChannelVolumes;
 	TMap<ETricityAudioSurface, int32> LastFootstepVariantIdx;

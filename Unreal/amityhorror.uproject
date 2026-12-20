@@ -256,6 +256,14 @@
 		{
 			"Name": "TricityInteriorV3",
 			"Enabled": true
+		},
+		{
+			"Name": "GameplayAbilities",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityAbilities",
+			"Enabled": true
 		}
 	]
 }
