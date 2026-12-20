@@ -22,6 +22,22 @@
     {
       "Name": "TricityMap",
       "Enabled": true
+    },
+    {
+      "Name": "GameplayAbilities",
+      "Enabled": true
+    },
+    {
+      "Name": "TricityWeapons",
+      "Enabled": true
+    },
+    {
+      "Name": "TricityAbilities",
+      "Enabled": true
+    },
+    {
+      "Name": "TricityVehicleInteraction",
+      "Enabled": true
     }
   ]
 }

@@ -6,6 +6,8 @@
 #include "TricityWorldPickup.h"
 #include "TricityEquipmentManagerComponent.h"
 #include "TricityHealthComponent.h"
+#include "TricityAbilitySystemComponent.h"
+#include "TricityGameplayTags.h"
 #include "TricityVehicleInteractionComponent.h"
 #include "TricityVehicleOccupantComponent.h"
 #include "Camera/CameraComponent.h"
@@ -60,6 +62,7 @@ ATricityMultiplayerCharacter::ATricityMultiplayerCharacter()
 	InventoryComponent = CreateDefaultSubobject<UTricityInventoryComponent>(TEXT("TricityInventory"));
 	EquipmentComponent = CreateDefaultSubobject<UTricityEquipmentManagerComponent>(TEXT("TricityEquipment"));
 	HealthComponent = CreateDefaultSubobject<UTricityHealthComponent>(TEXT("TricityHealth"));
+	AbilitySystemComponent = CreateDefaultSubobject<UTricityAbilitySystemComponent>(TEXT("TricityAbilitySystem"));
 	VehicleOccupantComponent = CreateDefaultSubobject<UTricityVehicleOccupantComponent>(TEXT("TricityVehicleOccupant"));
 
 	if (USkeletalMeshComponent* MeshComp = GetMesh())
@@ -89,6 +92,10 @@ void ATricityMultiplayerCharacter::BeginPlay()
 
 	if (HasAuthority())
 	{
+		if (AbilitySystemComponent)
+		{
+			AbilitySystemComponent->InitializeTricityGAS(this, this, true);
+		}
 		if (InventoryComponent)
 		{
 			InventoryComponent->OnItemConsumed.AddDynamic(this, &ATricityMultiplayerCharacter::HandleItemConsumed);
@@ -107,6 +114,49 @@ void ATricityMultiplayerCharacter::BeginPlay()
 		DefaultArmLength = CameraBoom->TargetArmLength;
 		DefaultSocketOffset = CameraBoom->SocketOffset;
 	}
+}
+
+void ATricityMultiplayerCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+	if (AbilitySystemComponent)
+	{
+		AbilitySystemComponent->InitializeTricityGAS(this, this, HasAuthority());
+	}
+}
+
+void ATricityMultiplayerCharacter::OnRep_PlayerState()
+{
+	Super::OnRep_PlayerState();
+	if (AbilitySystemComponent)
+	{
+		AbilitySystemComponent->InitializeTricityGAS(this, this, false);
+	}
+}
+
+UAbilitySystemComponent* ATricityMultiplayerCharacter::GetAbilitySystemComponent() const
+{
+	return AbilitySystemComponent;
+}
+
+bool ATricityMultiplayerCharacter::TryActivateTricityAbilityByTag(FGameplayTag AbilityTag)
+{
+	return AbilitySystemComponent ? AbilitySystemComponent->TryActivateAbilityByTag(AbilityTag, true) : false;
+}
+
+bool ATricityMultiplayerCharacter::TriggerGasHeal()
+{
+	return TryActivateTricityAbilityByTag(TricityGameplayTags::Ability_Action_Heal);
+}
+
+bool ATricityMultiplayerCharacter::TriggerGasDash()
+{
+	return TryActivateTricityAbilityByTag(TricityGameplayTags::Ability_Action_Dash);
+}
+
+bool ATricityMultiplayerCharacter::TriggerGasShieldRecharge()
+{
+	return TryActivateTricityAbilityByTag(TricityGameplayTags::Ability_Action_ShieldRecharge);
 }
 
 void ATricityMultiplayerCharacter::Tick(float DeltaSeconds)
@@ -447,9 +497,16 @@ void ATricityMultiplayerCharacter::Server_RequestExitActiveVehicle_Implementatio
 
 void ATricityMultiplayerCharacter::HandleItemConsumed(FName ItemId, float HealAmount, int32 RemainingQty)
 {
-	if (HasAuthority() && HealthComponent && HealAmount > 0.0f)
+	if (HasAuthority() && HealAmount > 0.0f)
 	{
-		HealthComponent->ServerHeal(HealAmount);
+		if (HealthComponent)
+		{
+			HealthComponent->ServerHeal(HealAmount);
+		}
+		if (AbilitySystemComponent)
+		{
+			AbilitySystemComponent->ServerApplyGasHeal(HealAmount);
+		}
 	}
 }
 
@@ -467,5 +524,10 @@ void ATricityMultiplayerCharacter::HandleEliminated(AActor* Victim, AActor* Elim
 	GetWorldTimerManager().SetTimer(RespawnTimer, FTimerDelegate::CreateWeakLambda(this, [this]()
 	{
 		if (HealthComponent) HealthComponent->ServerResetHealth();
+		if (AbilitySystemComponent)
+		{
+			AbilitySystemComponent->ServerApplyGasHeal(1000.0f);
+			AbilitySystemComponent->ServerApplySpawnImmunity();
+		}
 	}), 2.0f, false);
 }

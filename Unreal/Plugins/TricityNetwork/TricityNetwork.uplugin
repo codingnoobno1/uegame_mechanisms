@@ -30,6 +30,8 @@
 		{ "Name": "TricityWeapons", "Enabled": true },
 		{ "Name": "TricityAudio", "Enabled": true },
 		{ "Name": "TricityPhone", "Enabled": true },
-		{ "Name": "TricityVehicleInteraction", "Enabled": true }
+		{ "Name": "TricityVehicleInteraction", "Enabled": true },
+		{ "Name": "GameplayAbilities", "Enabled": true },
+		{ "Name": "TricityAbilities", "Enabled": true }
 	]
 }

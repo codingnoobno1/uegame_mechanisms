@@ -63,6 +63,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Story|Mission")
 	void SaveCurrentPlayerCheckpoint();
 
+	/** Tracks a mission-critical vehicle so destruction auto-triggers MISSION FAILED and checkpoint retry auto-repairs it. */
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Story|Vehicle")
+	bool BindTrackedMissionVehicle(AActor* VehicleActor);
+
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Story|Vehicle")
+	void ClearTrackedMissionVehicle();
+
 	// ---- Dynamic World Partition Data Layers & Multi-Map Switching ----
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Story|World")
 	bool SetDataLayerActiveByName(FName DataLayerName, bool bActivate);
@@ -134,6 +141,12 @@ private:
 	void RegisterConsoleCommands();
 	void RegisterDefaultVerticalSliceMissions();
 	APawn* GetPrimaryPlayerPawn() const;
+	void RestorePlayerAndVehicleStateOnCheckpoint();
+
+	UFUNCTION()
+	void HandleTrackedVehicleDestroyed(AActor* DestroyedVehicle, AActor* KillerActor);
+
+	TWeakObjectPtr<AActor> TrackedMissionVehicle;
 
 	TMap<FName, FTricityMissionDefinition> RegisteredMissions;
 	FTricityMissionDefinition ActiveMission;

@@ -3,6 +3,12 @@
 #include "TricityMissionDirectorSubsystem.h"
 #include "TricityComicSubsystem.h"
 #include "TricityStorySubsystem.h"
+#include "TricityAbilitySystemComponent.h"
+#include "TricityAttributeSet.h"
+#include "TricityGameplayTags.h"
+#include "TricityHealthComponent.h"
+#include "TricityVehicleHealthComponent.h"
+#include "AbilitySystemGlobals.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
@@ -588,6 +594,7 @@ void UTricityMissionDirectorSubsystem::Initialize(FSubsystemCollectionBase& Coll
 
 void UTricityMissionDirectorSubsystem::Deinitialize()
 {
+	ClearTrackedMissionVehicle();
 	SetInteractiveCursorMode(false);
 	RemoveHudOverlay();
 	if (DirectorTicker.IsValid())
@@ -777,9 +784,74 @@ bool UTricityMissionDirectorSubsystem::RetryLastCheckpoint()
 		}
 	}
 
+	RestorePlayerAndVehicleStateOnCheckpoint();
 	ActivateStage(ActiveStageIndex, false);
 	OnCheckpointRestored.Broadcast(ActiveMission.MissionId, ActiveStageIndex);
 	return true;
+}
+
+bool UTricityMissionDirectorSubsystem::BindTrackedMissionVehicle(AActor* VehicleActor)
+{
+	ClearTrackedMissionVehicle();
+	if (!VehicleActor)
+	{
+		return false;
+	}
+	UTricityVehicleHealthComponent* VehHealth = UTricityVehicleHealthComponent::FindVehicleHealthComponent(VehicleActor);
+	if (!VehHealth)
+	{
+		return false;
+	}
+	TrackedMissionVehicle = VehicleActor;
+	VehHealth->OnVehicleDestroyed.AddDynamic(this, &UTricityMissionDirectorSubsystem::HandleTrackedVehicleDestroyed);
+	return true;
+}
+
+void UTricityMissionDirectorSubsystem::ClearTrackedMissionVehicle()
+{
+	if (AActor* Veh = TrackedMissionVehicle.Get())
+	{
+		if (UTricityVehicleHealthComponent* VehHealth = UTricityVehicleHealthComponent::FindVehicleHealthComponent(Veh))
+		{
+			VehHealth->OnVehicleDestroyed.RemoveDynamic(this, &UTricityMissionDirectorSubsystem::HandleTrackedVehicleDestroyed);
+		}
+	}
+	TrackedMissionVehicle.Reset();
+}
+
+void UTricityMissionDirectorSubsystem::HandleTrackedVehicleDestroyed(AActor* DestroyedVehicle, AActor* /*KillerActor*/)
+{
+	if (bHasActiveMission && IsMissionActive() && DestroyedVehicle && DestroyedVehicle == TrackedMissionVehicle.Get())
+	{
+		FailMission(
+			ETricityMissionFailReason::VehicleDestroyed,
+			NSLOCTEXT("TricityMission", "TrackedVehLost", "Your mission vehicle was destroyed."));
+	}
+}
+
+void UTricityMissionDirectorSubsystem::RestorePlayerAndVehicleStateOnCheckpoint()
+{
+	if (APawn* Pawn = GetPrimaryPlayerPawn())
+	{
+		if (UTricityHealthComponent* HealthComp = UTricityHealthComponent::FindHealthComponent(Pawn))
+		{
+			HealthComp->ServerResetHealth();
+		}
+		if (UTricityAbilitySystemComponent* TricityASC = Cast<UTricityAbilitySystemComponent>(UAbilitySystemGlobals::GetAbilitySystemComponentFromActor(Pawn)))
+		{
+			TricityASC->RemoveLooseGameplayTag(TricityGameplayTags::Status_Death_Dying);
+			TricityASC->RemoveLooseGameplayTag(TricityGameplayTags::Status_Death_Dead);
+			TricityASC->ServerApplyGasHeal(1000.0f);
+			TricityASC->ServerApplySpawnImmunity();
+		}
+	}
+	if (AActor* Veh = TrackedMissionVehicle.Get())
+	{
+		if (UTricityVehicleHealthComponent* VehHealth = UTricityVehicleHealthComponent::FindVehicleHealthComponent(Veh))
+		{
+			VehHealth->ServerRepairVehicle();
+		}
+	}
 }
 
 void UTricityMissionDirectorSubsystem::AbandonMission()
@@ -1256,6 +1328,46 @@ bool UTricityMissionDirectorSubsystem::TickDirector(float DeltaSeconds)
 	}
 
 	const FTricityMissionStageSpec& Stage = ActiveMission.Stages[ActiveStageIndex];
+
+	// 0. Automatic Lyra GAS & HealthComponent Player Death + Tracked Vehicle Integrity Check
+	if (const APawn* Pawn = GetPrimaryPlayerPawn())
+	{
+		bool bPlayerDead = false;
+		if (const UTricityHealthComponent* HealthComp = UTricityHealthComponent::FindHealthComponent(Pawn))
+		{
+			bPlayerDead = HealthComp->IsEliminated();
+		}
+		if (!bPlayerDead)
+		{
+			if (const UTricityAbilitySystemComponent* TricityASC = Cast<UTricityAbilitySystemComponent>(UAbilitySystemGlobals::GetAbilitySystemComponentFromActor(Pawn)))
+			{
+				const bool bHasDeathTag =
+					TricityASC->HasMatchingGameplayTag(TricityGameplayTags::Status_Death_Dying) ||
+					TricityASC->HasMatchingGameplayTag(TricityGameplayTags::Status_Death_Dead);
+				const UTricityAttributeSet* Attrs = TricityASC->GetTricityAttributes();
+				if (bHasDeathTag || (Attrs && Attrs->GetHealth() <= 0.0f))
+				{
+					bPlayerDead = true;
+				}
+			}
+		}
+		if (bPlayerDead)
+		{
+			FailMission(ETricityMissionFailReason::PlayerEliminated, NSLOCTEXT("TricityMission", "PlayerDeadGAS", "You were eliminated."));
+			return true;
+		}
+	}
+	if (const AActor* Veh = TrackedMissionVehicle.Get())
+	{
+		if (const UTricityVehicleHealthComponent* VehHealth = UTricityVehicleHealthComponent::FindVehicleHealthComponent(Veh))
+		{
+			if (VehHealth->IsDestroyed())
+			{
+				FailMission(ETricityMissionFailReason::VehicleDestroyed, NSLOCTEXT("TricityMission", "TrackedVehDestroyedTick", "Your mission vehicle was destroyed."));
+				return true;
+			}
+		}
+	}
 
 	// 1. Optional Stage Countdown Timer (e.g., 90s NetGrid C4 escape)
 	if (Stage.StageTimeLimitSec > 0.0f)

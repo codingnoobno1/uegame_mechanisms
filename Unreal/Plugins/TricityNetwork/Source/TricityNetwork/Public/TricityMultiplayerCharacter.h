@@ -1,12 +1,16 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "AbilitySystemInterface.h"
 #include "GameFramework/Character.h"
+#include "GameplayTagContainer.h"
 #include "TricityEquipmentManagerComponent.h"
 #include "TricityVehicleInteractionTypes.h"
 #include "TricityMultiplayerCharacter.generated.h"
 
 class USpringArmComponent;
 class UCameraComponent;
+class UAbilitySystemComponent;
+class UTricityAbilitySystemComponent;
 class UTricityInventoryComponent;
 class UTricityEquipmentManagerComponent;
 class UTricityHealthComponent;
@@ -16,18 +20,22 @@ class AWheeledVehiclePawn;
 /**
  * Authoritative Tricity networked character using native UCharacterMovementComponent
  * (walk, run, jump, crouch, client prediction, server correction, remote smoothing) +
- * integrated Inventory, Equipment, Health, Interaction, and TricityVehicleInteraction occupant.
+ * integrated Lyra-patterned GAS (UTricityAbilitySystemComponent), Inventory, Equipment,
+ * Health, Interaction, and TricityVehicleInteraction occupant.
  */
 UCLASS()
-class TRICITYNETWORK_API ATricityMultiplayerCharacter : public ACharacter
+class TRICITYNETWORK_API ATricityMultiplayerCharacter : public ACharacter, public IAbilitySystemInterface
 {
 	GENERATED_BODY()
 
 public:
 	ATricityMultiplayerCharacter();
 	virtual void BeginPlay() override;
+	virtual void PossessedBy(AController* NewController) override;
+	virtual void OnRep_PlayerState() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tricity|Camera")
 	TObjectPtr<USpringArmComponent> CameraBoom;
@@ -44,8 +52,24 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tricity|Health")
 	TObjectPtr<UTricityHealthComponent> HealthComponent;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tricity|GAS")
+	TObjectPtr<UTricityAbilitySystemComponent> AbilitySystemComponent;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tricity|Vehicle")
 	TObjectPtr<UTricityVehicleOccupantComponent> VehicleOccupantComponent;
+
+	// ---- Lyra GAS Ability Triggers (cleanly separated from Blaster gunfeel) ----
+	UFUNCTION(BlueprintCallable, Category = "Tricity|GAS")
+	bool TryActivateTricityAbilityByTag(FGameplayTag AbilityTag);
+
+	UFUNCTION(BlueprintCallable, Category = "Tricity|GAS")
+	bool TriggerGasHeal();
+
+	UFUNCTION(BlueprintCallable, Category = "Tricity|GAS")
+	bool TriggerGasDash();
+
+	UFUNCTION(BlueprintCallable, Category = "Tricity|GAS")
+	bool TriggerGasShieldRecharge();
 
 	// ---- Movement & Sprint ----
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Movement")
