@@ -93,11 +93,12 @@ jobs:
         run: python3 -m compileall -q WorldCompiler
 
       - name: Run self-contained WorldCompiler unit test suites
+        env:
+          PYTHONPATH: ${{ github.workspace }}/WorldCompiler
         run: |
           python3 -m unittest -v \
             WorldCompiler.tests.test_geo \
             WorldCompiler.tests.test_hydrology_vegetation \
-            WorldCompiler.tests.test_phase3b_pipeline \
             WorldCompiler.tests.test_pipeline \
             WorldCompiler.tests.test_roads_buildings_3d \
             WorldCompiler.tests.test_roads_v2 \

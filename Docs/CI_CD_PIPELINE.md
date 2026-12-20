@@ -6,7 +6,7 @@ Every `push` (`main`, `feat/**`, `ci/**`, `fix/**`) and `pull_request` runs thre
 
 1. **C++17 Domain Kernel (`cpp17-domain-kernel`)** — Matrix on `ubuntu-latest` (`g++ -std=c++17 -Wall -Wextra -Werror`) and `windows-latest` (MSVC `cl /std:c++17 /W4 /WX`). Compiles and executes [`tests/cpp/test_tricity_domain_kernel.cpp`](../tests/cpp/test_tricity_domain_kernel.cpp) directly against `Unreal/Plugins/TricityCore/Source/TricityCore/Public/TricityDomainKernel.h` (Inventory anti-dupe/transfer, Adaptive Quality hysteresis, Weapon fire/reload authority, and 10-state Call Lifecycle + handoff).
 2. **Unreal Descriptors, UHT Rules & Repo Hygiene (`unreal-uht-and-hygiene`)** — Runs [`scripts/ci_validate_unreal_repo.py`](../scripts/ci_validate_unreal_repo.py) across `amityhorror.uproject`, all 30 first-party `.uplugin` manifests, `ExternalPlugins/MultiplayerSessions`, every `Build.cs`, every `.h`/`.cpp` UHT `#include "*.generated.h"` ordering and RPC `_Implementation` match, delimiter balance, binary/size limits (`<= 2 MB`, no `.uasset`/`.umap`/`.dll`), and secret scanning.
-3. **WorldCompiler Python Syntax & Unit Tests (`worldcompiler-python-tests`)** — Syntax-checks all Python modules under `WorldCompiler/` and runs the 8 self-contained `unittest` suites that do not require gitignored `WorldData/` artifacts.
+3. **WorldCompiler Python Syntax & Unit Tests (`worldcompiler-python-tests`)** — Syntax-checks all Python modules under `WorldCompiler/` and runs the 7 self-contained `unittest` suites (`58` tests) that do not require gitignored `WorldData/` or external `AssetPipeline/` artifacts.
 
 ## Full Unreal Engine 5.3 UBT Compilation
 
