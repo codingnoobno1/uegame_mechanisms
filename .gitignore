@@ -9,3 +9,5 @@ __pycache__/
 *.uasset
 *.umap
 WorldCompiler/WorldData/
+Docs/Story/
+Docs/plans/Story/
