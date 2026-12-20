@@ -1,4 +1,5 @@
 #include "TricityEquipmentManagerComponent.h"
+#include "TricityProjectile.h"
 #include "TricityWeaponBase.h"
 #include "TricityHealthComponent.h"
 #include "TricityInventoryComponent.h"
@@ -46,6 +47,7 @@ void UTricityEquipmentManagerComponent::GetLifetimeReplicatedProps(TArray<FLifet
 	DOREPLIFETIME(UTricityEquipmentManagerComponent, ActiveCategory);
 	DOREPLIFETIME(UTricityEquipmentManagerComponent, ActiveSlot);
 	DOREPLIFETIME(UTricityEquipmentManagerComponent, bIsHolstered);
+	DOREPLIFETIME(UTricityEquipmentManagerComponent, bIsAiming);
 	DOREPLIFETIME(UTricityEquipmentManagerComponent, AnimState);
 	DOREPLIFETIME(UTricityEquipmentManagerComponent, ReplicatedMagAmmo);
 	DOREPLIFETIME(UTricityEquipmentManagerComponent, ReplicatedMaxMag);
@@ -109,6 +111,38 @@ void UTricityEquipmentManagerComponent::RegisterDefaultFictionalWeapons()
 	Machete.HolsterRelativeOffset = FTransform(FRotator(90.0, 0.0, 0.0), FVector(0.0, 10.0, -4.0), FVector(0.95, 0.28, 0.35));
 	BuiltinSpecs.Add(Machete.WeaponId, Machete);
 	BuiltinSpecs.Add(TEXT("item.weapon.tactical_machete"), Machete);
+
+	// 3. Fictional ballistic projectile rifle (Blaster-pattern muzzle-to-crosshair projectile convergence + ADS zoom)
+	FTricityWeaponSpec Carbine;
+	Carbine.WeaponId = TEXT("wep.tricity_carbine");
+	Carbine.DisplayName = TEXT("Tricity Mk-4 Carbine");
+	Carbine.RarityLabel = TEXT("EPIC");
+	Carbine.Category = ETricityWeaponCategory::LongRange;
+	Carbine.EquipmentSlot = ETricityEquipmentSlot::PrimaryRanged;
+	Carbine.FireCooldownSec = 0.12f;
+	Carbine.MaxMagazine = 30;
+	Carbine.ReloadDurationSec = 1.75f;
+	Carbine.BaseGameplayDamage = 18.0f;
+	Carbine.EffectiveRangeCm = 9000.0f;
+	Carbine.AbstractAmmoItemId = TEXT("item.ammo.9mm_abstract");
+	Carbine.InventoryItemId = TEXT("item.weapon.tricity_carbine");
+	Carbine.WeaponSkeletalMesh = TSoftObjectPtr<USkeletalMesh>(FSoftObjectPath(TEXT("/Game/FPWeapon/Mesh/SK_FPGun.SK_FPGun")));
+	Carbine.FireSoundAsset = TSoftObjectPtr<USoundBase>(FSoftObjectPath(TEXT("/Game/FPWeapon/Audio/FirstPersonTemplateWeaponFire02.FirstPersonTemplateWeaponFire02")));
+	Carbine.EquipSocketName = TEXT("hand_r");
+	Carbine.HolsterSocketName = TEXT("spine_03");
+	Carbine.EquipRelativeOffset = FTransform(FRotator(0.0, 90.0, 0.0), FVector(6.0, 2.0, 2.0), FVector(0.82, 0.72, 0.72));
+	Carbine.HolsterRelativeOffset = FTransform(FRotator(15.0, 0.0, 90.0), FVector(-14.0, 12.0, 10.0), FVector(0.82, 0.72, 0.72));
+	Carbine.bUseProjectileFire = true;
+	Carbine.ProjectileClass = ATricityProjectile::StaticClass();
+	Carbine.ProjectileSpeedCmPerSec = 22000.0f;
+	Carbine.ZoomedFOV = 56.0f;
+	Carbine.ZoomInterpSpeed = 20.0f;
+	Carbine.RecoilPitchDeg = 0.65f;
+	Carbine.RecoilYawJitterDeg = 0.24f;
+	Carbine.BaseCrosshairSpreadPx = 9.0f;
+	Carbine.AimCrosshairSpreadPx = 2.0f;
+	BuiltinSpecs.Add(Carbine.WeaponId, Carbine);
+	BuiltinSpecs.Add(TEXT("item.weapon.tricity_carbine"), Carbine);
 }
 
 void UTricityEquipmentManagerComponent::RegisterWeaponDefinition(const UTricityWeaponDefinition* Def)
@@ -134,6 +168,15 @@ void UTricityEquipmentManagerComponent::RegisterWeaponDefinition(const UTricityW
 	Spec.EquipRelativeOffset = Def->EquipRelativeOffset;
 	Spec.HolsterRelativeOffset = Def->HolsterRelativeOffset;
 	Spec.WeaponStateTag = Def->WeaponStateTag;
+	Spec.bUseProjectileFire = Def->bUseProjectileFire;
+	Spec.ProjectileClass = Def->ProjectileClass;
+	Spec.ProjectileSpeedCmPerSec = Def->ProjectileSpeedCmPerSec;
+	Spec.ZoomedFOV = Def->ZoomedFOV;
+	Spec.ZoomInterpSpeed = Def->ZoomInterpSpeed;
+	Spec.RecoilPitchDeg = Def->RecoilPitchDeg;
+	Spec.RecoilYawJitterDeg = Def->RecoilYawJitterDeg;
+	Spec.BaseCrosshairSpreadPx = Def->BaseCrosshairSpreadPx;
+	Spec.AimCrosshairSpreadPx = Def->AimCrosshairSpreadPx;
 	BuiltinSpecs.Add(Spec.WeaponId, Spec);
 	if (!Spec.InventoryItemId.IsNone())
 	{
@@ -249,6 +292,7 @@ void UTricityEquipmentManagerComponent::UnequipWeapon()
 	ActiveCategory = ETricityWeaponCategory::NonCombatTool;
 	ActiveSlot = ETricityEquipmentSlot::Unarmed;
 	bIsHolstered = false;
+	bIsAiming = false;
 	AnimState = ETricityWeaponAnimState::Unarmed;
 	State = tricity::domain::WeaponState{};
 	ActiveEquipmentTags.Reset();
@@ -261,6 +305,10 @@ bool UTricityEquipmentManagerComponent::SetHolstered(bool bNewHolstered)
 {
 	if (!IsAuthoritative() || !bHasActiveSpec) return false;
 	bIsHolstered = bNewHolstered;
+	if (bIsHolstered)
+	{
+		bIsAiming = false;
+	}
 	AnimState = bIsHolstered ? ETricityWeaponAnimState::Holstered : ETricityWeaponAnimState::EquippedIdle;
 	RefreshVisualWeaponAttachment();
 	OnWeaponEquippedChanged.Broadcast(EquippedWeaponId, ActiveCategory);
@@ -325,8 +373,100 @@ bool UTricityEquipmentManagerComponent::SelectWeaponWheelIndex(int32 WheelIndex)
 
 void UTricityEquipmentManagerComponent::SetAiming(bool bNewAiming)
 {
-	if (!IsAuthoritative() || !bHasActiveSpec || bIsHolstered) return;
-	AnimState = bNewAiming ? ETricityWeaponAnimState::Aiming : ETricityWeaponAnimState::EquippedIdle;
+	const bool bAllowAim = bNewAiming && IsRangedWeaponReady();
+	bIsAiming = bAllowAim;
+	if (!IsAuthoritative())
+	{
+		Server_SetAiming(bAllowAim);
+		return;
+	}
+	if (!bHasActiveSpec || bIsHolstered)
+	{
+		bIsAiming = false;
+		return;
+	}
+	AnimState = bIsAiming ? ETricityWeaponAnimState::Aiming : ETricityWeaponAnimState::EquippedIdle;
+}
+
+bool UTricityEquipmentManagerComponent::IsRangedWeaponReady() const
+{
+	return !EquippedWeaponId.IsNone()
+		&& !bIsHolstered
+		&& (ActiveCategory == ETricityWeaponCategory::HandheldRanged || ActiveCategory == ETricityWeaponCategory::LongRange);
+}
+
+float UTricityEquipmentManagerComponent::GetDesiredZoomFOV(float DefaultFOV) const
+{
+	if (!bIsAiming || !IsRangedWeaponReady())
+	{
+		return DefaultFOV;
+	}
+	FTricityWeaponSpec Spec;
+	if (GetWeaponSpec(EquippedWeaponId, Spec) && Spec.ZoomedFOV > 20.0f)
+	{
+		return Spec.ZoomedFOV;
+	}
+	return 62.0f;
+}
+
+float UTricityEquipmentManagerComponent::GetZoomInterpSpeed() const
+{
+	FTricityWeaponSpec Spec;
+	if (GetWeaponSpec(EquippedWeaponId, Spec) && Spec.ZoomInterpSpeed > 1.0f)
+	{
+		return Spec.ZoomInterpSpeed;
+	}
+	return 18.0f;
+}
+
+void UTricityEquipmentManagerComponent::GetRecoilImpulse(float& OutPitchDeg, float& OutYawDeg) const
+{
+	FTricityWeaponSpec Spec;
+	const bool bFound = GetWeaponSpec(EquippedWeaponId, Spec);
+	const float AimScale = bIsAiming ? 0.65f : 1.0f;
+	const float BasePitch = bFound ? Spec.RecoilPitchDeg : 0.85f;
+	const float BaseYaw = bFound ? Spec.RecoilYawJitterDeg : 0.28f;
+	OutPitchDeg = BasePitch * AimScale;
+	OutYawDeg = FMath::FRandRange(-BaseYaw, BaseYaw) * AimScale;
+}
+
+FTricityCrosshairState UTricityEquipmentManagerComponent::ComputeCrosshairState(float VelocityRatio, bool bIsInAir, bool bTargetUnderCrosshair) const
+{
+	FTricityCrosshairState Out;
+	Out.bShowCrosshair = IsRangedWeaponReady();
+	Out.bIsAiming = bIsAiming && Out.bShowCrosshair;
+	Out.bTargetInSight = bTargetUnderCrosshair && Out.bShowCrosshair;
+	if (!Out.bShowCrosshair)
+	{
+		Out.SpreadPx = 0.0f;
+		return Out;
+	}
+	FTricityWeaponSpec Spec;
+	const bool bFound = GetWeaponSpec(EquippedWeaponId, Spec);
+	const float BaseSpread = Out.bIsAiming
+		? (bFound ? Spec.AimCrosshairSpreadPx : 2.5f)
+		: (bFound ? Spec.BaseCrosshairSpreadPx : 8.0f);
+	const float MoveSpread = FMath::Clamp(VelocityRatio, 0.0f, 1.5f) * (Out.bIsAiming ? 4.0f : 12.0f);
+	const float AirSpread = bIsInAir ? (Out.bIsAiming ? 6.0f : 16.0f) : 0.0f;
+	Out.SpreadPx = FMath::Clamp(BaseSpread + MoveSpread + AirSpread + LocalShootingBloomPx, 1.5f, 44.0f);
+	return Out;
+}
+
+void UTricityEquipmentManagerComponent::NotifyLocalShotFired()
+{
+	LocalShootingBloomPx = FMath::Min(LocalShootingBloomPx + (bIsAiming ? 3.5f : 7.5f), 22.0f);
+}
+
+void UTricityEquipmentManagerComponent::DecayCrosshairBloom(float DeltaSeconds)
+{
+	if (LocalShootingBloomPx > 0.0f && DeltaSeconds > 0.0f)
+	{
+		LocalShootingBloomPx = FMath::FInterpTo(LocalShootingBloomPx, 0.0f, DeltaSeconds, 12.0f);
+		if (LocalShootingBloomPx < 0.05f)
+		{
+			LocalShootingBloomPx = 0.0f;
+		}
+	}
 }
 
 void UTricityEquipmentManagerComponent::HandleEquipmentAnimNotifyTag(FGameplayTag NotifyTag, uint8 NotifyEventCode)
@@ -456,6 +596,33 @@ bool UTricityEquipmentManagerComponent::TryFireAuthoritative(FVector AimOrigin, 
 			bBlockingHit = World->SweepSingleByChannel(
 				Hit, AuthOrigin, ImpactPoint, FQuat::Identity, ECC_Visibility,
 				FCollisionShape::MakeSphere(48.0f), QueryParams);
+		}
+		else if (ActiveSpec.bUseProjectileFire)
+		{
+			// Blaster muzzle-to-crosshair convergence: trace camera aim ray first, then fire projectile from muzzle to impact point
+			FVector ConvergePoint = ImpactPoint;
+			if (World->LineTraceSingleByChannel(Hit, AuthOrigin, ImpactPoint, ECC_Visibility, QueryParams))
+			{
+				ConvergePoint = Hit.ImpactPoint;
+			}
+			const FVector MuzzleLoc = SpawnedWeaponActor
+				? SpawnedWeaponActor->GetMuzzleWorldTransform().GetLocation()
+				: AuthOrigin;
+			FVector ProjDir = (ConvergePoint - MuzzleLoc).GetSafeNormal();
+			if (ProjDir.IsNearlyZero())
+			{
+				ProjDir = SafeDir;
+			}
+			UClass* SpawnCls = ActiveSpec.ProjectileClass ? ActiveSpec.ProjectileClass.Get() : ATricityProjectile::StaticClass();
+			FActorSpawnParameters SpawnParams;
+			SpawnParams.Owner = GetOwner();
+			SpawnParams.Instigator = Cast<APawn>(GetOwner());
+			SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			if (ATricityProjectile* Proj = World->SpawnActor<ATricityProjectile>(SpawnCls, MuzzleLoc, ProjDir.Rotation(), SpawnParams))
+			{
+				Proj->ConfigureProjectile(ActiveSpec.BaseGameplayDamage, ActiveSpec.ProjectileSpeedCmPerSec, ActiveSpec.DisplayName, SpawnedWeaponActor);
+			}
+			ImpactPoint = ConvergePoint;
 		}
 		else
 		{

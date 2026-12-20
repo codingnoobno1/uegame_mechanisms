@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "TricityEquipmentManagerComponent.h"
 #include "TricityVehicleInteractionTypes.h"
 #include "TricityMultiplayerCharacter.generated.h"
 
@@ -25,6 +26,7 @@ class TRICITYNETWORK_API ATricityMultiplayerCharacter : public ACharacter
 public:
 	ATricityMultiplayerCharacter();
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tricity|Camera")
@@ -54,6 +56,22 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Movement")
 	void ToggleCrouch();
+
+	// ---- Blaster-Style Aiming, ADS Zoom, Recoil & Crosshair Queries ----
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Combat")
+	void RequestSetAiming(bool bNewAiming);
+
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Combat")
+	void ApplyLocalFireRecoil();
+
+	UFUNCTION(BlueprintPure, Category = "Tricity|Combat")
+	bool IsAiming() const;
+
+	UFUNCTION(BlueprintPure, Category = "Tricity|Combat")
+	float GetAimOffsetPitch() const { return CachedAimOffsetPitch; }
+
+	UFUNCTION(BlueprintPure, Category = "Tricity|Combat")
+	FTricityCrosshairState GetCurrentCrosshairState() const;
 
 	// ---- Authoritative World Interaction (Pickups, Vehicles, Interactables) ----
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Interact")
@@ -91,4 +109,15 @@ private:
 	UFUNCTION() void HandleItemConsumed(FName ItemId, float HealAmount, int32 RemainingQty);
 	UFUNCTION() void HandleEliminated(AActor* Victim, AActor* Eliminator);
 	void ApplyMovementSpeedForSprint();
+	void UpdateAdsCameraAndAiming(float DeltaSeconds);
+	void UpdateLocalCrosshairTargetCheck(float DeltaSeconds);
+
+	float DefaultCameraFOV = 90.0f;
+	float DefaultArmLength = 340.0f;
+	float AdsArmLength = 210.0f;
+	FVector DefaultSocketOffset = FVector(0.0f, 45.0f, 65.0f);
+	FVector AdsSocketOffset = FVector(0.0f, 62.0f, 68.0f);
+	float CachedAimOffsetPitch = 0.0f;
+	float CrosshairTraceAccumSec = 0.0f;
+	bool bCrosshairOverDamageable = false;
 };

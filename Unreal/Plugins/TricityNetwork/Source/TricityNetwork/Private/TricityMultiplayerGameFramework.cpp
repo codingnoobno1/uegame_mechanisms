@@ -147,9 +147,12 @@ void ATricityMultiplayerPlayerController::SetupInputComponent()
 	InputComponent->BindKey(EKeys::LeftShift, IE_Released, this, &ATricityMultiplayerPlayerController::SprintReleased);
 	InputComponent->BindKey(EKeys::C, IE_Pressed, this, &ATricityMultiplayerPlayerController::CrouchPressed);
 	InputComponent->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &ATricityMultiplayerPlayerController::ActionFireWeapon);
+	InputComponent->BindKey(EKeys::RightMouseButton, IE_Pressed, this, &ATricityMultiplayerPlayerController::ActionAimPressed);
+	InputComponent->BindKey(EKeys::RightMouseButton, IE_Released, this, &ATricityMultiplayerPlayerController::ActionAimReleased);
 	InputComponent->BindKey(EKeys::R, IE_Pressed, this, &ATricityMultiplayerPlayerController::ActionReloadWeapon);
 	InputComponent->BindKey(EKeys::One, IE_Pressed, this, &ATricityMultiplayerPlayerController::ActionEquipSlot1);
 	InputComponent->BindKey(EKeys::Two, IE_Pressed, this, &ATricityMultiplayerPlayerController::ActionEquipSlot2);
+	InputComponent->BindKey(EKeys::Three, IE_Pressed, this, &ATricityMultiplayerPlayerController::ActionEquipSlot3);
 	InputComponent->BindKey(EKeys::I, IE_Pressed, this, &ATricityMultiplayerPlayerController::ActionToggleInventory);
 	InputComponent->BindKey(EKeys::Tab, IE_Pressed, this, &ATricityMultiplayerPlayerController::ActionToggleInventory);
 	InputComponent->BindKey(EKeys::M, IE_Pressed, this, &ATricityMultiplayerPlayerController::ActionToggleMap);
@@ -282,8 +285,30 @@ void ATricityMultiplayerPlayerController::ActionFireWeapon()
 		{
 			FVector ViewLoc; FRotator ViewRot;
 			GetPlayerViewPoint(ViewLoc, ViewRot);
+			if (Char->EquipmentComponent->IsRangedWeaponReady() && Char->EquipmentComponent->GetMagAmmo() > 0 && !Char->EquipmentComponent->IsReloading())
+			{
+				Char->EquipmentComponent->NotifyLocalShotFired();
+				Char->ApplyLocalFireRecoil();
+			}
 			Char->EquipmentComponent->Server_RequestFire(ViewLoc, ViewRot.Vector());
 		}
+	}
+}
+
+void ATricityMultiplayerPlayerController::ActionAimPressed()
+{
+	if (bShowMouseCursor) return;
+	if (ATricityMultiplayerCharacter* Char = Cast<ATricityMultiplayerCharacter>(GetPawn()))
+	{
+		Char->RequestSetAiming(true);
+	}
+}
+
+void ATricityMultiplayerPlayerController::ActionAimReleased()
+{
+	if (ATricityMultiplayerCharacter* Char = Cast<ATricityMultiplayerCharacter>(GetPawn()))
+	{
+		Char->RequestSetAiming(false);
 	}
 }
 
@@ -311,6 +336,14 @@ void ATricityMultiplayerPlayerController::ActionEquipSlot2()
 	if (ATricityMultiplayerCharacter* Char = Cast<ATricityMultiplayerCharacter>(GetPawn()))
 	{
 		if (Char->EquipmentComponent) Char->EquipmentComponent->Server_EquipWeaponById(TEXT("wep.tactical_machete"));
+	}
+}
+
+void ATricityMultiplayerPlayerController::ActionEquipSlot3()
+{
+	if (ATricityMultiplayerCharacter* Char = Cast<ATricityMultiplayerCharacter>(GetPawn()))
+	{
+		if (Char->EquipmentComponent) Char->EquipmentComponent->Server_EquipWeaponById(TEXT("wep.tricity_carbine"));
 	}
 }
 
@@ -399,6 +432,14 @@ void ATricityMultiplayerPlayerController::TricityFire()
 			const FVector Origin = Char->GetActorLocation() + FVector(0.0f, 0.0f, 60.0f);
 			Char->EquipmentComponent->Server_RequestFire(Origin, Char->GetActorForwardVector());
 		}
+	}
+}
+
+void ATricityMultiplayerPlayerController::TricityAim(bool bEnable)
+{
+	if (ATricityMultiplayerCharacter* Char = GetOwnedTricityCharacter())
+	{
+		Char->RequestSetAiming(bEnable);
 	}
 }
 

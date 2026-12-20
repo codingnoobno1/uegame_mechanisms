@@ -6,12 +6,24 @@
 #include "TricityDomainKernel.h"
 #include "TricityEquipmentManagerComponent.generated.h"
 
+class ATricityProjectile;
 class ATricityWeaponBase;
 class UAnimMontage;
 class USkeletalMesh;
 class USoundBase;
 class UStaticMesh;
 class UTricityInventoryComponent;
+
+/** Dynamic Blaster-style HUD crosshair snapshot consumed by TricityUI / Slate HUD. */
+USTRUCT(BlueprintType)
+struct TRICITYWEAPONS_API FTricityCrosshairState
+{
+	GENERATED_BODY()
+	UPROPERTY(BlueprintReadOnly) bool bShowCrosshair = false;
+	UPROPERTY(BlueprintReadOnly) bool bIsAiming = false;
+	UPROPERTY(BlueprintReadOnly) bool bTargetInSight = false;
+	UPROPERTY(BlueprintReadOnly) float SpreadPx = 6.0f;
+};
 
 UENUM(BlueprintType)
 enum class ETricityWeaponCategory : uint8 { Melee, HandheldRanged, LongRange, NonCombatTool, Throwable };
@@ -61,6 +73,15 @@ struct TRICITYWEAPONS_API FTricityWeaponSpec
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) FTransform EquipRelativeOffset = FTransform(FRotator(0.0, 90.0, 0.0), FVector(6.0, 2.0, 2.0), FVector(0.65, 0.65, 0.65));
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) FTransform HolsterRelativeOffset = FTransform(FRotator(0.0, 0.0, 90.0), FVector(-14.0, 10.0, 8.0), FVector(0.65, 0.65, 0.65));
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) FGameplayTag WeaponStateTag;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) bool bUseProjectileFire = false;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) TSubclassOf<ATricityProjectile> ProjectileClass;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float ProjectileSpeedCmPerSec = 18000.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float ZoomedFOV = 62.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float ZoomInterpSpeed = 18.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float RecoilPitchDeg = 0.85f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float RecoilYawJitterDeg = 0.28f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float BaseCrosshairSpreadPx = 8.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float AimCrosshairSpreadPx = 2.5f;
 };
 
 UCLASS(BlueprintType)
@@ -93,6 +114,15 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) TSoftObjectPtr<UAnimMontage> FireMontage;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) TSoftObjectPtr<UAnimMontage> ReloadMontage;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) TSoftObjectPtr<UStaticMesh> PlaceholderMesh;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) bool bUseProjectileFire = false;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) TSubclassOf<ATricityProjectile> ProjectileClass;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float ProjectileSpeedCmPerSec = 18000.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float ZoomedFOV = 62.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float ZoomInterpSpeed = 18.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float RecoilPitchDeg = 0.85f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float RecoilYawJitterDeg = 0.28f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float BaseCrosshairSpreadPx = 8.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly) float AimCrosshairSpreadPx = 2.5f;
 };
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnTricityWeaponFired, FName, WeaponId, int32, RemainingMag);
@@ -154,6 +184,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") ETricityEquipmentSlot GetActiveSlot() const { return ActiveSlot; }
 	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") ETricityWeaponAnimState GetAnimState() const { return AnimState; }
 	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") bool IsHolstered() const { return bIsHolstered; }
+	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") bool IsAiming() const { return bIsAiming; }
+	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") bool IsRangedWeaponReady() const;
+	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") float GetDesiredZoomFOV(float DefaultFOV = 90.0f) const;
+	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") float GetZoomInterpSpeed() const;
+	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") void GetRecoilImpulse(float& OutPitchDeg, float& OutYawDeg) const;
+	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") FTricityCrosshairState ComputeCrosshairState(float VelocityRatio, bool bIsInAir, bool bTargetUnderCrosshair) const;
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Weapons") void NotifyLocalShotFired();
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Weapons") void DecayCrosshairBloom(float DeltaSeconds);
 	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") int32 GetMagAmmo() const { return ReplicatedMagAmmo; }
 	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") int32 GetMaxMagAmmo() const { return ReplicatedMaxMag; }
 	UFUNCTION(BlueprintPure, Category = "Tricity|Weapons") bool IsReloading() const { return bIsReloading; }
@@ -178,6 +216,7 @@ private:
 	UPROPERTY(Replicated) ETricityWeaponCategory ActiveCategory = ETricityWeaponCategory::NonCombatTool;
 	UPROPERTY(Replicated) ETricityEquipmentSlot ActiveSlot = ETricityEquipmentSlot::Unarmed;
 	UPROPERTY(ReplicatedUsing = OnRep_Holstered) bool bIsHolstered = false;
+	UPROPERTY(Replicated) bool bIsAiming = false;
 	UPROPERTY(Replicated) ETricityWeaponAnimState AnimState = ETricityWeaponAnimState::Unarmed;
 	UPROPERTY(Replicated) int32 ReplicatedMagAmmo = 0;
 	UPROPERTY(Replicated) int32 ReplicatedMaxMag = 0;
@@ -192,6 +231,7 @@ private:
 	FTricityWeaponSpec ActiveSpec;
 	bool bHasActiveSpec = false;
 	double LastMeleeSwingSec = -10.0;
+	float LocalShootingBloomPx = 0.0f;
 	tricity::domain::WeaponState State;
 
 	UFUNCTION() void OnRep_EquippedWeapon();

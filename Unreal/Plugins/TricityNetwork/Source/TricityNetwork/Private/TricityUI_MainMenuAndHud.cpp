@@ -22,6 +22,7 @@
 #include "WheeledVehiclePawn.h"
 
 #if !UE_SERVER
+#include "Rendering/SlateRenderTransform.h"
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SEditableTextBox.h"
@@ -667,6 +668,47 @@ namespace
 						]
 					]
 				]
+				// Center-Screen Dynamic Blaster-Style Crosshair (HitTestInvisible, zero per-frame allocations)
+				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+				[
+					SAssignNew(CrosshairRoot, SOverlay)
+					.Visibility(EVisibility::Collapsed)
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[
+						SNew(SBox).WidthOverride(2.0f).HeightOverride(2.0f)
+						[
+							SAssignNew(CrosshairDot, SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor::White)
+						]
+					]
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[
+						SNew(SBox).WidthOverride(2.0f).HeightOverride(10.0f)
+						[
+							SAssignNew(CrosshairTop, SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor::White)
+						]
+					]
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[
+						SNew(SBox).WidthOverride(2.0f).HeightOverride(10.0f)
+						[
+							SAssignNew(CrosshairBottom, SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor::White)
+						]
+					]
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[
+						SNew(SBox).WidthOverride(10.0f).HeightOverride(2.0f)
+						[
+							SAssignNew(CrosshairLeft, SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor::White)
+						]
+					]
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+					[
+						SNew(SBox).WidthOverride(10.0f).HeightOverride(2.0f)
+						[
+							SAssignNew(CrosshairRight, SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor::White)
+						]
+					]
+				]
 				// Bottom-Center Contextual Interaction Prompt + Keybind Hint Strip
 				+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.0f, 0.0f, 0.0f, 22.0f)
 				[
@@ -690,7 +732,7 @@ namespace
 						.Padding(FMargin(14.0f, 5.0f))
 						[
 							SNew(STextBlock)
-							.Text(FText::FromString(TEXT("[E] Interact/Car  ·  [1/2] Equip  ·  [LMB] Fire  ·  [R] Reload  ·  [I] Inventory  ·  [M] Map  ·  [P] Phone  ·  [F6] Players  ·  [F10] Menu")))
+							.Text(FText::FromString(TEXT("[E] Interact/Car  ·  [1/2/3] Equip  ·  [LMB] Fire  ·  [RMB] Aim  ·  [R] Reload  ·  [I] Inventory  ·  [M] Map  ·  [P] Phone  ·  [F10] Menu")))
 							.Font(TricityUIStyle::MakeRegularFont(10))
 							.ColorAndOpacity(TricityUIStyle::TextSecondary)
 						]
@@ -711,14 +753,15 @@ namespace
 						]
 						+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f, 0.0f, 0.0f)
 						[
-							SAssignNew(WeaponAmmoText, STextBlock).Text(FText::FromString(TEXT("[1] Vektor P9  ·  [2] Tactical Machete"))).Font(TricityUIStyle::MakeBoldFont(11)).ColorAndOpacity(TricityUIStyle::ChandigarhGold)
+							SAssignNew(WeaponAmmoText, STextBlock).Text(FText::FromString(TEXT("[1] Vektor P9  ·  [2] Machete  ·  [3] Mk-4 Carbine"))).Font(TricityUIStyle::MakeBoldFont(11)).ColorAndOpacity(TricityUIStyle::ChandigarhGold)
 						]
 					]
 				]
 			];
 
-			// Low-frequency 4 Hz refresh timer (0.25s) — avoids per-frame binding overhead!
+			// Low-frequency 4 Hz refresh timer (0.25s) for HUD text stats + smooth 30 Hz timer for crosshair spread
 			RegisterActiveTimer(0.25f, FWidgetActiveTimerDelegate::CreateSP(this, &STricityGameplayHudLayer::OnHudRefreshTick));
+			RegisterActiveTimer(0.033f, FWidgetActiveTimerDelegate::CreateSP(this, &STricityGameplayHudLayer::OnCrosshairRefreshTick));
 		}
 
 	private:
@@ -727,6 +770,43 @@ namespace
 		TSharedPtr<STextBlock> PlayerNameText, PlayerLevelText, CurrencyText, NetStatusText, LocationBarText, PromptText, WeaponTitleText, WeaponAmmoText;
 		TSharedPtr<SProgressBar> HealthBar;
 		TSharedPtr<SBorder> PromptBorder;
+		TSharedPtr<SOverlay> CrosshairRoot;
+		TSharedPtr<SBorder> CrosshairDot, CrosshairTop, CrosshairBottom, CrosshairLeft, CrosshairRight;
+
+		EActiveTimerReturnType OnCrosshairRefreshTick(double, float)
+		{
+			if (!CrosshairRoot.IsValid()) return EActiveTimerReturnType::Continue;
+			UGameInstance* Inst = GI.Get();
+			UWorld* W = Inst ? Inst->GetWorld() : nullptr;
+			APlayerController* PC = W ? W->GetFirstPlayerController() : nullptr;
+			ATricityMultiplayerCharacter* Char = PC ? Cast<ATricityMultiplayerCharacter>(PC->GetPawn()) : nullptr;
+			if (!PC || PC->bShowMouseCursor || !Char)
+			{
+				CrosshairRoot->SetVisibility(EVisibility::Collapsed);
+				return EActiveTimerReturnType::Continue;
+			}
+			const FTricityCrosshairState CH = Char->GetCurrentCrosshairState();
+			if (!CH.bShowCrosshair)
+			{
+				CrosshairRoot->SetVisibility(EVisibility::Collapsed);
+				return EActiveTimerReturnType::Continue;
+			}
+			CrosshairRoot->SetVisibility(EVisibility::HitTestInvisible);
+			const float Off = CH.SpreadPx + 7.0f;
+			if (CrosshairTop) CrosshairTop->SetRenderTransform(FSlateRenderTransform(FVector2D(0.0f, -Off)));
+			if (CrosshairBottom) CrosshairBottom->SetRenderTransform(FSlateRenderTransform(FVector2D(0.0f, Off)));
+			if (CrosshairLeft) CrosshairLeft->SetRenderTransform(FSlateRenderTransform(FVector2D(-Off, 0.0f)));
+			if (CrosshairRight) CrosshairRight->SetRenderTransform(FSlateRenderTransform(FVector2D(Off, 0.0f)));
+			const FLinearColor Tint = CH.bTargetInSight
+				? FLinearColor(0.96f, 0.22f, 0.20f, 0.95f)
+				: (CH.bIsAiming ? FLinearColor(0.98f, 0.85f, 0.45f, 0.92f) : FLinearColor(1.0f, 1.0f, 1.0f, 0.82f));
+			if (CrosshairDot) CrosshairDot->SetBorderBackgroundColor(Tint);
+			if (CrosshairTop) CrosshairTop->SetBorderBackgroundColor(Tint);
+			if (CrosshairBottom) CrosshairBottom->SetBorderBackgroundColor(Tint);
+			if (CrosshairLeft) CrosshairLeft->SetBorderBackgroundColor(Tint);
+			if (CrosshairRight) CrosshairRight->SetBorderBackgroundColor(Tint);
+			return EActiveTimerReturnType::Continue;
+		}
 
 		EActiveTimerReturnType OnHudRefreshTick(double, float)
 		{
@@ -761,7 +841,7 @@ namespace
 						WeaponTitleText->SetText(FText::FromString(WepName.ToUpper()));
 						if (Char->EquipmentComponent->GetEquippedWeaponId().IsNone())
 						{
-							WeaponAmmoText->SetText(FText::FromString(TEXT("[1] Vektor P9  ·  [2] Tactical Machete")));
+							WeaponAmmoText->SetText(FText::FromString(TEXT("[1] Vektor P9  ·  [2] Machete  ·  [3] Mk-4 Carbine")));
 						}
 						else if (Char->EquipmentComponent->GetActiveCategory() == ETricityWeaponCategory::Melee)
 						{

@@ -58,6 +58,7 @@ void UTricityInventoryComponent::RegisterDefaultTricityCatalog()
 		{ TEXT("item.vehicle.repair_kit"), TEXT("Repair Kit"), TEXT("Tools"), TEXT("RARE"), TEXT("Restores Chaos vehicle structural durability in the field."), 3, 2.20f, NAME_None, true, 0.0f },
 		// Fictional Weapons + Abstract Game Ammo
 		{ TEXT("item.weapon.vektor_p9"), TEXT("Vektor P9"), TEXT("Weapons"), TEXT("RARE"), TEXT("Fictional compact sidearm for Tricity simulation testing."), 1, 1.15f, TEXT("PrimaryWeapon"), false, 0.0f },
+		{ TEXT("item.weapon.tricity_carbine"), TEXT("Tricity Mk-4 Carbine"), TEXT("Weapons"), TEXT("EPIC"), TEXT("Fictional ballistic projectile carbine with ADS optics."), 1, 3.10f, TEXT("PrimaryWeapon"), false, 0.0f },
 		{ TEXT("item.weapon.tactical_machete"), TEXT("Tactical Machete"), TEXT("Weapons"), TEXT("UNCOMMON"), TEXT("Fictional close-quarters utility blade."), 1, 0.90f, TEXT("MeleeWeapon"), false, 0.0f },
 		{ TEXT("item.ammo.9mm_abstract"), TEXT("9mm Ammo"), TEXT("Weapons"), TEXT("COMMON"), TEXT("Abstract simulation rounds for Vektor P9."), 120, 0.01f, NAME_None, false, 0.0f },
 		// Legacy Phase 3C alias support

@@ -14,6 +14,7 @@
 #include "Engine/SkeletalMesh.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
@@ -21,6 +22,7 @@
 
 ATricityMultiplayerCharacter::ATricityMultiplayerCharacter()
 {
+	PrimaryActorTick.bCanEverTick = true;
 	bReplicates = true;
 	SetReplicateMovement(true);
 	NetUpdateFrequency = 30.0f;
@@ -96,6 +98,35 @@ void ATricityMultiplayerCharacter::BeginPlay()
 			HealthComponent->OnEliminated.AddDynamic(this, &ATricityMultiplayerCharacter::HandleEliminated);
 		}
 	}
+	if (FollowCamera)
+	{
+		DefaultCameraFOV = FollowCamera->FieldOfView;
+	}
+	if (CameraBoom)
+	{
+		DefaultArmLength = CameraBoom->TargetArmLength;
+		DefaultSocketOffset = CameraBoom->SocketOffset;
+	}
+}
+
+void ATricityMultiplayerCharacter::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	// Normalized aim pitch [-90, +90] replicated via Pawn's RemoteViewPitch for upper-body Aim Offset blendspaces
+	float Pitch = GetBaseAimRotation().Pitch;
+	if (Pitch > 180.0f)
+	{
+		Pitch -= 360.0f;
+	}
+	CachedAimOffsetPitch = FMath::Clamp(Pitch, -90.0f, 90.0f);
+
+	if (EquipmentComponent)
+	{
+		EquipmentComponent->DecayCrosshairBloom(DeltaSeconds);
+	}
+	UpdateAdsCameraAndAiming(DeltaSeconds);
+	UpdateLocalCrosshairTargetCheck(DeltaSeconds);
 }
 
 void ATricityMultiplayerCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -110,6 +141,7 @@ void ATricityMultiplayerCharacter::GrantStarterLoadoutIfEmpty()
 	if (!HasAuthority() || !InventoryComponent) return;
 	if (InventoryComponent->GetUsedSlots() > 0) return;
 	InventoryComponent->AddItem(TEXT("item.weapon.vektor_p9"), 1, TEXT("starter_vektor_p9"));
+	InventoryComponent->AddItem(TEXT("item.weapon.tricity_carbine"), 1, TEXT("starter_carbine"));
 	InventoryComponent->AddItem(TEXT("item.weapon.tactical_machete"), 1, TEXT("starter_machete"));
 	InventoryComponent->AddItem(TEXT("item.ammo.9mm_abstract"), 60, TEXT("starter_ammo"));
 	InventoryComponent->AddItem(TEXT("item.medical.first_aid"), 2, TEXT("starter_medkit"));
@@ -156,6 +188,129 @@ void ATricityMultiplayerCharacter::ToggleCrouch()
 {
 	if (bIsCrouched) UnCrouch();
 	else Crouch();
+}
+
+void ATricityMultiplayerCharacter::RequestSetAiming(bool bNewAiming)
+{
+	if (!EquipmentComponent)
+	{
+		return;
+	}
+	if (bNewAiming && bIsSprinting)
+	{
+		RequestSetSprinting(false);
+	}
+	EquipmentComponent->SetAiming(bNewAiming);
+	ApplyMovementSpeedForSprint();
+}
+
+void ATricityMultiplayerCharacter::ApplyLocalFireRecoil()
+{
+	if (!IsLocallyControlled() || !EquipmentComponent || !EquipmentComponent->IsRangedWeaponReady())
+	{
+		return;
+	}
+	float PitchDeg = 0.0f;
+	float YawDeg = 0.0f;
+	EquipmentComponent->GetRecoilImpulse(PitchDeg, YawDeg);
+	AddControllerPitchInput(-PitchDeg * 0.45f);
+	AddControllerYawInput(YawDeg * 0.45f);
+}
+
+bool ATricityMultiplayerCharacter::IsAiming() const
+{
+	return EquipmentComponent && EquipmentComponent->IsAiming();
+}
+
+FTricityCrosshairState ATricityMultiplayerCharacter::GetCurrentCrosshairState() const
+{
+	if (!EquipmentComponent)
+	{
+		return FTricityCrosshairState{};
+	}
+	const UCharacterMovementComponent* Move = GetCharacterMovement();
+	const float Speed2D = GetVelocity().Size2D();
+	const float MaxRefSpeed = (Move && Move->MaxWalkSpeed > 1.0f) ? Move->MaxWalkSpeed : 420.0f;
+	const bool bInAir = Move ? Move->IsFalling() : false;
+	return EquipmentComponent->ComputeCrosshairState(Speed2D / MaxRefSpeed, bInAir, bCrosshairOverDamageable);
+}
+
+void ATricityMultiplayerCharacter::UpdateAdsCameraAndAiming(float DeltaSeconds)
+{
+	const bool bAimNow = IsAiming();
+	if (UCharacterMovementComponent* Move = GetCharacterMovement())
+	{
+		const bool bFaceAim = bAimNow;
+		if (bUseControllerRotationYaw != bFaceAim)
+		{
+			bUseControllerRotationYaw = bFaceAim;
+			Move->bOrientRotationToMovement = !bFaceAim;
+		}
+		const float TargetWalk = bAimNow ? 260.0f : (bIsSprinting ? 680.0f : 420.0f);
+		if (!FMath::IsNearlyEqual(Move->MaxWalkSpeed, TargetWalk, 1.0f))
+		{
+			Move->MaxWalkSpeed = TargetWalk;
+		}
+	}
+
+	if (!IsLocallyControlled() || IsRunningDedicatedServer())
+	{
+		return;
+	}
+	const float InterpSpeed = EquipmentComponent ? EquipmentComponent->GetZoomInterpSpeed() : 18.0f;
+	if (FollowCamera)
+	{
+		const float TargetFOV = EquipmentComponent ? EquipmentComponent->GetDesiredZoomFOV(DefaultCameraFOV) : DefaultCameraFOV;
+		FollowCamera->SetFieldOfView(FMath::FInterpTo(FollowCamera->FieldOfView, TargetFOV, DeltaSeconds, InterpSpeed));
+	}
+	if (CameraBoom)
+	{
+		const float TargetArm = bAimNow ? AdsArmLength : DefaultArmLength;
+		const FVector TargetOff = bAimNow ? AdsSocketOffset : DefaultSocketOffset;
+		CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, TargetArm, DeltaSeconds, InterpSpeed);
+		CameraBoom->SocketOffset = FMath::VInterpTo(CameraBoom->SocketOffset, TargetOff, DeltaSeconds, InterpSpeed);
+	}
+}
+
+void ATricityMultiplayerCharacter::UpdateLocalCrosshairTargetCheck(float DeltaSeconds)
+{
+	if (!IsLocallyControlled() || IsRunningDedicatedServer())
+	{
+		bCrosshairOverDamageable = false;
+		return;
+	}
+	if (!EquipmentComponent || !EquipmentComponent->IsRangedWeaponReady())
+	{
+		bCrosshairOverDamageable = false;
+		return;
+	}
+	CrosshairTraceAccumSec += DeltaSeconds;
+	if (CrosshairTraceAccumSec < 0.10f)
+	{
+		return;
+	}
+	CrosshairTraceAccumSec = 0.0f;
+
+	APlayerController* PC = Cast<APlayerController>(GetController());
+	UWorld* World = GetWorld();
+	if (!PC || !World)
+	{
+		bCrosshairOverDamageable = false;
+		return;
+	}
+	FVector ViewLoc;
+	FRotator ViewRot;
+	PC->GetPlayerViewPoint(ViewLoc, ViewRot);
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(TricityCrosshairCheck), false, this);
+	FHitResult Hit;
+	if (World->LineTraceSingleByChannel(Hit, ViewLoc, ViewLoc + ViewRot.Vector() * 9000.0f, ECC_Visibility, Params) && Hit.GetActor())
+	{
+		bCrosshairOverDamageable = (Hit.GetActor()->FindComponentByClass<UTricityHealthComponent>() != nullptr);
+	}
+	else
+	{
+		bCrosshairOverDamageable = false;
+	}
 }
 
 AActor* ATricityMultiplayerCharacter::FindBestInteractableActor(float MaxRangeCm) const

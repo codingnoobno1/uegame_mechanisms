@@ -62,9 +62,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionInteract();
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionInteractPassenger();
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionFireWeapon();
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionAimPressed();
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionAimReleased();
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionReloadWeapon();
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionEquipSlot1();
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionEquipSlot2();
+	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionEquipSlot3();
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionToggleInventory();
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionToggleMap();
 	UFUNCTION(BlueprintCallable, Category = "Tricity|Input") void ActionTogglePhone();
@@ -83,6 +86,7 @@ public:
 	UFUNCTION(Exec) void TricityInteract();
 	UFUNCTION(Exec) void TricityEquip(const FString& WeaponId);
 	UFUNCTION(Exec) void TricityFire();
+	UFUNCTION(Exec) void TricityAim(bool bEnable = true);
 	UFUNCTION(Exec) void TricityReload();
 	UFUNCTION(Exec) void TricityTransferToNearestPlayer(const FString& ItemId, int32 Quantity = 1);
 	UFUNCTION(Exec) void TricityOpenUI(const FString& LayerName);
