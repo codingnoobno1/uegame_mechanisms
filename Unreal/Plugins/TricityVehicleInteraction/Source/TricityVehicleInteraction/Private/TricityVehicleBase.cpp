@@ -10,9 +10,13 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/WorldPartitionStreamingSourceComponent.h"
+#include "Engine/CollisionProfile.h"
 #include "Engine/World.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
+#include "Sound/SoundBase.h"
+#include "UObject/ConstructorHelpers.h"
 
 ATricityVehicleBase::ATricityVehicleBase()
 {
@@ -22,6 +26,17 @@ ATricityVehicleBase::ATricityVehicleBase()
 
 	VehicleInteractionComp = CreateDefaultSubobject<UTricityVehicleInteractionComponent>(TEXT("TricityVehicleInteraction"));
 	VehicleInteractionComp->DefaultProfileHandedness = ETricityDriveHandedness::RightHandDrive;
+
+	static ConstructorHelpers::FObjectFinder<USoundBase> DoorOpenSfx(TEXT("/Game/Tricity_UT/Audio/Vehicles/Doors/SW_Veh_Door_Open.SW_Veh_Door_Open"));
+	static ConstructorHelpers::FObjectFinder<USoundBase> DoorCloseSfx(TEXT("/Game/Tricity_UT/Audio/Vehicles/Doors/SW_Veh_Door_Close.SW_Veh_Door_Close"));
+	static ConstructorHelpers::FObjectFinder<USoundBase> EngineIdleSfx(TEXT("/Game/Tricity_UT/Audio/Vehicles/Engines/SW_Veh_Engine_Idle_Loop.SW_Veh_Engine_Idle_Loop"));
+	static ConstructorHelpers::FObjectFinder<USoundBase> EngineStarterSfx(TEXT("/Game/Tricity_UT/Audio/Vehicles/Engines/SW_Veh_Engine_Starter_Crank.SW_Veh_Engine_Starter_Crank"));
+	static ConstructorHelpers::FObjectFinder<USoundBase> EngineShutoffSfx(TEXT("/Game/Tricity_UT/Audio/Vehicles/Engines/SW_Veh_Engine_Shutoff.SW_Veh_Engine_Shutoff"));
+	if (DoorOpenSfx.Succeeded()) DoorOpenSound = DoorOpenSfx.Object;
+	if (DoorCloseSfx.Succeeded()) DoorCloseSound = DoorCloseSfx.Object;
+	if (EngineIdleSfx.Succeeded()) EngineIdleLoopSound = EngineIdleSfx.Object;
+	if (EngineStarterSfx.Succeeded()) EngineStarterSound = EngineStarterSfx.Object;
+	if (EngineShutoffSfx.Succeeded()) EngineShutoffSound = EngineShutoffSfx.Object;
 
 	ExteriorRetentionStreamingSource = CreateDefaultSubobject<UWorldPartitionStreamingSourceComponent>(TEXT("ExteriorRetentionStreamingSource"));
 	ExteriorRetentionStreamingSource->DisableStreamingSource(); // Enabled automatically on MODE A/B interior entry or high-speed driving
@@ -96,6 +111,7 @@ ATricityVehicleBase::ATricityVehicleBase()
 	EngineAudioComp->SetupAttachment(GetMesh());
 	EngineAudioComp->SetRelativeLocation(FVector(150.0f, 0.0f, 60.0f));
 	EngineAudioComp->bAutoActivate = false;
+	EngineAudioComp->SetSound(EngineIdleLoopSound);
 }
 
 void ATricityVehicleBase::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -115,6 +131,8 @@ void ATricityVehicleBase::BeginPlay()
 	if (VehicleInteractionComp)
 	{
 		VehicleInteractionComp->EnsureInitialized();
+		VehicleInteractionComp->OnDoorStateChanged.AddDynamic(this, &ATricityVehicleBase::HandleDoorAudioStateChanged);
+		VehicleInteractionComp->OnIgnitionChanged.AddDynamic(this, &ATricityVehicleBase::HandleIgnitionAudioChanged);
 	}
 	if (UWorld* World = GetWorld())
 	{
@@ -129,6 +147,11 @@ void ATricityVehicleBase::BeginPlay()
 
 void ATricityVehicleBase::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	if (VehicleInteractionComp)
+	{
+		VehicleInteractionComp->OnDoorStateChanged.RemoveDynamic(this, &ATricityVehicleBase::HandleDoorAudioStateChanged);
+		VehicleInteractionComp->OnIgnitionChanged.RemoveDynamic(this, &ATricityVehicleBase::HandleIgnitionAudioChanged);
+	}
 	if (UWorld* World = GetWorld())
 	{
 		if (UTricityPersistentVehicleRegistrySubsystem* Reg = World->GetSubsystem<UTricityPersistentVehicleRegistrySubsystem>())
@@ -434,6 +457,28 @@ void ATricityVehicleBase::UpdateEngineAudioAndTraction(float DeltaSeconds)
 	else if (EngineAudioComp->IsPlaying())
 	{
 		EngineAudioComp->Stop();
+	}
+}
+
+void ATricityVehicleBase::HandleDoorAudioStateChanged(FName DoorId, ETricityDoorState NewState)
+{
+	(void)DoorId;
+	if (IsRunningDedicatedServer()) return;
+	USoundBase* Sound = NewState == ETricityDoorState::Opening ? DoorOpenSound.Get()
+		: NewState == ETricityDoorState::Closing ? DoorCloseSound.Get() : nullptr;
+	if (Sound)
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, Sound, GetActorLocation());
+	}
+}
+
+void ATricityVehicleBase::HandleIgnitionAudioChanged(bool bEngineRunning)
+{
+	if (IsRunningDedicatedServer()) return;
+	USoundBase* Sound = bEngineRunning ? EngineStarterSound.Get() : EngineShutoffSound.Get();
+	if (Sound)
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, Sound, GetActorLocation());
 	}
 }
 

@@ -1,0 +1,18 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.2.0",
+  "FriendlyName": "Tricity World Runtime",
+  "Description": "Fail-closed World Partition readiness, stable feature identity, and residency timeout/recovery for Tricity worlds.",
+  "Category": "Tricity|World",
+  "CanContainContent": false,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "TricityWorldRuntime",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": []
+}

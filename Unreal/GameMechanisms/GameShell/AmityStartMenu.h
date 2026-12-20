@@ -13,6 +13,7 @@
 class SWidget;
 class SBorder;
 class UTexture2D;
+class UAudioComponent;
 class FAmityMenuInputProcessor;
 class IConsoleObject;
 
@@ -23,7 +24,11 @@ enum class EAmityMenuTab : uint8
 	Maps = 1,
 	Graphics = 2,
 	Benchmark = 3,
-	Weather = 4
+	Weather = 4,
+	Lighting = 5,  // 2026-12-01 corridor day/night lighting calibration panel (TricityLightingPanel.cpp)
+	Daylight = 6,  // 2026-12-01 Chandigarh Daylight v1: Baseline / Preview A / Preview B / Reset
+	Account = 7,   // Native first-party sign-in and server-verified storefront
+	GameTab = 8    // Continue / New Game / Load / Save
 };
 
 struct FAmityMapEntry
@@ -44,7 +49,7 @@ struct FTricityHeroArtSlot
 /**
  * Lives for the whole play session (survives OpenLevel), so:
  * 1) The start menu knows it has already been shown once on initial launch and doesn't pop up after every lift ride.
- * 2) Loaded MenuV2 hero/region/loading/gradient textures stay cached across map switches with zero GC risk or hitching.
+ * 2) Loaded MenuV2 hero, region and scrim textures stay cached across map switches.
  */
 UCLASS()
 class AMITYHORROR_API UAmitySessionState : public UGameInstanceSubsystem
@@ -63,7 +68,6 @@ public:
 	void EnsureMenuArtLoaded();
 	const TArray<FTricityHeroArtSlot>& GetHeroArtSlots() const { return HeroSlots; }
 	TSharedPtr<FSlateBrush> GetRegionBrush(int32 Index) const;
-	TSharedPtr<FSlateBrush> GetLoadingBrush(int32 Index) const;
 	TSharedPtr<FSlateBrush> GetIconBrush(const FString& Key) const;
 	TSharedPtr<FSlateBrush> GetLeftScrimBrush() const { return LeftScrimBrush; }
 	TSharedPtr<FSlateBrush> GetBottomScrimBrush() const { return BottomScrimBrush; }
@@ -75,7 +79,6 @@ private:
 
 	TArray<FTricityHeroArtSlot> HeroSlots;
 	TArray<TSharedPtr<FSlateBrush>> RegionBrushes;
-	TArray<TSharedPtr<FSlateBrush>> LoadingBrushes;
 	TMap<FString, TSharedPtr<FSlateBrush>> IconBrushes;
 	TSharedPtr<FSlateBrush> LeftScrimBrush;
 	TSharedPtr<FSlateBrush> BottomScrimBrush;
@@ -90,7 +93,7 @@ private:
  * - No hardcoded game title (TRICITY is displayed strictly as the active open-world map/region label).
  * - GTA V horizontal top-tab navigation (HOME | MAPS & REGIONS | WEATHER | GRAPHICS | BENCHMARK) with Q/E & LB/RB support.
  * - GTA VI left-rail cinematic action stack + bottom-right illustrated region/quick-control cards.
- * - Full-screen Loading Screen overlay using real Batch 2 loading artworks during OpenLevel transitions.
+ * - Sends map selection to the shared Tricity loading screen.
  * - Preserves all existing hotkeys: P / Tab / F10 / Esc / Gamepad Start (Menu), M (Minimap), F8 (Perf HUD), [ / ] (Zoom).
  */
 UCLASS()
@@ -109,6 +112,9 @@ public:
 	void ShowMenu(EAmityMenuTab InitialTab = EAmityMenuTab::Play);
 	void HideMenu();
 	void ToggleMenu();
+	/** Builds the graphics widget off-screen for development checks; never creates a window or applies settings. */
+	UFUNCTION(BlueprintCallable,Category="Amity|Graphics",meta=(DevelopmentOnly))
+	static bool CheckGraphicsWidgetBuild(UObject* WorldContextObject);
 	bool IsMenuOpen() const { return MenuWidget.IsValid(); }
 
 	void CycleTab(int32 Direction);
@@ -119,8 +125,11 @@ public:
 
 private:
 	TSharedPtr<SWidget> MenuWidget;
-	TSharedPtr<SWidget> LoadingOverlayWidget;
 	TSharedPtr<SWidget> HudCornerBarWidget;
+
+	/** Non-spatial menu ambience. Marked as UI audio so it keeps playing while the pause menu pauses the world. */
+	UPROPERTY(Transient)
+	TObjectPtr<UAudioComponent> MenuAmbienceComponent;
 
 	/** The F8 perf overlay (z 20) shows through the menu's translucent top bar; it is hidden while the menu is open. */
 	bool bPerfOverlayHiddenByMenu = false;
@@ -150,13 +159,14 @@ private:
 	bool bHeroFading = false;
 
 	FDelegateHandle BenchmarkFinishedHandle;
+	FDelegateHandle AccountCommerceChangedHandle;
 	IConsoleObject* MenuConsoleCmd = nullptr;
 
 	UAmitySessionState* GetSessionState() const;
 	void CreateHudCornerBar();
 	void DestroyHudCornerBar();
-	void ShowLoadingOverlay(const FString& DisplayName, const FString& PackagePath);
-	void DestroyLoadingOverlay();
+	void StartMenuAudio();
+	void StopMenuAudio();
 
 	void RefreshAvailableMaps();
 	FString ResolveFirstExistingMap(const TArray<FString>& Candidates) const;
@@ -169,8 +179,15 @@ private:
 	TSharedRef<SWidget> BuildHomeTab();
 	TSharedRef<SWidget> BuildMapsTab();
 	TSharedRef<SWidget> BuildWeatherTab();
+	TSharedRef<SWidget> BuildLightingTab();
+	TSharedRef<SWidget> BuildDaylightTab();
+	/** Lighting tab: world unpaused while the panel is open (auto exposure only adapts with world time). */
+	bool bLightingWorldLive = false;
+	void SetLightingWorldLive(bool bLive);
 	TSharedRef<SWidget> BuildGraphicsTab();
 	TSharedRef<SWidget> BuildBenchmarkTab();
+	TSharedRef<SWidget> BuildAccountTab();
+	TSharedRef<SWidget> BuildGameTab();
 	TSharedRef<SWidget> BuildBottomPromptBar();
 
 	TSharedRef<SWidget> BuildHeroActionButton(
@@ -201,6 +218,7 @@ private:
 	void ApplyPresetFromMenu(EAmityGraphicsPreset Preset);
 	void ApplyWorkingConfig(bool bSaveToDisk, const FString& FeedbackMsg);
 	void OnBenchmarkFinishedCallback(const FAmityBenchmarkReport& Report);
+	void HandleAccountCommerceChanged();
 
 	FReply OnPlayClicked();
 	FReply OnQuitClicked();

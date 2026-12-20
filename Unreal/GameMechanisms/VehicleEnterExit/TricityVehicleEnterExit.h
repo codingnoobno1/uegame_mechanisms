@@ -1,7 +1,14 @@
 // Tricity: get in and out of a Chaos car with the E key (minimal, no animations).
 //
+// Same player loop as vehicle-ref-research/Drivable_Car: walk up to a car, press E, possess it
+// and drive. That project does it with BPI_Interaction::fnInteract on BP_Car_Base, fired from the
+// third-person character's Interaction overlap. Its demo map says "Approach the car and press E to enter".
+// Those Blueprints are a UE 4.22 PhysX sample, so this subsystem does the same possess / hide /
+// restore on every Chaos wheeled vehicle already in this project.
+//
 // * On foot, E within reach of a car (default 1.5 m from its body) possesses the car. The on-foot
-//   character is hidden and parked; the same actor comes back when you get out.
+//   character is hidden and parked; the same actor comes back when you get out. A car held by AI
+//   or traffic is released first. A car another player is driving is left alone.
 // * In the car, E below 10 km/h puts the character beside the driver door (right-hand side first,
 //   because Indian cars are right-hand drive; then left, rear, front, roof) and parks the car.
 // * In maps whose GameMode lives under /Game/Tricity_UT/ (the lab maps), a player who starts in a car
@@ -21,6 +28,7 @@
 #include "TricityVehicleEnterExit.generated.h"
 
 class AWheeledVehiclePawn;
+class ATricityAmbientCar;
 class ACharacter;
 class APawn;
 class APlayerController;
@@ -62,6 +70,9 @@ public:
 	const FString& GetLastResult() const { return LastResult; }
 	int32 GetInteractCount() const { return InteractCount; }
 
+	/** Skip the lab's auto "start on foot" eject (loads that restore you inside a car). */
+	void SuppressStartOnFoot();
+
 private:
 	APlayerController* GetPC() const;
 	void SetupInput(APlayerController* PC);
@@ -71,7 +82,11 @@ private:
 	void CollectWalkerContexts(APawn* InWalker);
 	UClass* ResolveWalkerClass() const;
 	AWheeledVehiclePawn* FindVehicleInRange(const APawn* From, float* OutDist = nullptr) const;
-	bool FindExitSpot(AWheeledVehiclePawn* Car, float Radius, float HalfHeight, FVector& Out, FString& OutSide) const;
+	ATricityAmbientCar* FindAmbientInRange(const APawn* From, float* OutDist = nullptr) const;
+	bool IsDriveablePawn(const APawn* Pawn) const;
+	/** Drivable_Car's CanInteract: a player-occupied car is not enterable. AI and traffic are. */
+	void ReleaseAutomatedDriver(AWheeledVehiclePawn* Car) const;
+	bool FindExitSpot(AActor* Car, float Radius, float HalfHeight, FVector& Out, FString& OutSide) const;
 	void SetPrompt(const FString& Text, double HoldS);
 	void UpdatePrompt();
 	void CreatePromptWidget();
@@ -102,6 +117,7 @@ private:
 
 	bool bStartDecided = false;
 	bool bStartOnFootPending = false;
+	bool bSuppressStartOnFoot = false;
 	double Now = 0.0;
 	double InVehicleSince = -1.0;
 	double LastInteract = -10.0;

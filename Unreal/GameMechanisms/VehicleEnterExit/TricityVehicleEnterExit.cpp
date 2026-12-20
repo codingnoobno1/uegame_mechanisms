@@ -1,7 +1,11 @@
 #include "TricityVehicleEnterExit.h"
 
 #include "ChaosVehicleMovementComponent.h"
+#include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "GameFramework/Controller.h"
+#include "TricityTrafficAgentComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
@@ -14,10 +18,13 @@
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "InputAction.h"
+#include "InputActionValue.h"
+#include "InputCoreTypes.h"
 #include "InputMappingContext.h"
 #include "Misc/CommandLine.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Styling/CoreStyle.h"
+#include "TricityAmbientCar.h"
 #include "WheeledVehiclePawn.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
@@ -51,6 +58,127 @@ namespace
 		const UChaosVehicleMovementComponent* Mov = Car ? Car->GetVehicleMovementComponent() : nullptr;
 		return Mov ? FMath::Abs(Mov->GetForwardSpeed()) * 0.036f : 0.f;
 	}
+
+	bool PedalHeld(const APlayerController* PC, const TCHAR* ActionPath, const FKey& Key, const FKey& AltKey)
+	{
+		float Axis = 0.f;
+		if (const UEnhancedInputLocalPlayerSubsystem* EIS = GetEIS(PC))
+		{
+			if (const UEnhancedPlayerInput* Input = EIS->GetPlayerInput())
+			{
+				if (const UInputAction* Action = LoadObject<UInputAction>(nullptr, ActionPath))
+				{
+					Axis = FMath::Abs(Input->GetActionValue(Action).Get<float>());
+				}
+			}
+		}
+		return Axis > 0.2f || (PC && (PC->IsInputKeyDown(Key) || PC->IsInputKeyDown(AltKey)));
+	}
+
+	// Chaos keeps the last brake and a pending reverse shift after you come to a stop, so W does nothing
+	// until that latch is cleared. Gas also puts a flipped car back on its wheels.
+	void ReleaseStuckStop(APlayerController* PC, AWheeledVehiclePawn* Car)
+	{
+		UChaosVehicleMovementComponent* Mov = Car ? Car->GetVehicleMovementComponent() : nullptr;
+		if (!Mov || !PC)
+		{
+			return;
+		}
+		const bool bThrottle = PedalHeld(PC, TEXT("/Game/VehicleTemplate/Input/Actions/IA_Throttle.IA_Throttle"), EKeys::W, EKeys::Up);
+		const bool bBrake = PedalHeld(PC, TEXT("/Game/VehicleTemplate/Input/Actions/IA_Brake.IA_Brake"), EKeys::S, EKeys::Down);
+		const bool bHandbrake = PedalHeld(PC, TEXT("/Game/VehicleTemplate/Input/Actions/IA_Handbrake.IA_Handbrake"), EKeys::SpaceBar, EKeys::SpaceBar);
+		const float Kph = SpeedKph(Car);
+		USkeletalMeshComponent* Mesh = Car->GetMesh();
+
+		if (Car->GetActorUpVector().Z < 0.35f && Kph < 12.f && (bThrottle || bBrake))
+		{
+			const FRotator Flat(0.f, Car->GetActorRotation().Yaw, 0.f);
+			Car->SetActorLocationAndRotation(Car->GetActorLocation() + FVector(0.f, 0.f, 80.f), Flat, false, nullptr, ETeleportType::TeleportPhysics);
+			if (Mesh)
+			{
+				Mesh->SetPhysicsLinearVelocity(FVector::ZeroVector);
+				Mesh->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
+				Mesh->WakeAllRigidBodies();
+			}
+			Mov->SetSleeping(false);
+			Mov->SetParked(false);
+			Mov->SetHandbrakeInput(false);
+			Mov->SetBrakeInput(0.f);
+			return;
+		}
+
+		if (bThrottle && !bBrake && !bHandbrake && Kph < 8.f)
+		{
+			Mov->SetParked(false);
+			Mov->SetHandbrakeInput(false);
+			Mov->SetBrakeInput(0.f);
+			Mov->SetSleeping(false);
+			if (Mov->GetTargetGear() <= 0)
+			{
+				Mov->SetTargetGear(1, true);
+			}
+			if (Mesh && !Mesh->IsAnyRigidBodyAwake())
+			{
+				Mesh->WakeAllRigidBodies();
+			}
+		}
+	}
+
+	// Chaos sports-car physics and input, with the traffic mesh kept on top so the car you sat in does not change.
+	AWheeledVehiclePawn* SpawnSportsCarInPlace(ATricityAmbientCar* Ambient)
+	{
+		UWorld* World = Ambient ? Ambient->GetWorld() : nullptr;
+		if (!World)
+		{
+			return nullptr;
+		}
+		UClass* Cls = LoadClass<AWheeledVehiclePawn>(nullptr, TEXT("/Game/VehicleTemplate/Blueprints/SportsCar/SportsCar_Pawn.SportsCar_Pawn_C"));
+		if (!Cls)
+		{
+			return nullptr;
+		}
+		const float SpeedCm = Ambient->GetSpeedKph() / 0.036f;
+		const FRotator Rot(0.f, Ambient->GetActorRotation().Yaw, 0.f);
+		const FVector VisualAt = Ambient->GetActorLocation();
+		FVector Loc = VisualAt;
+		FHitResult Ground;
+		FCollisionQueryParams Query(SCENE_QUERY_STAT(SportsCarSwapGround), false, Ambient);
+		if (World->LineTraceSingleByChannel(Ground, Loc + FVector(0.f, 0.f, 400.f), Loc - FVector(0.f, 0.f, 1200.f), ECC_Visibility, Query)
+			&& Ground.ImpactNormal.Z > 0.55f)
+		{
+			Loc = Ground.ImpactPoint + FVector(0.f, 0.f, 20.f);
+		}
+		const float VisualLift = VisualAt.Z - Loc.Z;
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+		AWheeledVehiclePawn* Car = World->SpawnActor<AWheeledVehiclePawn>(Cls, Loc, Rot, Params);
+		if (!Car)
+		{
+			return nullptr;
+		}
+		TInlineComponentArray<UPrimitiveComponent*> Prims;
+		Car->GetComponents(Prims);
+		for (UPrimitiveComponent* Prim : Prims)
+		{
+			if (Prim->IsA<USkeletalMeshComponent>() || Prim->IsA<UStaticMeshComponent>())
+			{
+				Prim->SetVisibility(false, true);
+				Prim->SetHiddenInGame(true, true);
+			}
+		}
+		if (USkeletalMeshComponent* Mesh = Car->GetMesh())
+		{
+			Mesh->SetPhysicsLinearVelocity(Rot.Vector() * SpeedCm);
+			Mesh->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
+			Mesh->WakeAllRigidBodies();
+		}
+		Ambient->SetActorEnableCollision(false);
+		Ambient->ClaimForPlayer();
+		Ambient->AttachToActor(Car, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		Ambient->SetActorRelativeLocation(FVector(0.f, 0.f, VisualLift));
+		Ambient->SetActorRelativeRotation(FRotator::ZeroRotator);
+		return Car;
+	}
 }
 
 bool UTricityVehicleEnterExitSubsystem::ShouldCreateSubsystem(UObject* Outer) const
@@ -70,6 +198,14 @@ bool UTricityVehicleEnterExitSubsystem::ShouldCreateSubsystem(UObject* Outer) co
 TStatId UTricityVehicleEnterExitSubsystem::GetStatId() const
 {
 	RETURN_QUICK_DECLARE_CYCLE_STAT(UTricityVehicleEnterExitSubsystem, STATGROUP_Tickables);
+}
+
+void UTricityVehicleEnterExitSubsystem::SuppressStartOnFoot()
+{
+	bSuppressStartOnFoot = true;
+	bStartOnFootPending = false;
+	bStartDecided = true;
+	UE_LOG(LogTricityEnterExit, Display, TEXT("[TricityEnterExit] start-on-foot suppressed (save restore)"));
 }
 
 void UTricityVehicleEnterExitSubsystem::Deinitialize()
@@ -114,7 +250,12 @@ AWheeledVehiclePawn* UTricityVehicleEnterExitSubsystem::GetVehicle() const
 bool UTricityVehicleEnterExitSubsystem::IsOnFoot() const
 {
 	const APlayerController* PC = GetPC();
-	return PC && PC->GetPawn() && !PC->GetPawn()->IsA<AWheeledVehiclePawn>();
+	return PC && PC->GetPawn() && !IsDriveablePawn(PC->GetPawn());
+}
+
+bool UTricityVehicleEnterExitSubsystem::IsDriveablePawn(const APawn* Pawn) const
+{
+	return Pawn && (Pawn->IsA<AWheeledVehiclePawn>() || Pawn->IsA<ATricityAmbientCar>());
 }
 
 bool UTricityVehicleEnterExitSubsystem::IsTricityLabWorld() const
@@ -212,7 +353,7 @@ void UTricityVehicleEnterExitSubsystem::EnsureMappingContexts(APlayerController*
 	{
 		VehicleContext = LoadObject<UInputMappingContext>(nullptr, VehicleContextPath);
 	}
-	const bool bInCar = PC->GetPawn() && PC->GetPawn()->IsA<AWheeledVehiclePawn>();
+	const bool bInCar = IsDriveablePawn(PC->GetPawn());
 	for (UInputMappingContext* IMC : WalkerContexts)
 	{
 		if (!IMC) { continue; }
@@ -279,16 +420,19 @@ void UTricityVehicleEnterExitSubsystem::UpdatePrompt()
 	const APawn* P = PC ? PC->GetPawn() : nullptr;
 	if (P && CVarTricityEnterExitEnable.GetValueOnGameThread() != 0)
 	{
-		if (const AWheeledVehiclePawn* Car = Cast<AWheeledVehiclePawn>(P))
+		if (IsDriveablePawn(P))
 		{
-			if (SpeedKph(Car) < 1.f)
+			const float Kph = P->IsA<AWheeledVehiclePawn>()
+				? SpeedKph(Cast<AWheeledVehiclePawn>(P))
+				: Cast<ATricityAmbientCar>(P)->GetSpeedKph();
+			if (Kph <= CVarTricityEnterExitMaxKph.GetValueOnGameThread())
 			{
-				T = TEXT("[E]  Get out");
+				T = TEXT("Press E to exit");
 			}
 		}
-		else if (FindVehicleInRange(P))
+		else if (FindVehicleInRange(P) || FindAmbientInRange(P))
 		{
-			T = TEXT("[E]  Drive");
+			T = TEXT("Press E to enter");
 		}
 	}
 	PromptText = FText::FromString(T);
@@ -342,9 +486,9 @@ AWheeledVehiclePawn* UTricityVehicleEnterExitSubsystem::FindVehicleInRange(const
 		{
 			continue;
 		}
-		if (const AController* C = Car->GetController(); C && C != PC)
+		if (const AController* C = Car->GetController(); C && C != PC && C->IsPlayerController())
 		{
-			continue;    // someone else is driving it
+			continue;    // another player is driving it (Drivable_Car: CanInteract is false once taken)
 		}
 		if (FVector::DistSquared(P, Car->GetActorLocation()) > FMath::Square(2000.f))
 		{
@@ -373,7 +517,81 @@ AWheeledVehiclePawn* UTricityVehicleEnterExitSubsystem::FindVehicleInRange(const
 	return Best && BestD <= Range ? Best : nullptr;
 }
 
-bool UTricityVehicleEnterExitSubsystem::FindExitSpot(AWheeledVehiclePawn* Car, float Radius, float HalfHeight, FVector& Out, FString& OutSide) const
+ATricityAmbientCar* UTricityVehicleEnterExitSubsystem::FindAmbientInRange(const APawn* From, float* OutDist) const
+{
+	if (OutDist) { *OutDist = -1.f; }
+	UWorld* World = GetWorld();
+	if (!World || !From)
+	{
+		return nullptr;
+	}
+	const APlayerController* PC = GetPC();
+	const FVector P = From->GetActorLocation();
+	float Radius = 0.f;
+	if (const ACharacter* Ch = Cast<ACharacter>(From))
+	{
+		Radius = Ch->GetCapsuleComponent() ? Ch->GetCapsuleComponent()->GetScaledCapsuleRadius() : 0.f;
+	}
+	const float Range = CVarTricityEnterExitRange.GetValueOnGameThread();
+	ATricityAmbientCar* Best = nullptr;
+	float BestD = TNumericLimits<float>::Max();
+	for (TActorIterator<ATricityAmbientCar> It(World); It; ++It)
+	{
+		ATricityAmbientCar* Car = *It;
+		if (!IsValid(Car) || Car->IsHidden() || !Car->HasVisibleVehicleMesh() || Car->WasClaimedByPlayer())
+		{
+			continue;
+		}
+		if (const AController* C = Car->GetController(); C && C != PC && C->IsPlayerController())
+		{
+			continue;
+		}
+		if (FVector::DistSquared(P, Car->GetActorLocation()) > FMath::Square(2000.f))
+		{
+			continue;
+		}
+		const UBoxComponent* Box = Car->GetTrafficCollider();
+		const FVector Ext = Box ? FVector(Box->GetScaledBoxExtent()) : FVector(220.f, 90.f, 70.f);
+		const FVector L = Car->GetActorTransform().InverseTransformPosition(P);
+		if (L.Z < -Ext.Z - 250.f || L.Z > Ext.Z + 250.f)
+		{
+			continue;
+		}
+		const double DX = L.X - FMath::Clamp(L.X, -Ext.X, Ext.X);
+		const double DY = L.Y - FMath::Clamp(L.Y, -Ext.Y, Ext.Y);
+		const float D = FMath::Max(0.f, float(FMath::Sqrt(DX * DX + DY * DY)) - Radius);
+		if (D < BestD)
+		{
+			Best = Car;
+			BestD = D;
+		}
+	}
+	if (OutDist && Best) { *OutDist = BestD; }
+	return Best && BestD <= Range ? Best : nullptr;
+}
+
+void UTricityVehicleEnterExitSubsystem::ReleaseAutomatedDriver(AWheeledVehiclePawn* Car) const
+{
+	if (!Car)
+	{
+		return;
+	}
+	// Traffic keeps writing throttle after we possess unless the agent is taken off the road.
+	if (UTricityTrafficAgentComponent* Agent = Car->FindComponentByClass<UTricityTrafficAgentComponent>())
+	{
+		Agent->ClearRoute();
+		Agent->DeactivateAgent();
+	}
+	if (AController* C = Car->GetController())
+	{
+		if (!C->IsPlayerController())
+		{
+			C->UnPossess();
+		}
+	}
+}
+
+bool UTricityVehicleEnterExitSubsystem::FindExitSpot(AActor* Car, float Radius, float HalfHeight, FVector& Out, FString& OutSide) const
 {
 	UWorld* World = GetWorld();
 	FBox LB = Car->CalculateComponentsBoundingBoxInLocalSpace(false, false);
@@ -451,7 +669,7 @@ void UTricityVehicleEnterExitSubsystem::Interact()
 	{
 		return;
 	}
-	if (PC->GetPawn()->IsA<AWheeledVehiclePawn>())
+	if (IsDriveablePawn(PC->GetPawn()))
 	{
 		ExitVehicle(false);
 	}
@@ -470,10 +688,15 @@ bool UTricityVehicleEnterExitSubsystem::EnterNearestVehicle()
 		Finish(TEXT("no_pawn"));
 		return false;
 	}
-	float Dist = -1.f;
-	AWheeledVehiclePawn* Car = FindVehicleInRange(P, &Dist);
-	if (!Car)
+	float WheeledDist = -1.f;
+	float AmbientDist = -1.f;
+	AWheeledVehiclePawn* Car = FindVehicleInRange(P, &WheeledDist);
+	ATricityAmbientCar* Ambient = FindAmbientInRange(P, &AmbientDist);
+	const bool bAmbient = Ambient && (!Car || AmbientDist <= WheeledDist);
+	if (!Car && !Ambient)
 	{
+		const float Dist = (WheeledDist >= 0.f && AmbientDist >= 0.f) ? FMath::Min(WheeledDist, AmbientDist)
+			: FMath::Max(WheeledDist, AmbientDist);
 		// stay silent in maps without cars nearby, so E keeps meaning "use" elsewhere (Amity lift panel)
 		if (Dist >= 0.f && Dist < 2000.f)
 		{
@@ -482,6 +705,7 @@ bool UTricityVehicleEnterExitSubsystem::EnterNearestVehicle()
 		Finish(TEXT("no_vehicle_in_range"), FString::Printf(TEXT("nearest=%.0fcm range=%.0fcm"), Dist, CVarTricityEnterExitRange.GetValueOnGameThread()));
 		return false;
 	}
+	const float Dist = bAmbient ? AmbientDist : WheeledDist;
 	if (ACharacter* Ch = Cast<ACharacter>(P))
 	{
 		Walker = Ch;
@@ -494,6 +718,26 @@ bool UTricityVehicleEnterExitSubsystem::EnterNearestVehicle()
 		Ch->SetActorEnableCollision(false);
 		Ch->SetActorHiddenInGame(true);
 	}
+	if (bAmbient)
+	{
+		AWheeledVehiclePawn* Spawned = SpawnSportsCarInPlace(Ambient);
+		if (!Spawned)
+		{
+			if (ACharacter* Ch = Cast<ACharacter>(P))
+			{
+				Ch->SetActorHiddenInGame(false);
+				Ch->SetActorEnableCollision(true);
+				if (UCharacterMovementComponent* CM = Ch->GetCharacterMovement())
+				{
+					CM->SetMovementMode(MOVE_Walking);
+				}
+			}
+			Finish(TEXT("sports_car_spawn_failed"));
+			return false;
+		}
+		Car = Spawned;
+	}
+	ReleaseAutomatedDriver(Car);
 	if (UChaosVehicleMovementComponent* Mov = Car->GetVehicleMovementComponent())
 	{
 		Mov->SetParked(false);
@@ -515,14 +759,16 @@ bool UTricityVehicleEnterExitSubsystem::EnterNearestVehicle()
 bool UTricityVehicleEnterExitSubsystem::ExitVehicle(bool bForce)
 {
 	APlayerController* PC = GetPC();
-	AWheeledVehiclePawn* Car = PC ? Cast<AWheeledVehiclePawn>(PC->GetPawn()) : nullptr;
-	if (!Car)
+	APawn* Driven = PC ? PC->GetPawn() : nullptr;
+	AWheeledVehiclePawn* Car = Cast<AWheeledVehiclePawn>(Driven);
+	ATricityAmbientCar* Ambient = Cast<ATricityAmbientCar>(Driven);
+	if (!Car && !Ambient)
 	{
 		Finish(TEXT("not_in_vehicle"));
 		return false;
 	}
-	UChaosVehicleMovementComponent* Mov = Car->GetVehicleMovementComponent();
-	const float Kph = SpeedKph(Car);
+	UChaosVehicleMovementComponent* Mov = Car ? Car->GetVehicleMovementComponent() : nullptr;
+	const float Kph = Car ? SpeedKph(Car) : Ambient->GetSpeedKph();
 	const float MaxKph = CVarTricityEnterExitMaxKph.GetValueOnGameThread();
 	if (!bForce && Kph > MaxKph)
 	{
@@ -546,13 +792,13 @@ bool UTricityVehicleEnterExitSubsystem::ExitVehicle(bool bForce)
 	}
 	FVector Spot;
 	FString Side;
-	if (!FindExitSpot(Car, R, HH, Spot, Side))
+	if (!FindExitSpot(Driven, R, HH, Spot, Side))
 	{
 		SetPrompt(TEXT("No room to get out"), 1.5);
 		Finish(TEXT("no_exit_space"));
 		return false;
 	}
-	const FRotator Rot(0.f, Car->GetActorRotation().Yaw, 0.f);
+	const FRotator Rot(0.f, Driven->GetActorRotation().Yaw, 0.f);
 	if (!Ch)
 	{
 		FActorSpawnParameters SP;
@@ -588,10 +834,17 @@ bool UTricityVehicleEnterExitSubsystem::ExitVehicle(bool bForce)
 		Mov->SetHandbrakeInput(true);
 		Mov->SetParked(true);
 	}
+	if (Ambient)
+	{
+		Ambient->Park();
+	}
 	PC->Possess(Ch);
 	PC->SetControlRotation(Rot);
 	bManaged = true;
-	Vehicle = Car;
+	if (Car)
+	{
+		Vehicle = Car;
+	}
 	InVehicleSince = -1.0;
 	EnsureMappingContexts(PC);
 	Finish(TEXT("exited"), FString::Printf(TEXT("side=%s kph=%.1f walker=%s"), *Side, Kph, *Cls->GetName()));
@@ -627,6 +880,7 @@ void UTricityVehicleEnterExitSubsystem::Tick(float DeltaTime)
 	{
 		Vehicle = Car;
 		if (InVehicleSince < 0.0) { InVehicleSince = Now; }
+		ReleaseStuckStop(PC, Car);
 	}
 	else
 	{
@@ -638,7 +892,8 @@ void UTricityVehicleEnterExitSubsystem::Tick(float DeltaTime)
 		bStartDecided = true;
 		const TCHAR* Cmd = FCommandLine::Get();
 		const bool bHarness = FString(Cmd).Contains(TEXT("TricityDriveTest="));
-		bStartOnFootPending = CVarTricityStartOnFoot.GetValueOnGameThread() != 0
+		bStartOnFootPending = !bSuppressStartOnFoot
+			&& CVarTricityStartOnFoot.GetValueOnGameThread() != 0
 			&& CVarTricityEnterExitEnable.GetValueOnGameThread() != 0
 			&& P->IsA<AWheeledVehiclePawn>() && IsTricityLabWorld()
 			&& !FParse::Param(Cmd, TEXT("TricityStartInCar"))

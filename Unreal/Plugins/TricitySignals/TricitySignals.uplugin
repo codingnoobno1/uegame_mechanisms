@@ -1,0 +1,15 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "Tricity Signals",
+  "Description": "Authoritative, data-driven road and pedestrian signal controllers for left-hand traffic.",
+  "Category": "Tricity|Traffic",
+  "CanContainContent": true,
+  "Modules": [
+    { "Name": "TricitySignals", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "TricityMobility", "Enabled": true }
+  ]
+}

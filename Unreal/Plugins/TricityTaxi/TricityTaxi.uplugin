@@ -1,0 +1,16 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Tricity Taxi Missions",
+  "Description": "Reusable, road-graph-routed taxi mission framework with Blueprint vehicle integration.",
+  "Category": "Tricity|Gameplay",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    { "Name": "TricityTaxi", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "TricityMobility", "Enabled": true }
+  ]
+}

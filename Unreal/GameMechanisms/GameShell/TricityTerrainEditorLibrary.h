@@ -40,6 +40,32 @@ public:
 		const TArray<ULandscapeLayerInfoObject*>& LayerInfos,
 		const FString& ActorLabel,
 		bool bEnableEditLayers = true);
+	/** Lower an existing base landscape beneath a geographically aligned replacement patch. Editor only. */
+	UFUNCTION(BlueprintCallable, Category="Tricity|TerrainEditor", meta=(DevelopmentOnly))
+	static int32 LowerLandscapeUnderPatch(ALandscape* ExistingLandscape, const FString& PatchManifestJsonPath,
+		const FString& PreparedManifestJsonPath, float ClearanceCm = 50.0f, float EdgeBlendCm = 2000.0f);
+	/** Shivalik D2: write the vertices that differ between two same-grid manifests into the landscape (raise or lower). -2 = landscape edited since import or proxy not loaded. */
+	UFUNCTION(BlueprintCallable, Category="Tricity|TerrainEditor", meta=(DevelopmentOnly))
+	static int32 ApplyHeightmapEditFromManifests(ALandscape* Landscape, const FString& BaseManifestJsonPath, const FString& EditedManifestJsonPath, bool bVerifyOnly = false);
+	UFUNCTION(BlueprintCallable, Category="Tricity|TerrainEditor", meta=(DevelopmentOnly))
+	static bool PartitionLandscapeForWorld(ALandscape* Landscape, int32 ComponentsPerCell = 2);
+	/** Copy geographic meshes, HISM containers and local lights, excluding source environment/gameplay/landscape. */
+	UFUNCTION(BlueprintCallable, Category="Tricity|TerrainEditor", meta=(DevelopmentOnly, WorldContext="WorldContextObject"))
+	static TArray<AActor*> DuplicateGeographicMapActors(UObject* WorldContextObject, const FString& SourceMapPath);
+	/** Finish pending mesh builds and refresh loaded road query bodies for editor validation. Does not save assets. */
+	UFUNCTION(BlueprintCallable, Category="Tricity|TerrainEditor", meta=(DevelopmentOnly, WorldContext="WorldContextObject"))
+	static FString RefreshRoadCollisionForWorld(UObject* WorldContextObject);
+	/** Flush pending Chaos query broadphase updates before synchronous editor collision audits. */
+	UFUNCTION(BlueprintCallable, Category="Tricity|TerrainEditor", meta=(DevelopmentOnly, WorldContext="WorldContextObject"))
+	static bool FlushEditorCollisionQueries(UObject* WorldContextObject);
+
+	/**
+	 * Render and store landscape grass maps for every landscape in the world (the editor's Build > Build Grass Maps).
+	 * Game worlds cannot render grass maps in UE 5.3 (ULandscapeComponent::CanRenderGrassMap), so LandscapeGrassOutput
+	 * spawns nothing in -game/cooked runs until this has been done and the level saved. Returns false without a subsystem.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Tricity|TerrainEditor", meta = (DevelopmentOnly, WorldContext = "WorldContextObject"))
+	static bool BuildLandscapeGrassMaps(UObject* WorldContextObject);
 
 	/** Configure layer names and blend type on a UMaterialExpressionLandscapeLayerBlend node. */
 	UFUNCTION(BlueprintCallable, Category = "Tricity|TerrainEditor", meta = (DevelopmentOnly))

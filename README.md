@@ -6,7 +6,7 @@ This repo holds **code, configs and design docs only**. Content assets (`.uasset
 
 ```
 Unreal/
-  Plugins/          11 self-contained UE plugins (drop into <Project>/Plugins)
+  Plugins/          self-contained UE plugins (drop into <Project>/Plugins)
   GameMechanisms/   game-module C++ grouped by mechanism
   Config/           project .ini files (secrets redacted)
   amityhorror.uproject
@@ -22,7 +22,7 @@ Each plugin is a complete `.uplugin` + `Source/` and builds on its own inside an
 |---|---|
 | TricityCore | Shared gameplay core: identity, interactables, tags, event bus, save contracts, pure C++17 domain kernel |
 | TricityAnimation | Character locomotion, linked combat anim layers, aim offsets, motion warping, hand/foot IK, driving pose |
-| TricityAudio | Audio Mixer / MetaSounds manager: 10-surface footsteps, vehicle RPM bridge, regional ambience |
+| TricityAudio | Catalog-driven SFX pack runtime: UI, weather crossfades, doors, horror and layered vehicle RPM/slip audio |
 | TricityInventory | Data-driven inventory (Primary Data Assets, fragments, FastArraySerializer delta replication) |
 | TricityMap | Full-screen map, minimap data service, A* road-graph navigator |
 | TricityNetwork | Authoritative multiplayer: LAN/EOS sessions, networked characters and Chaos vehicles, ReplicationGraph, persistence, automation tests |
@@ -30,6 +30,12 @@ Each plugin is a complete `.uplugin` + `Source/` and builds on its own inside an
 | TricityRendering | 7-profile graphics orchestration + hysteresis adaptive quality controller |
 | TricityUI | 11-layer UI manager, deterministic focus, main menu, async loading screen |
 | TricityVehicleInteraction | Animated vehicle entry/exit, door sync, motion warping, hand IK, RHD/LHD seat profiles |
+| TricityVehicleModding | Data-driven Blender vehicle definitions, validation, runtime registry and plug-in feature assembly |
+| TricityMobility | Stable LHT lane/junction graph, routing and validation shared by traffic, signals and pedestrians |
+| TricitySignals | Replicated, data-driven vehicle/pedestrian signal plans, demand extension and material-driven signal heads |
+| TricityTrafficSimulation | Budgeted LHT traffic agents, IDM following, signal compliance, occupancy metrics, detail tiers, spawning and pooling |
+| TricityCityLife | 102 NPC archetypes plus deterministic runtime population/cohort generation, schedules, needs, utility behavior and independent demographic/personality axes |
+| TricityWorldPopulation | Runtime NavMesh NPCs, generated dialogue, ambient car paths and persistent menu-controlled density budgets |
 | TricityWeapons | Modular fictional equipment / weapon framework with server validation |
 
 ## Game mechanisms (`Unreal/GameMechanisms`)

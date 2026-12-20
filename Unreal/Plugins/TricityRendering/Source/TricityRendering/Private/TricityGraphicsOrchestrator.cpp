@@ -6,6 +6,9 @@
 void UTricityGraphicsOrchestratorSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
+	// The main menu's persisted graphics backend is authoritative when present.
+	if (const auto* Owner=IConsoleManager::Get().FindConsoleVariable(TEXT("amity.Graphics.MenuOwnsSettings")))
+		if (Owner->GetInt()!=0) return;
 	if (IsRunningDedicatedServer())
 	{
 		return;
@@ -79,6 +82,8 @@ void UTricityGraphicsOrchestratorSubsystem::SetCVarFloat(const TCHAR* Name, floa
 
 void UTricityGraphicsOrchestratorSubsystem::ApplySettings(const FTricityGraphicsSettings& InSettings, bool bSaveToDisk)
 {
+	if (const auto* Owner=IConsoleManager::Get().FindConsoleVariable(TEXT("amity.Graphics.MenuOwnsSettings")))
+		if (Owner->GetInt()!=0) return;
 	CurrentSettings = InSettings;
 	if (IsRunningDedicatedServer())
 	{

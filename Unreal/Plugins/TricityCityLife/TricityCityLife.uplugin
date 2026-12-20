@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Tricity City Life",
+  "Description": "Data-driven NPC population, schedules, needs, utility behavior, dialogue and demographic presentation.",
+  "Category": "Tricity|AI",
+  "CanContainContent": true,
+  "Modules": [
+    { "Name": "TricityCityLife", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "TricityCore", "Enabled": true },
+    { "Name": "TricityAudio", "Enabled": true },
+    { "Name": "TricityMobility", "Enabled": true }
+  ]
+}

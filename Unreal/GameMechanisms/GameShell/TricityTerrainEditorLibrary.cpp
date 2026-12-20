@@ -17,6 +17,7 @@
 #include "LandscapeInfo.h"
 #include "LandscapeLayerInfoObject.h"
 #include "LandscapeProxy.h"
+#include "LandscapeSubsystem.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialExpressionCollectionParameter.h"
 #include "Materials/MaterialExpressionLandscapeLayerBlend.h"
@@ -542,6 +543,24 @@ bool UTricityTerrainEditorLibrary::TraceVerticalDown(
 		return true;
 	}
 	return false;
+#else
+	return false;
+#endif
+}
+
+bool UTricityTerrainEditorLibrary::BuildLandscapeGrassMaps(UObject* WorldContextObject)
+{
+#if WITH_EDITOR
+	UWorld* World = WorldContextObject ? WorldContextObject->GetWorld() : (GEditor ? GEditor->GetEditorWorldContext().World() : nullptr);
+	ULandscapeSubsystem* Subsystem = World ? World->GetSubsystem<ULandscapeSubsystem>() : nullptr;
+	if (!Subsystem)
+	{
+		UE_LOG(LogTricityTerrainEditor, Error, TEXT("BuildLandscapeGrassMaps: no world or landscape subsystem"));
+		return false;
+	}
+	Subsystem->BuildGrassMaps();
+	UE_LOG(LogTricityTerrainEditor, Display, TEXT("BuildLandscapeGrassMaps: built grass maps in %s"), *World->GetName());
+	return true;
 #else
 	return false;
 #endif

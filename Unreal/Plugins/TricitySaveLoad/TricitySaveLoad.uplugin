@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "Tricity Save & Load",
+	"Description": "Versioned save games for the Tricity open world: manual, quick, auto and checkpoint slots, atomic writes with a backup copy, and a phased restore that game systems join as save providers.",
+	"Category": "Tricity",
+	"CanContainContent": false,
+	"EnabledByDefault": true,
+	"Modules": [
+		{
+			"Name": "TricitySaveLoad",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

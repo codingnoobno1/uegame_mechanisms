@@ -3,7 +3,11 @@
 #include "AmityMinimap.h"
 #include "TricityUIManagerSubsystem.h"
 #include "AmityGraphicsSettings.h"
+#include "TricityHighwayCorridorSubsystem.h"
 #include "TricityMapDataSubsystem.h"
+#include "TricitySectorBanner.h"
+#include "GMADAGeoSubsystem.h"
+#include "GMADAWorldSubsystem.h"
 
 #include "Async/Async.h"
 #include "Dom/JsonObject.h"
@@ -585,6 +589,24 @@ void UAmityMinimapSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		MapHeaderTitle = TEXT("TRICITY · SEC 82A");
 		RegionCenterEnu = FVector2D::ZeroVector;
 	}
+	else if (MapName.Contains(TEXT("LV_Tricity_World"), ESearchCase::IgnoreCase))
+	{
+		// Main Tricity development map: Amity Gate 1 -> City 83A plot-only access pilot.
+		bIsOutdoorTricityMap = true;
+		ActiveRegionDir = TEXT("itcity_83a");
+		MapHeaderTitle = TEXT("TRICITY · AMITY ⇄ IT CITY 83A");
+		RegionCenterEnu = FVector2D::ZeroVector;
+	}
+	else if (MapName.Contains(TEXT("LV_Tricity_FreeRoam_Arcade_Shivalik"), ESearchCase::IgnoreCase))
+	{
+		// Shivalik copy: corridor radar + OSM roads/water on the P1a terrain + landmarks.json
+		// (WorldCompiler/integrations/shivalik_gs2/make_shivalik_radar.py). Centre kept on the corridor so
+		// places_resolved.json labels match the Sukhna map; far Shivalik labels come from landmarks.json.
+		bIsOutdoorTricityMap = true;
+		ActiveRegionDir = TEXT("shivalik_p1a_radar");
+		MapHeaderTitle = TEXT("TRICITY · SHIVALIK");
+		RegionCenterEnu = FVector2D(3330.0, 5640.0);
+	}
 	else if (MapName.Contains(TEXT("LV_Tricity_FreeRoam"), ESearchCase::IgnoreCase)
 		|| MapName.Contains(TEXT("LV_Tricity_M35"), ESearchCase::IgnoreCase)
 		|| MapName.Contains(TEXT("LV_EXP01_"), ESearchCase::IgnoreCase))     // EXP-01 test sector sits on the same corridor coordinates
@@ -606,6 +628,31 @@ void UAmityMinimapSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		if (UAmityGraphicsSettingsSubsystem* Gfx = GI->GetSubsystem<UAmityGraphicsSettingsSubsystem>())
 		{
 			bVisible = Gfx->GetConfig().bShowMinimap;
+		}
+
+		// GPS graph per map (the map-data subsystem lives on the game instance and loads the corridor graph once):
+		// the Shivalik copy uses corridor + built P1 roads (integrations/shivalik_roads/make_shivalik_nav_graph.py);
+		// any other map that follows it in the same game instance gets the corridor graph back.
+		static bool bShivalikGraphActive = false;
+		if (UTricityMapDataSubsystem* MapSub = GI->GetSubsystem<UTricityMapDataSubsystem>())
+		{
+			const bool bShivalik = ActiveRegionDir == TEXT("shivalik_p1a_radar");
+			const UTricityHighwayCorridorSubsystem* HwySub = GetWorld() ? GetWorld()->GetSubsystem<UTricityHighwayCorridorSubsystem>() : nullptr;
+			const bool bManagedByTricityHighways = HwySub && HwySub->HasCorridorPackage(FName(TEXT("HWY_NH5_V2")));
+			const FString Project = FPaths::ProjectDir();
+			const FString ShivalikGraph = FPaths::Combine(Project, TEXT("WorldCompiler/WorldData/Compiled_shivalik/roads_p1/shivalik_nav_graph.json"));
+			const FString CorridorGraph = FPaths::Combine(Project, TEXT("WorldCompiler/WorldData/Compiled_v3_corridor/corridor_82a_sukhna/corridor_nav_graph_v3.json"));
+			if (bShivalik && !bManagedByTricityHighways && FPaths::FileExists(ShivalikGraph))
+			{
+				bShivalikGraphActive = MapSub->LoadCorridorNavGraph(ShivalikGraph);
+			}
+			else if ((!bShivalik || bManagedByTricityHighways) && (bShivalikGraphActive || bManagedByTricityHighways) && FPaths::FileExists(CorridorGraph))
+			{
+				if (!MapSub->IsCorridorGraphLoaded() || bShivalikGraphActive)
+				{
+					bShivalikGraphActive = !MapSub->LoadCorridorNavGraph(CorridorGraph);
+				}
+			}
 		}
 	}
 
@@ -1053,6 +1100,21 @@ void UAmityMinimapSubsystem::RefreshHeaderAndFooterText()
 
 	if (bIsOutdoorTricityMap)
 	{
+		if (HeaderTitleText.IsValid())
+		{
+			FString Title = MapHeaderTitle;
+			const UWorld* World = GetWorld();
+			const UGMADAWorldSubsystem* Gmada = World ? World->GetSubsystem<UGMADAWorldSubsystem>() : nullptr;
+			const UGMADAGeoSubsystem* Geo = World ? World->GetSubsystem<UGMADAGeoSubsystem>() : nullptr;
+			if (Gmada && Geo && Gmada->IsPilotActive())
+			{
+				if (const FGMADASectorDescriptor* Area = Geo->FindSector(Gmada->GetPlayerLocation().AreaId))
+				{
+					Title = UTricitySectorBannerSubsystem::ShortLabel(Area->OfficialName).ToUpper();
+				}
+			}
+			HeaderTitleText->SetText(FText::FromString(Title));
+		}
 		if (!ActiveGpsGuidanceLine.IsEmpty())
 		{
 			HeaderTileText->SetText(FText::FromString(ActiveGpsGuidanceLine));
@@ -1461,6 +1523,35 @@ TSharedPtr<FAmityVectorMapData> UAmityMinimapSubsystem::LoadTricityVectorDataFro
 						Pin.bPrimary = false;
 						Data->Landmarks.Add(MoveTemp(Pin));
 					}
+				}
+			}
+		}
+	}
+
+	// 5. Optional region landmarks.json: {"landmarks":[{"label","x","y","primary"}]} (ENU metres), no distance cut
+	{
+		FString JsonStr;
+		if (FFileHelper::LoadFileToString(JsonStr, *FPaths::Combine(CompiledDir, TEXT("landmarks.json"))))
+		{
+			TSharedPtr<FJsonObject> RootObj;
+			TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonStr);
+			const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
+			if (FJsonSerializer::Deserialize(Reader, RootObj) && RootObj.IsValid()
+				&& RootObj->TryGetArrayField(TEXT("landmarks"), Arr) && Arr != nullptr)
+			{
+				for (const TSharedPtr<FJsonValue>& Val : *Arr)
+				{
+					const TSharedPtr<FJsonObject> Obj = Val.IsValid() ? Val->AsObject() : nullptr;
+					FAmityMapLandmark Pin;
+					double Px = 0.0, Py = 0.0;
+					if (!Obj.IsValid() || !Obj->TryGetStringField(TEXT("label"), Pin.Label) || Pin.Label.IsEmpty()
+						|| !Obj->TryGetNumberField(TEXT("x"), Px) || !Obj->TryGetNumberField(TEXT("y"), Py))
+					{
+						continue;
+					}
+					Pin.PosEnu = FVector2D(Px, Py);
+					Obj->TryGetBoolField(TEXT("primary"), Pin.bPrimary);
+					Data->Landmarks.Add(MoveTemp(Pin));
 				}
 			}
 		}

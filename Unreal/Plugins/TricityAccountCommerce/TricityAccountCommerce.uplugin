@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "Tricity Account & Commerce",
+	"Description": "Native Unreal account and storefront client. Authentication and payment authority remain server-side.",
+	"Category": "Tricity",
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "TricityAccountCommerce",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

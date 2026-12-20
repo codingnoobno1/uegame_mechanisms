@@ -5,10 +5,17 @@
 #include "AmityMinimap.h"
 #include "AmityPerfBenchmark.h"
 #include "TricityEnvironmentSubsystem.h"
+#include "TricityLightingPanel.h"
+#include "TricitySaveSubsystem.h"
+#include "TricityStartMap.h"
 #include "TricityWeatherTypes.h"
+#include "TricityWorldPopulationSettings.h"
+#include "TricityPopulationDirectorSubsystem.h"
+#include "TricityTrafficSimulationSubsystem.h"
+#include "TricityTrafficSpawner.h"
+#include "TricityAccountCommerceSubsystem.h"
 
 #include "Async/Async.h"
-#include "Containers/Ticker.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
@@ -16,6 +23,9 @@
 #include "Engine/GameInstance.h"
 #include "TricityUIManagerSubsystem.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
+#include "Components/AudioComponent.h"
+#include "Sound/SoundBase.h"
 #include "Framework/Application/IInputProcessor.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/PlayerController.h"
@@ -50,7 +60,6 @@
 namespace AmityMenuStyle
 {
 	static constexpr int32 ViewportZOrder = 1000;
-	static constexpr int32 LoadingZOrder = 1150;
 
 	// Tricity Design System V1 Palette (Midnight Navy / Graphite / Warm Ivory / Sunset Amber / Muted Teal)
 	// The palette is specified as sRGB hex. Slate colours are LINEAR, so the hex values must be converted
@@ -175,7 +184,6 @@ void UAmitySessionState::Deinitialize()
 {
 	HeroSlots.Empty();
 	RegionBrushes.Empty();
-	LoadingBrushes.Empty();
 	IconBrushes.Empty();
 	LeftScrimBrush.Reset();
 	BottomScrimBrush.Reset();
@@ -353,37 +361,18 @@ void UAmitySessionState::EnsureMenuArtLoaded()
 		TEXT("REG_01_MohaliSector82A_1280x720.png"),
 		TEXT("REG_02_Chandigarh_1280x720.png"),
 		TEXT("REG_03_SukhnaLake_1280x720.png"),
-		TEXT("REG_04_PanchkulaFoothills_1280x720.png"),
-		TEXT("REG_05_NightMystery_1280x720.png"),
+		TEXT("REG_04_Panchkula_1280x720.png"),
+		TEXT("REG_05_ShivalikFoothills_1280x720.png"),
 	};
 	for (const TCHAR* File : RegionFiles)
 	{
 		RegionBrushes.Add(LoadPngAsBrush(FPaths::Combine(BaseDir, TEXT("Regions"), File)));
 	}
 
-	static const TCHAR* LoadingFiles[] =
-	{
-		TEXT("LS_001_1280x720.png"),
-		TEXT("LS_003_1280x720.png"),
-		TEXT("LS_006_1280x720.png"),
-		TEXT("LS_010_1280x720.png"),
-		TEXT("LS_013_1280x720.png"),
-		TEXT("LS_017_1280x720.png"),
-		TEXT("LS_019_1280x720.png"),
-		TEXT("LS_023_1280x720.png"),
-	};
-	for (const TCHAR* File : LoadingFiles)
-	{
-		if (TSharedPtr<FSlateBrush> Brush = LoadPngAsBrush(FPaths::Combine(BaseDir, TEXT("Loading"), File)))
-		{
-			LoadingBrushes.Add(Brush);
-		}
-	}
 
 	struct FIconSpec { const TCHAR* Key; const TCHAR* File; };
 	static const FIconSpec IconSpecs[] =
 	{
-		{ TEXT("Spinner"),  TEXT("Spinner_Loading_Ring.png") },
 		{ TEXT("KeyESC"),   TEXT("IP_Key_ESC.png") },
 		{ TEXT("KeyP"),     TEXT("IP_Key_P.png") },
 		{ TEXT("KeyM"),     TEXT("IP_Key_M.png") },
@@ -404,8 +393,8 @@ void UAmitySessionState::EnsureMenuArtLoaded()
 		}
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("[AmityStartMenu] MenuV2 Art Loaded: %d Hero, %d Regions, %d Loading, %d Icons"),
-		HeroSlots.Num(), RegionBrushes.Num(), LoadingBrushes.Num(), IconBrushes.Num());
+	UE_LOG(LogTemp, Log, TEXT("[AmityStartMenu] MenuV2 Art Loaded: %d Hero, %d Regions, %d Icons"),
+		HeroSlots.Num(), RegionBrushes.Num(), IconBrushes.Num());
 }
 
 TSharedPtr<FSlateBrush> UAmitySessionState::GetRegionBrush(int32 Index) const
@@ -413,14 +402,6 @@ TSharedPtr<FSlateBrush> UAmitySessionState::GetRegionBrush(int32 Index) const
 	return RegionBrushes.IsValidIndex(Index) ? RegionBrushes[Index] : nullptr;
 }
 
-TSharedPtr<FSlateBrush> UAmitySessionState::GetLoadingBrush(int32 Index) const
-{
-	if (LoadingBrushes.IsEmpty())
-	{
-		return HeroSlots.IsEmpty() ? nullptr : HeroSlots[0].Brush;
-	}
-	return LoadingBrushes[FMath::Abs(Index) % LoadingBrushes.Num()];
-}
 
 TSharedPtr<FSlateBrush> UAmitySessionState::GetIconBrush(const FString& Key) const
 {
@@ -516,7 +497,7 @@ public:
 		}
 
 		// Menu toggle: P, Tab, F10, Gamepad Start, or Escape
-		if (Key == EKeys::P || Key == EKeys::Tab || Key == EKeys::F10 || Key == EKeys::Gamepad_Special_Right ||
+		if (Key == EKeys::P || Key == EKeys::Tab || Key == EKeys::F10 || Key == EKeys::Gamepad_Special_Right || Key == EKeys::Android_Back ||
 			(Key == EKeys::Escape && (!GIsEditor || Owner->IsMenuOpen())))
 		{
 			Owner->ToggleMenu();
@@ -614,11 +595,6 @@ void UAmityStartMenu::OnWorldBeginPlay(UWorld& InWorld)
 {
 	Super::OnWorldBeginPlay(InWorld);
 
-	if (UAmitySessionState* Session = GetSessionState())
-	{
-		Session->EnsureMenuArtLoaded();
-	}
-
 	// Register global hotkey processor at highest priority (index 0)
 	if (FSlateApplication::IsInitialized() && !InputProcessor.IsValid())
 	{
@@ -647,6 +623,13 @@ void UAmityStartMenu::OnWorldBeginPlay(UWorld& InWorld)
 	{
 		BenchmarkFinishedHandle = Bench->OnBenchmarkFinished.AddUObject(this, &UAmityStartMenu::OnBenchmarkFinishedCallback);
 	}
+	if (UGameInstance* GI = InWorld.GetGameInstance())
+	{
+		if (UTricityAccountCommerceSubsystem* Commerce = GI->GetSubsystem<UTricityAccountCommerceSubsystem>())
+		{
+			AccountCommerceChangedHandle = Commerce->OnStateChanged.AddUObject(this, &UAmityStartMenu::HandleAccountCommerceChanged);
+		}
+	}
 
 	FString AutoBenchMode;
 	const bool bCliBench = FParse::Value(FCommandLine::Get(), TEXT("AmityAutoBenchmark="), AutoBenchMode) && !AutoBenchMode.IsEmpty();
@@ -664,9 +647,28 @@ void UAmityStartMenu::OnWorldBeginPlay(UWorld& InWorld)
 		return;
 	}
 
+	// A save restore or New Game already owns the screen; don't cover it with the launch menu.
+	const bool bRestoring = InWorld.URL.HasOption(TEXT("TricityRestore"))
+		|| (UTricitySaveSubsystem::Get(&InWorld) && UTricitySaveSubsystem::Get(&InWorld)->GetPendingPayload() != nullptr);
+	if (bRestoring)
+	{
+		if (UAmitySessionState* Session = GetSessionState())
+		{
+			Session->bStartMenuShown = true;
+		}
+		bIsLaunchPresentation = false;
+		bShowArtworkBackdrop = false;
+		UE_LOG(LogTemp, Log, TEXT("[AmityStartMenu] restore in progress; launch menu skipped."));
+		return;
+	}
+
 	// Only auto-show full-screen GTA VI launch presentation on first map load of the session
 	if (UAmitySessionState* Session = GetSessionState())
 	{
+		if (const UTricityStartMapSubsystem* Startup = InWorld.GetGameInstance()->GetSubsystem<UTricityStartMapSubsystem>())
+		{
+			Session->bStartMenuShown |= Startup->IsDriveEdition();
+		}
 		if (Session->bStartMenuShown)
 		{
 			bIsLaunchPresentation = false;
@@ -700,6 +702,17 @@ void UAmityStartMenu::Deinitialize()
 				BenchmarkFinishedHandle.Reset();
 			}
 		}
+		if (UGameInstance* GI = World->GetGameInstance())
+		{
+			if (UTricityAccountCommerceSubsystem* Commerce = GI->GetSubsystem<UTricityAccountCommerceSubsystem>())
+			{
+				if (AccountCommerceChangedHandle.IsValid())
+				{
+					Commerce->OnStateChanged.Remove(AccountCommerceChangedHandle);
+					AccountCommerceChangedHandle.Reset();
+				}
+			}
+		}
 	}
 
 	if (InputProcessor.IsValid())
@@ -712,7 +725,6 @@ void UAmityStartMenu::Deinitialize()
 	}
 
 	HideMenu();
-	DestroyLoadingOverlay();
 	DestroyHudCornerBar();
 	Super::Deinitialize();
 }
@@ -731,6 +743,8 @@ void UAmityStartMenu::Tick(float DeltaTime)
 	}
 
 	// Smooth GTA VI full-bleed hero artwork crossfade (runs cleanly even while world is paused)
+	if (auto* GI=World->GetGameInstance()) if (auto* Gfx=GI->GetSubsystem<UAmityGraphicsSettingsSubsystem>())
+		if (Gfx->UpdateDisplayConfirmation()) { WorkingConfig=Gfx->GetConfig(); StatusBannerMessage=TEXT("Display change timed out and was reverted."); RequestRebuildMenu(); }
 	if (IsMenuOpen() && bShowArtworkBackdrop)
 	{
 		if (UAmitySessionState* Session = GetSessionState())
@@ -815,10 +829,14 @@ void UAmityStartMenu::CycleTab(int32 Direction)
 {
 	static const EAmityMenuTab Order[] = {
 		EAmityMenuTab::Play,
+		EAmityMenuTab::GameTab,
 		EAmityMenuTab::Maps,
 		EAmityMenuTab::Weather,
+		EAmityMenuTab::Lighting,
+		EAmityMenuTab::Daylight,
 		EAmityMenuTab::Graphics,
-		EAmityMenuTab::Benchmark
+		EAmityMenuTab::Benchmark,
+		EAmityMenuTab::Account
 	};
 	constexpr int32 Count = UE_ARRAY_COUNT(Order);
 	int32 Cur = 0;
@@ -968,196 +986,6 @@ void UAmityStartMenu::DestroyHudCornerBar()
 	}
 }
 
-void UAmityStartMenu::ShowLoadingOverlay(const FString& DisplayName, const FString& PackagePath)
-{
-	if (GEngine == nullptr || GEngine->GameViewport == nullptr)
-	{
-		return;
-	}
-
-	DestroyLoadingOverlay();
-
-	UAmitySessionState* Session = GetSessionState();
-	if (Session)
-	{
-		Session->EnsureMenuArtLoaded();
-	}
-
-	const uint32 HashIdx = GetTypeHash(PackagePath);
-	TSharedPtr<FSlateBrush> ArtBrush = Session ? Session->GetLoadingBrush(static_cast<int32>(HashIdx % 8)) : nullptr;
-	TSharedPtr<FSlateBrush> ScrimBrush = Session ? Session->GetBottomScrimBrush() : nullptr;
-	TSharedPtr<FSlateBrush> SpinnerBrush = Session ? Session->GetIconBrush(TEXT("Spinner")) : nullptr;
-
-	static const TCHAR* LoadingTips[] =
-	{
-		TEXT("Press [P], [Tab], or [Esc] anytime to open the GTA V-style Pause Menu, switch regions, or tune weather & graphics."),
-		TEXT("Press [M] to toggle the bottom Tricity Minimap and [ / ] to adjust zoom radius while driving."),
-		TEXT("In Tricity Environment Lab, switch seamlessly across all 6 Chandigarh / Mohali climate presets in the WEATHER tab."),
-		TEXT("Use Medium graphics preset for locked 60 FPS open-world driving; enable Lumen GI in High for dynamic bounce lighting."),
-	};
-	const FString TipText = LoadingTips[HashIdx % UE_ARRAY_COUNT(LoadingTips)];
-
-	LoadingOverlayWidget =
-		SNew(SOverlay)
-
-		// Full-bleed text-free loading artwork
-		+ SOverlay::Slot()
-		.HAlign(HAlign_Fill)
-		.VAlign(VAlign_Fill)
-		[
-			SNew(SBorder)
-			.BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
-			.BorderBackgroundColor(AmityMenuStyle::MidnightNavy)
-			.Padding(0.0f)
-			[
-				ArtBrush.IsValid()
-				? StaticCastSharedRef<SWidget>(
-					SNew(SScaleBox)
-					.Stretch(EStretch::ScaleToFill)
-					[
-						SNew(SImage)
-						.Image(ArtBrush.Get())
-					])
-				: SNullWidget::NullWidget
-			]
-		]
-
-		// Smooth dark bottom scrim
-		+ SOverlay::Slot()
-		.HAlign(HAlign_Fill)
-		.VAlign(VAlign_Fill)
-		[
-			ScrimBrush.IsValid()
-			? StaticCastSharedRef<SWidget>(SNew(SImage).Image(ScrimBrush.Get()))
-			: SNullWidget::NullWidget
-		]
-
-		// Bottom GTA VI Loading Status Strip
-		+ SOverlay::Slot()
-		.HAlign(HAlign_Fill)
-		.VAlign(VAlign_Bottom)
-		.Padding(FMargin(56.0f, 0.0f, 56.0f, 44.0f))
-		[
-			SNew(SVerticalBox)
-
-			+ SVerticalBox::Slot()
-			.AutoHeight()
-			[
-				SNew(SHorizontalBox)
-
-				+ SHorizontalBox::Slot()
-				.FillWidth(1.0f)
-				.VAlign(VAlign_Bottom)
-				[
-					SNew(SVerticalBox)
-
-					+ SVerticalBox::Slot()
-					.AutoHeight()
-					[
-						SNew(STextBlock)
-						.Font(FCoreStyle::GetDefaultFontStyle("Bold", 10))
-						.ColorAndOpacity(FSlateColor(AmityMenuStyle::SunsetAmber))
-						.Text(FText::FromString(TEXT("ENTERING REGION")))
-					]
-
-					+ SVerticalBox::Slot()
-					.AutoHeight()
-					.Padding(0.0f, 4.0f, 0.0f, 6.0f)
-					[
-						SNew(STextBlock)
-						.Font(FCoreStyle::GetDefaultFontStyle("Bold", 26))
-						.ColorAndOpacity(FSlateColor(AmityMenuStyle::WarmIvory))
-						.Text(FText::FromString(DisplayName.ToUpper()))
-					]
-
-					+ SVerticalBox::Slot()
-					.AutoHeight()
-					[
-						SNew(STextBlock)
-						.Font(FCoreStyle::GetDefaultFontStyle("Regular", 11))
-						.ColorAndOpacity(FSlateColor(AmityMenuStyle::MutedIvory))
-						.Text(FText::FromString(TipText))
-					]
-				]
-
-				+ SHorizontalBox::Slot()
-				.AutoWidth()
-				.VAlign(VAlign_Bottom)
-				.Padding(24.0f, 0.0f, 0.0f, 4.0f)
-				[
-					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot()
-					.AutoWidth()
-					.VAlign(VAlign_Center)
-					.Padding(0.0f, 0.0f, 12.0f, 0.0f)
-					[
-						SpinnerBrush.IsValid()
-						? StaticCastSharedRef<SWidget>(
-							SNew(SBox)
-							.WidthOverride(30.0f)
-							.HeightOverride(30.0f)
-							[
-								SNew(SImage).Image(SpinnerBrush.Get())
-							])
-						: SNullWidget::NullWidget
-					]
-					+ SHorizontalBox::Slot()
-					.AutoWidth()
-					.VAlign(VAlign_Center)
-					[
-						SNew(STextBlock)
-						.Font(FCoreStyle::GetDefaultFontStyle("Bold", 12))
-						.ColorAndOpacity(FSlateColor(AmityMenuStyle::WarmIvory))
-						.Text(FText::FromString(TEXT("LOADING WORLD...")))
-					]
-				]
-			]
-
-			// Crisp Sunset Amber loading accent rail
-			+ SVerticalBox::Slot()
-			.AutoHeight()
-			.Padding(0.0f, 16.0f, 0.0f, 0.0f)
-			[
-				SNew(SBox)
-				.HeightOverride(4.0f)
-				[
-					SNew(SBorder)
-					.BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
-					.BorderBackgroundColor(FLinearColor(0.18f, 0.22f, 0.29f, 0.85f))
-					.Padding(0.0f)
-					[
-						SNew(SHorizontalBox)
-						+ SHorizontalBox::Slot()
-						.FillWidth(0.38f)
-						[
-							SNew(SBorder)
-							.BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
-							.BorderBackgroundColor(AmityMenuStyle::SunsetAmber)
-						]
-						+ SHorizontalBox::Slot()
-						.FillWidth(0.62f)
-						[
-							SNullWidget::NullWidget
-						]
-					]
-				]
-			]
-		];
-
-	GEngine->GameViewport->AddViewportWidgetContent(LoadingOverlayWidget.ToSharedRef(), AmityMenuStyle::LoadingZOrder);
-}
-
-void UAmityStartMenu::DestroyLoadingOverlay()
-{
-	if (LoadingOverlayWidget.IsValid())
-	{
-		if (GEngine != nullptr && GEngine->GameViewport != nullptr)
-		{
-			GEngine->GameViewport->RemoveViewportWidgetContent(LoadingOverlayWidget.ToSharedRef());
-		}
-		LoadingOverlayWidget.Reset();
-	}
-}
 
 void UAmityStartMenu::ShowMenu(EAmityMenuTab InitialTab)
 {
@@ -1172,6 +1000,7 @@ void UAmityStartMenu::ShowMenu(EAmityMenuTab InitialTab)
 	}
 
 	ActiveTab = InitialTab;
+	StartMenuAudio();
 
 	if (UWorld* World = GetWorld())
 	{
@@ -1267,8 +1096,10 @@ void UAmityStartMenu::ShowMenu(EAmityMenuTab InitialTab)
 
 void UAmityStartMenu::HideMenu()
 {
+	bLightingWorldLive = false;   // closing the menu unpauses anyway; the Lighting "live" flag must not outlive it
 	if (!MenuWidget.IsValid())
 	{
+		StopMenuAudio();
 		return;
 	}
 
@@ -1279,6 +1110,7 @@ void UAmityStartMenu::HideMenu()
 
 	MenuWidget.Reset();
 	PanelContentHost.Reset();
+	StopMenuAudio();
 
 	// After leaving initial launch presentation once, subsequent P/Esc opens sleek translucent in-game Pause mode
 	bIsLaunchPresentation = false;
@@ -1330,6 +1162,41 @@ void UAmityStartMenu::HideMenu()
 	}
 
 	UE_LOG(LogTemp, Log, TEXT("[AmityStartMenu] Menu closed"));
+}
+
+void UAmityStartMenu::StartMenuAudio()
+{
+	if (MenuAmbienceComponent && MenuAmbienceComponent->IsPlaying())
+	{
+		return;
+	}
+
+	UWorld* World = GetWorld();
+	USoundBase* MenuSound = LoadObject<USoundBase>(nullptr,
+		TEXT("/Game/Tricity_UT/Audio/UI/SW_UI_Menu_Ambience_Loop.SW_UI_Menu_Ambience_Loop"));
+	if (!World || !MenuSound)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[AmityStartMenu] Menu ambience asset could not be loaded."));
+		return;
+	}
+
+	MenuAmbienceComponent = UGameplayStatics::CreateSound2D(World, MenuSound, 0.70f, 1.0f, 0.0f, nullptr, false, false);
+	if (MenuAmbienceComponent)
+	{
+		MenuAmbienceComponent->bIsUISound = true;
+		MenuAmbienceComponent->bAutoDestroy = false;
+		MenuAmbienceComponent->Play();
+		UE_LOG(LogTemp, Log, TEXT("[AmityStartMenu] Menu ambience started: %s"), *MenuSound->GetPathName());
+	}
+}
+
+void UAmityStartMenu::StopMenuAudio()
+{
+	if (MenuAmbienceComponent)
+	{
+		MenuAmbienceComponent->FadeOut(0.20f, 0.0f);
+		MenuAmbienceComponent = nullptr;
+	}
 }
 
 void UAmityStartMenu::ToggleMenu()
@@ -1398,8 +1265,188 @@ void UAmityStartMenu::HandleHotkeyMinimapZoom(bool bZoomIn)
 
 void UAmityStartMenu::SelectTab(EAmityMenuTab NewTab)
 {
+	if (NewTab != EAmityMenuTab::Lighting && NewTab != EAmityMenuTab::Daylight && bLightingWorldLive)
+	{
+		SetLightingWorldLive(false);   // leaving the Lighting tab: the menu pauses the world again
+	}
 	ActiveTab = NewTab;
 	RequestRebuildMenu();
+}
+
+void UAmityStartMenu::SetLightingWorldLive(bool bLive)
+{
+	bLightingWorldLive = bLive;
+	if (UWorld* World = GetWorld())
+	{
+		if (World->GetNetMode() == NM_Standalone && IsMenuOpen())
+		{
+			UGameplayStatics::SetGamePaused(World, !bLive);
+		}
+	}
+	StatusBannerMessage = bLive ? TEXT("World LIVE while the Lighting panel is open (auto exposure adapts; keys may still drive).") : TEXT("World paused.");
+	RequestRebuildMenu();
+}
+
+TSharedRef<SWidget> UAmityStartMenu::BuildLightingTab()
+{
+	TWeakObjectPtr<UAmityStartMenu> WeakThis(this);
+	TricityLightingPanel::FHost Host;
+	Host.bWorldLive = bLightingWorldLive;
+	Host.RequestRebuild = [WeakThis]() { if (UAmityStartMenu* S = WeakThis.Get()) { S->RequestRebuildMenu(); } };
+	Host.SetStatus = [WeakThis](const FString& Msg) { if (UAmityStartMenu* S = WeakThis.Get()) { S->StatusBannerMessage = Msg; } };
+	Host.SetWorldLive = [WeakThis](bool bLive) { if (UAmityStartMenu* S = WeakThis.Get()) { S->SetLightingWorldLive(bLive); } };
+	return TricityLightingPanel::Build(GetWorld(), Host);
+}
+
+TSharedRef<SWidget> UAmityStartMenu::BuildDaylightTab()
+{
+	TWeakObjectPtr<UAmityStartMenu> WeakThis(this);
+	TricityLightingPanel::FHost Host;
+	Host.bWorldLive = bLightingWorldLive;
+	Host.RequestRebuild = [WeakThis]() { if (UAmityStartMenu* S = WeakThis.Get()) { S->RequestRebuildMenu(); } };
+	Host.SetStatus = [WeakThis](const FString& Msg) { if (UAmityStartMenu* S = WeakThis.Get()) { S->StatusBannerMessage = Msg; } };
+	Host.SetWorldLive = [WeakThis](bool bLive) { if (UAmityStartMenu* S = WeakThis.Get()) { S->SetLightingWorldLive(bLive); } };
+	return TricityLightingPanel::BuildDaylight(GetWorld(), Host);
+}
+
+void UAmityStartMenu::HandleAccountCommerceChanged()
+{
+	if (IsMenuOpen() && ActiveTab == EAmityMenuTab::Account)
+	{
+		RequestRebuildMenu();
+	}
+}
+
+TSharedRef<SWidget> UAmityStartMenu::BuildAccountTab()
+{
+	UTricityAccountCommerceSubsystem* Commerce = nullptr;
+	if (UWorld* World = GetWorld())
+	{
+		if (UGameInstance* GI = World->GetGameInstance())
+		{
+			Commerce = GI->GetSubsystem<UTricityAccountCommerceSubsystem>();
+		}
+	}
+
+	const FSlateFontInfo HeadingFont = FCoreStyle::GetDefaultFontStyle("Bold", 22);
+	const FSlateFontInfo BodyFont = FCoreStyle::GetDefaultFontStyle("Regular", 11);
+	const FSlateFontInfo ButtonFont = FCoreStyle::GetDefaultFontStyle("Bold", 10);
+
+	TSharedRef<SVerticalBox> Content = SNew(SVerticalBox);
+	Content->AddSlot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 8.0f)
+	[
+		SNew(STextBlock).Font(HeadingFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::WarmIvory))
+		.Text(FText::FromString(TEXT("ACCOUNT  /  CITY STORE")))
+	];
+	Content->AddSlot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 12.0f)
+	[
+		SNew(STextBlock).Font(BodyFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::MutedIvory))
+		.Text(FText::FromString(TEXT("Secure sign-in and purchases. Provider approval and payment verification happen on the account service.")))
+	];
+
+	if (!Commerce)
+	{
+		Content->AddSlot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(TEXT("Account service unavailable.")))];
+		return SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
+			.BorderBackgroundColor(AmityMenuStyle::Graphite).Padding(24.0f)[Content];
+	}
+
+	Content->AddSlot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 14.0f)
+	[
+		SNew(STextBlock).Font(BodyFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::MutedTeal))
+		.Text(FText::FromString(Commerce->GetStatusMessage()))
+	];
+
+	TSharedRef<SHorizontalBox> Actions = SNew(SHorizontalBox);
+	if (!Commerce->IsSignedIn())
+	{
+		Actions->AddSlot().AutoWidth().Padding(0.0f, 0.0f, 10.0f, 0.0f)
+		[
+			SNew(SButton).ButtonStyle(&AmityMenuStyle::GetFlatButtonStyle()).ButtonColorAndOpacity(AmityMenuStyle::SunsetAmber)
+			.ContentPadding(FMargin(16.0f, 10.0f)).IsEnabled(Commerce->IsConfigured())
+			.OnClicked_Lambda([Commerce]() { Commerce->BeginSignIn(ETricityIdentityProvider::Google); return FReply::Handled(); })
+			[SNew(STextBlock).Font(ButtonFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::MidnightNavy)).Text(FText::FromString(TEXT("CONTINUE WITH GOOGLE")))]
+		];
+		Actions->AddSlot().AutoWidth().Padding(0.0f, 0.0f, 10.0f, 0.0f)
+		[
+			SNew(SButton).ButtonStyle(&AmityMenuStyle::GetFlatButtonStyle()).ButtonColorAndOpacity(AmityMenuStyle::SlateCard)
+			.ContentPadding(FMargin(16.0f, 10.0f)).IsEnabled(Commerce->IsConfigured())
+			.OnClicked_Lambda([Commerce]() { Commerce->BeginSignIn(ETricityIdentityProvider::Microsoft); return FReply::Handled(); })
+			[SNew(STextBlock).Font(ButtonFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::WarmIvory)).Text(FText::FromString(TEXT("CONTINUE WITH MICROSOFT")))]
+		];
+	}
+	else
+	{
+		Actions->AddSlot().AutoWidth().Padding(0.0f, 0.0f, 10.0f, 0.0f)
+		[
+			SNew(SButton).ButtonStyle(&AmityMenuStyle::GetFlatButtonStyle()).ButtonColorAndOpacity(AmityMenuStyle::MutedTeal)
+			.ContentPadding(FMargin(16.0f, 10.0f)).OnClicked_Lambda([Commerce]() { Commerce->RefreshCatalog(); return FReply::Handled(); })
+			[SNew(STextBlock).Font(ButtonFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::MidnightNavy)).Text(FText::FromString(TEXT("REFRESH STORE")))]
+		];
+		Actions->AddSlot().AutoWidth()
+		[
+			SNew(SButton).ButtonStyle(&AmityMenuStyle::GetFlatButtonStyle()).ButtonColorAndOpacity(AmityMenuStyle::SlateCard)
+			.ContentPadding(FMargin(16.0f, 10.0f)).OnClicked_Lambda([Commerce]() { Commerce->SignOut(); return FReply::Handled(); })
+			[SNew(STextBlock).Font(ButtonFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::WarmIvory)).Text(FText::FromString(TEXT("SIGN OUT")))]
+		];
+	}
+	Content->AddSlot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 18.0f)[Actions];
+
+	if (Commerce->IsSignedIn() && !Commerce->GetAccountName().IsEmpty())
+	{
+		Content->AddSlot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 12.0f)
+		[
+			SNew(STextBlock).Font(BodyFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::WarmIvory))
+			.Text(FText::FromString(TEXT("Signed in as ") + Commerce->GetAccountName()))
+		];
+	}
+
+	TSharedRef<SScrollBox> Products = SNew(SScrollBox);
+	for (const FTricityStoreProduct& Product : Commerce->GetCatalog())
+	{
+		const FString Price = FString::Printf(TEXT("%s %lld.%02lld"), *Product.Currency,
+			Product.PriceMinor / 100, Product.PriceMinor % 100);
+		Products->AddSlot().Padding(0.0f, 0.0f, 0.0f, 8.0f)
+		[
+			SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(AmityMenuStyle::SlateCard).Padding(16.0f)
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().FillWidth(1.0f).VAlign(VAlign_Center)
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Font(ButtonFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::WarmIvory)).Text(FText::FromString(Product.Name))]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 4.0f, 0.0f, 0.0f)[SNew(STextBlock).Font(BodyFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::MutedIvory)).Text(FText::FromString(Product.Description))]
+				]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(12.0f, 0.0f)
+				[
+					SNew(STextBlock).Font(ButtonFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::SunsetAmber)).Text(FText::FromString(Product.bOwned ? TEXT("OWNED") : Price))
+				]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[
+					SNew(SButton).ButtonStyle(&AmityMenuStyle::GetFlatButtonStyle()).ButtonColorAndOpacity(AmityMenuStyle::SunsetAmber)
+					.ContentPadding(FMargin(14.0f, 8.0f)).IsEnabled(!Product.bOwned)
+					.OnClicked_Lambda([Commerce, ProductId = Product.ProductId]() { Commerce->BeginPurchase(ProductId); return FReply::Handled(); })
+					[SNew(STextBlock).Font(ButtonFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::MidnightNavy)).Text(FText::FromString(Product.bOwned ? TEXT("UNLOCKED") : TEXT("BUY")))]
+				]
+			]
+		];
+	}
+	if (Commerce->GetCatalog().IsEmpty() && Commerce->IsSignedIn())
+	{
+		Content->AddSlot().FillHeight(1.0f)[SNew(STextBlock).Font(BodyFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::MutedIvory)).Text(FText::FromString(TEXT("No products loaded yet. Choose Refresh Store.")))];
+	}
+	else if (!Commerce->GetCatalog().IsEmpty())
+	{
+		Content->AddSlot().FillHeight(1.0f)[Products];
+	}
+
+	Content->AddSlot().AutoHeight().Padding(0.0f, 14.0f, 0.0f, 0.0f)
+	[
+		SNew(STextBlock).Font(BodyFont).ColorAndOpacity(FSlateColor(AmityMenuStyle::MutedIvory))
+		.Text(FText::FromString(TEXT("Checkout opens in your secure browser. The game grants content only after the server confirms payment.")))
+	];
+	return SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
+		.BorderBackgroundColor(AmityMenuStyle::Graphite).Padding(24.0f)[Content];
 }
 
 void UAmityStartMenu::ApplyPresetFromMenu(EAmityGraphicsPreset Preset)
@@ -1434,7 +1481,7 @@ void UAmityStartMenu::ApplyWorkingConfig(bool bSaveToDisk, const FString& Feedba
 		{
 			if (UAmityGraphicsSettingsSubsystem* Gfx = GI->GetSubsystem<UAmityGraphicsSettingsSubsystem>())
 			{
-				Gfx->ApplyConfig(WorkingConfig, bSaveToDisk);
+				Gfx->ApplyMenuConfig(WorkingConfig, bSaveToDisk);
 				WorkingConfig = Gfx->GetConfig();
 			}
 		}
@@ -1500,8 +1547,15 @@ void UAmityStartMenu::RefreshAvailableMaps()
 	};
 
 	// Curated top maps (Tricity Open World + Weather Lab + Driving Lab + Campus & Horror)
-	AddEntryIfExists(TEXT("Tricity Free Roam (Arcade) — Start Amity 82A"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade?M35Start=Amity82A"), TEXT("TRICITY"), true);
-	AddEntryIfExists(TEXT("Tricity Free Roam (Arcade) — Start Sukhna Lake"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade?M35Start=SukhnaLake"), TEXT("TRICITY"), true);
+	AddEntryIfExists(TEXT("Sukhna Lake → Sector 82A (Open World)"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade?M35Start=SukhnaLake"), TEXT("TRICITY"), true);
+	// 2026-11-28: same full drive with the Sukhna Lake Realism destination merged in (water, landmarks, promenade, trees)
+	AddEntryIfExists(TEXT("Sector 82A → Sukhna Lake (Realism Lake)"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade_Sukhna?M35Start=Amity82A"), TEXT("TRICITY"), true);
+	AddEntryIfExists(TEXT("Sukhna Lake (Realism Lake) → Sector 82A"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade_Sukhna?M35Start=SukhnaLake"), TEXT("TRICITY"), true);
+	// Night versions: same maps, the Environment Director starts in the Clear Night preset (MENU > WEATHER switches live)
+	AddEntryIfExists(TEXT("NIGHT · Sector 82A → Sukhna Lake (Realism Lake)"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade_Sukhna?M35Start=Amity82A?TricityWeather=Night"), TEXT("TRICITY"), true);
+	AddEntryIfExists(TEXT("NIGHT · Sukhna Lake (Realism Lake) → Sector 82A"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade_Sukhna?M35Start=SukhnaLake?TricityWeather=Night"), TEXT("TRICITY"), true);
+	AddEntryIfExists(TEXT("NIGHT · Purv Marg — M3.7 Production Corridor"), TEXT("/Game/Tricity_UT/Experiments/M37/LV_PurvMarg_ProductionCorridor?TricityWeather=Night"), TEXT("TRICITY"), true);
+	AddEntryIfExists(TEXT("Sector 82A → Sukhna Lake"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade?M35Start=Amity82A"), TEXT("TRICITY"), true);
 	AddEntryIfExists(TEXT("M35 Drive — Amity 82A to Sukhna Lake"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_M35_Playable?M35Start=Amity82A"), TEXT("TRICITY"), true);
 	AddEntryIfExists(TEXT("M35 Drive — Sukhna Lake to Amity 82A"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_M35_Playable?M35Start=SukhnaLake"), TEXT("TRICITY"), true);
 	AddEntryIfExists(TEXT("Tricity Master World (Sector 82A · Mohali)"), TEXT("/Game/Tricity_UT/MasterWorld/Tricity_Master"), TEXT("TRICITY"), true);
@@ -1509,6 +1563,9 @@ void UAmityStartMenu::RefreshAvailableMaps()
 	AddEntryIfExists(TEXT("Sukhna Lake — Level 2 Realism Pilot (Chandigarh)"), TEXT("/Game/Tricity_UT/Simulation/Tricity_SukhnaLake_Realism"), TEXT("TRICITY"), true);
 	AddEntryIfExists(TEXT("Sukhna Lake — Stabilized (Chandigarh)"), TEXT("/Game/Tricity_UT/Simulation/Tricity_SukhnaLake_Stab"), TEXT("TRICITY"), true);
 	AddEntryIfExists(TEXT("Tricity Vehicle Lab (Driving Test)"), TEXT("/Game/Tricity_UT/Simulation/Tricity_VehicleLab"), TEXT("TRICITY"), true);
+	// M3.7 maps listed explicitly: in packaged (IoStore) builds, such as the phone APK, the *.umap file scan below finds nothing
+	AddEntryIfExists(TEXT("Purv Marg — M3.7 Production Corridor"), TEXT("/Game/Tricity_UT/Experiments/M37/LV_PurvMarg_ProductionCorridor"), TEXT("TRICITY"), true);
+	AddEntryIfExists(TEXT("Purv Marg — M3.7 Calibration Slice"), TEXT("/Game/Tricity_UT/Experiments/M37/LV_PurvMarg_CalibrationSlice"), TEXT("TRICITY"), true);
 	AddEntryIfExists(TEXT("Sukhna Lake — Legacy Baseline"), TEXT("/Game/Tricity_UT/Simulation/Tricity_SukhnaLake"), TEXT("LEGACY"), false);
 	AddEntryIfExists(TEXT("Amity Gate 1 (Ground Floor)"), TEXT("/Game/newmaps/gfloor/GATE1"), TEXT("CAMPUS"), true);
 	AddEntryIfExists(TEXT("1st Floor Classrooms (Horror Start)"), TEXT("/Game/newmaps/1stfloorclass"), TEXT("HORROR"), true);
@@ -1588,37 +1645,20 @@ void UAmityStartMenu::RefreshAvailableMaps()
 
 void UAmityStartMenu::LoadSelectedMap(const FString& MapPackagePath, const FString& DisplayName)
 {
-	if (MapPackagePath.IsEmpty())
+	if (auto* W=GetWorld()) if (auto* GI=W->GetGameInstance()) if (auto* G=GI->GetSubsystem<UAmityGraphicsSettingsSubsystem>())
+		if (G->IsDisplayConfirmationPending()) { StatusBannerMessage=TEXT("Keep or Revert the display change before loading a map."); RequestRebuildMenu(); return; }
+	UWorld* World = GetWorld();
+	UGameInstance* GameInstance = World ? World->GetGameInstance() : nullptr;
+	UTricityUIManagerSubsystem* UI = GameInstance ? GameInstance->GetSubsystem<UTricityUIManagerSubsystem>() : nullptr;
+	if (!UI || !UI->RequestLevelTravel(MapPackagePath, DisplayName))
 	{
+		StatusBannerMessage = FString::Printf(TEXT("Unable to open %s."), *DisplayName);
+		RequestRebuildMenu();
 		return;
 	}
 
-	StatusBannerMessage = FString::Printf(TEXT("Loading %s..."), *DisplayName);
 	UE_LOG(LogTemp, Log, TEXT("[AmityStartMenu] Opening level %s (%s)"), *MapPackagePath, *DisplayName);
-
-	// Present full-bleed GTA V/VI loading artwork for ~120ms so swapchain presents cleanly before blocking OpenLevel
-	ShowLoadingOverlay(DisplayName, MapPackagePath);
-
-	TWeakObjectPtr<UAmityStartMenu> WeakThis(this);
-	FTSTicker::GetCoreTicker().AddTicker(
-		FTickerDelegate::CreateLambda([WeakThis, MapPackagePath](float) -> bool
-		{
-			if (UAmityStartMenu* Self = WeakThis.Get())
-			{
-				UWorld* World = Self->GetWorld();
-				Self->HideMenu();
-				if (World != nullptr)
-				{
-					UGameplayStatics::SetGamePaused(World, false);
-					// "<package>?Key=Value" entries carry travel URL options (e.g. M35Start for ATricityM35GameMode)
-					FString PkgOnly = MapPackagePath, UrlOptions;
-					MapPackagePath.Split(TEXT("?"), &PkgOnly, &UrlOptions);
-					UGameplayStatics::OpenLevel(World, FName(*PkgOnly), true, UrlOptions);
-				}
-			}
-			return false; // one-shot
-		}),
-		0.12f);
+	HideMenu();
 }
 
 void UAmityStartMenu::RequestRebuildMenu()
@@ -1654,6 +1694,12 @@ TSharedRef<SWidget> UAmityStartMenu::BuildBackdropLayer()
 	TSharedPtr<FSlateBrush> BottomScrim = Session ? Session->GetBottomScrimBrush() : nullptr;
 
 	return SNew(SOverlay)
+		// Lighting tab: no backdrop, tint or scrims, so the live scene is judged unfiltered beside the panel
+		.Visibility_Lambda([WeakThis]()
+		{
+			const UAmityStartMenu* S = WeakThis.Get();
+			return (S && (S->ActiveTab == EAmityMenuTab::Lighting || S->ActiveTab == EAmityMenuTab::Daylight)) ? EVisibility::Collapsed : EVisibility::Visible;
+		})
 
 		// Live-World Translucent Pause Scrim (visible when ArtworkBackdrop is OFF)
 		+ SOverlay::Slot()
@@ -1791,8 +1837,12 @@ void UAmityStartMenu::RebuildMenuContent()
 	{
 	case EAmityMenuTab::Maps:      BodyWidget = BuildMapsTab();      break;
 	case EAmityMenuTab::Weather:   BodyWidget = BuildWeatherTab();   break;
+	case EAmityMenuTab::Lighting:  BodyWidget = BuildLightingTab();  break;
+	case EAmityMenuTab::Daylight:  BodyWidget = BuildDaylightTab();  break;
 	case EAmityMenuTab::Graphics:  BodyWidget = BuildGraphicsTab();  break;
 	case EAmityMenuTab::Benchmark: BodyWidget = BuildBenchmarkTab(); break;
+	case EAmityMenuTab::Account:   BodyWidget = BuildAccountTab();   break;
+	case EAmityMenuTab::GameTab:      BodyWidget = BuildGameTab();      break;
 	default:                       BodyWidget = BuildHomeTab();      break;
 	}
 
@@ -1943,10 +1993,14 @@ TSharedRef<SWidget> UAmityStartMenu::BuildTopNavBar()
 				[
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth() [ MakeNavTab(TEXT("HOME"), EAmityMenuTab::Play) ]
+					+ SHorizontalBox::Slot().AutoWidth() [ MakeNavTab(TEXT("GAME"), EAmityMenuTab::GameTab) ]
 					+ SHorizontalBox::Slot().AutoWidth() [ MakeNavTab(TEXT("MAPS & REGIONS"), EAmityMenuTab::Maps) ]
 					+ SHorizontalBox::Slot().AutoWidth() [ MakeNavTab(TEXT("WEATHER"), EAmityMenuTab::Weather) ]
+					+ SHorizontalBox::Slot().AutoWidth() [ MakeNavTab(TEXT("LIGHTING"), EAmityMenuTab::Lighting) ]
+					+ SHorizontalBox::Slot().AutoWidth() [ MakeNavTab(TEXT("DAYLIGHT"), EAmityMenuTab::Daylight) ]
 					+ SHorizontalBox::Slot().AutoWidth() [ MakeNavTab(TEXT("GRAPHICS"), EAmityMenuTab::Graphics) ]
 					+ SHorizontalBox::Slot().AutoWidth() [ MakeNavTab(TEXT("BENCHMARK"), EAmityMenuTab::Benchmark) ]
+					+ SHorizontalBox::Slot().AutoWidth() [ MakeNavTab(TEXT("ACCOUNT"), EAmityMenuTab::Account) ]
 				]
 
 				// Right: Preset Pill + Backdrop Toggle + Resume CTA
@@ -2229,6 +2283,9 @@ TSharedRef<SWidget> UAmityStartMenu::BuildHomeTab()
 {
 	UAmitySessionState* Session = GetSessionState();
 	TWeakObjectPtr<UAmityStartMenu> WeakThis(this);
+	const FString SukhnaDrive = ResolveFirstExistingMap({
+		TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade_Sukhna?M35Start=SukhnaLake")
+	});
 
 	// Resolve real maps on disk safely
 	const FString TricityMasterMap = ResolveFirstExistingMap({ TEXT("/Game/Tricity_UT/MasterWorld/Tricity_Master"), TEXT("/Game/Tricity_UT/Gameplay/LV_Tricity_FreeRoam_Arcade?M35Start=Amity82A") });
@@ -2291,7 +2348,7 @@ TSharedRef<SWidget> UAmityStartMenu::BuildHomeTab()
 				SNew(STextBlock)
 				.Font(FCoreStyle::GetDefaultFontStyle("Bold", 10))
 				.ColorAndOpacity(FSlateColor(AmityMenuStyle::SunsetAmber))
-				.Text(FText::FromString(TEXT("OPEN-WORLD SANDBOX  ·  CHANDIGARH  ·  MOHALI  ·  PANCHKULA")))
+				.Text(FText::FromString(TEXT("CHANDIGARH  /  MOHALI  /  PANCHKULA")))
 			]
 			+ SVerticalBox::Slot()
 			.AutoHeight()
@@ -2313,20 +2370,68 @@ TSharedRef<SWidget> UAmityStartMenu::BuildHomeTab()
 			]
 		];
 
-	// Primary CTA: CONTINUE / ENTER WORLD
+	// Primary CTA: CONTINUE (newest save) / ENTER WORLD / RESUME SESSION
+	{
+		FTricitySlotInfo LatestSave;
+		const bool bHasContinue = UTricitySaveSubsystem::Get(GetWorld())
+			&& UTricitySaveSubsystem::Get(GetWorld())->FindLatestSlot(LatestSave) && LatestSave.bValid;
+		const FString CtaTitle = bHasContinue ? TEXT("CONTINUE")
+			: (bIsLaunchPresentation ? TEXT("ENTER WORLD") : TEXT("RESUME SESSION"));
+		const FString CtaSub = bHasContinue
+			? FString::Printf(TEXT("%s · %s · %s"),
+				LatestSave.Header.PlayMode == ETricityPlayMode::Story ? TEXT("Story") : TEXT("Free Roam"),
+				*LatestSave.Header.PlaceName,
+				*LatestSave.Header.WeatherName)
+			: FString(TEXT("Jump straight into active map & vehicle gameplay"));
+		LeftActionColumn->AddSlot()
+			.AutoHeight()
+			.Padding(0.0f, 0.0f, 0.0f, 10.0f)
+			[
+				BuildHeroActionButton(
+					CtaTitle,
+					CtaSub,
+					true,
+					AmityMenuStyle::SunsetAmber,
+					[this, bHasContinue]()
+					{
+						if (bHasContinue)
+						{
+							SelectTab(EAmityMenuTab::GameTab);
+							return;
+						}
+						HideMenu();
+					})
+			];
+	}
+
 	LeftActionColumn->AddSlot()
 		.AutoHeight()
-		.Padding(0.0f, 0.0f, 0.0f, 10.0f)
+		.Padding(0.0f, 0.0f, 0.0f, 7.0f)
 		[
 			BuildHeroActionButton(
-				bIsLaunchPresentation ? TEXT("ENTER WORLD") : TEXT("RESUME SESSION"),
-				TEXT("Jump straight into active map & vehicle gameplay"),
-				true,
-				AmityMenuStyle::SunsetAmber,
-				[this]() { HideMenu(); })
+				TEXT("NEW GAME / LOAD / SAVE"),
+				TEXT("Story, Free Roam, slots and quick save"),
+				false,
+				AmityMenuStyle::MutedTeal,
+				[this]() { SelectTab(EAmityMenuTab::GameTab); })
 		];
 
-	if (!TricityMasterMap.IsEmpty())
+	if (!SukhnaDrive.IsEmpty())
+	{
+		LeftActionColumn->AddSlot()
+			.AutoHeight()
+			.Padding(0.0f, 0.0f, 0.0f, 7.0f)
+			[
+				BuildHeroActionButton(
+					TEXT("SUKHNA LAKE (REALISM) → SECTOR 82A"),
+					TEXT("Start from the lakefront in the Realism Lake map"),
+					false,
+					AmityMenuStyle::MutedTeal,
+					[this, SukhnaDrive]() { LoadSelectedMap(SukhnaDrive, TEXT("Sukhna Lake → Sector 82A")); })
+			];
+	}
+
+	if (!TricityMasterMap.IsEmpty() && SukhnaDrive.IsEmpty())
 	{
 		LeftActionColumn->AddSlot()
 			.AutoHeight()
@@ -3044,6 +3149,7 @@ TSharedRef<SWidget> UAmityStartMenu::BuildWeatherTab()
 		{ ETricityWeatherPreset::ActiveMonsoonRain, TEXT("ACTIVE MONSOON RAIN"),  TEXT("Camera-local Niagara rain, puddles, tyre spray & distant thunder"),  AmityMenuStyle::MutedTeal },
 		{ ETricityWeatherPreset::WinterFog,         TEXT("WINTER FOG"),           TEXT("Dense January Chandigarh morning fog & headlight scatter"),          AmityMenuStyle::WarmIvory },
 		{ ETricityWeatherPreset::GoldenHourEvening, TEXT("GOLDEN HOUR & EVENING"),TEXT("Low warm amber sunset across Shivalik foothills & roads"),          AmityMenuStyle::SunsetAmber },
+		{ ETricityWeatherPreset::ClearNight,        TEXT("CLEAR NIGHT"),          TEXT("Moonlit 22:30 drive: street-lamp pools, headlights on, navy sky"),   AmityMenuStyle::MutedTeal },
 	};
 
 	auto MakeWeatherCard = [this, Env, bActive, ActivePreset](const FWeatherCardSpec& Spec) -> TSharedRef<SWidget>
@@ -3274,6 +3380,15 @@ TSharedRef<SWidget> UAmityStartMenu::BuildWeatherTab()
 			+ SHorizontalBox::Slot().FillWidth(1.0f).Padding(0.0f, 0.0f, 10.0f, 0.0f) [ MakeWeatherCard(WeatherSpecs[4]) ]
 			+ SHorizontalBox::Slot().FillWidth(1.0f) [ MakeWeatherCard(WeatherSpecs[5]) ]
 		]
+		// Night row (2026-11-28)
+		+ SVerticalBox::Slot()
+		.AutoHeight()
+		.Padding(0.0f, 0.0f, 0.0f, 16.0f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.0f).Padding(0.0f, 0.0f, 10.0f, 0.0f) [ MakeWeatherCard(WeatherSpecs[6]) ]
+			+ SHorizontalBox::Slot().FillWidth(2.0f) [ SNullWidget::NullWidget ]
+		]
 
 		// Time of Day & Physical Chaos Traction Strip
 		+ SVerticalBox::Slot()
@@ -3313,7 +3428,7 @@ TSharedRef<SWidget> UAmityStartMenu::BuildWeatherTab()
 							.ContentPadding(FMargin(12.0f, 7.0f))
 							.OnClicked_Lambda([this]()
 							{
-								if (UWorld* W = GetWorld()) { if (UTricityEnvironmentSubsystem* E = W->GetSubsystem<UTricityEnvironmentSubsystem>()) { if (!E->IsDirectorActive()) E->ActivateDirector(); E->SetTimeOfDay(7.0f); StatusBannerMessage = TEXT("Time of Day set to 07:00 Morning."); RequestRebuildMenu(); } }
+								if (UWorld* W = GetWorld()) { if (UTricityEnvironmentSubsystem* E = W->GetSubsystem<UTricityEnvironmentSubsystem>()) { if (!E->IsDirectorActive()) E->ActivateDirector(); E->SetTimeOfDayWithDayNight(7.0f); StatusBannerMessage = TEXT("Time of Day set to 07:00 Morning."); RequestRebuildMenu(); } }
 								return FReply::Handled();
 							})
 							[ SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold", 9)).ColorAndOpacity(AmityMenuStyle::WarmIvory).Text(FText::FromString(TEXT("07:00 DAWN"))) ]
@@ -3326,7 +3441,7 @@ TSharedRef<SWidget> UAmityStartMenu::BuildWeatherTab()
 							.ContentPadding(FMargin(12.0f, 7.0f))
 							.OnClicked_Lambda([this]()
 							{
-								if (UWorld* W = GetWorld()) { if (UTricityEnvironmentSubsystem* E = W->GetSubsystem<UTricityEnvironmentSubsystem>()) { if (!E->IsDirectorActive()) E->ActivateDirector(); E->SetTimeOfDay(12.5f); StatusBannerMessage = TEXT("Time of Day set to 12:30 Midday."); RequestRebuildMenu(); } }
+								if (UWorld* W = GetWorld()) { if (UTricityEnvironmentSubsystem* E = W->GetSubsystem<UTricityEnvironmentSubsystem>()) { if (!E->IsDirectorActive()) E->ActivateDirector(); E->SetTimeOfDayWithDayNight(12.5f); StatusBannerMessage = TEXT("Time of Day set to 12:30 Midday."); RequestRebuildMenu(); } }
 								return FReply::Handled();
 							})
 							[ SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold", 9)).ColorAndOpacity(AmityMenuStyle::WarmIvory).Text(FText::FromString(TEXT("12:30 NOON"))) ]
@@ -3339,10 +3454,24 @@ TSharedRef<SWidget> UAmityStartMenu::BuildWeatherTab()
 							.ContentPadding(FMargin(12.0f, 7.0f))
 							.OnClicked_Lambda([this]()
 							{
-								if (UWorld* W = GetWorld()) { if (UTricityEnvironmentSubsystem* E = W->GetSubsystem<UTricityEnvironmentSubsystem>()) { if (!E->IsDirectorActive()) E->ActivateDirector(); E->SetTimeOfDay(17.75f); StatusBannerMessage = TEXT("Time of Day set to 17:45 Golden Hour."); RequestRebuildMenu(); } }
+								if (UWorld* W = GetWorld()) { if (UTricityEnvironmentSubsystem* E = W->GetSubsystem<UTricityEnvironmentSubsystem>()) { if (!E->IsDirectorActive()) E->ActivateDirector(); E->SetTimeOfDayWithDayNight(17.75f); StatusBannerMessage = TEXT("Time of Day set to 17:45 Golden Hour."); RequestRebuildMenu(); } }
 								return FReply::Handled();
 							})
 							[ SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold", 9)).ColorAndOpacity(AmityMenuStyle::WarmIvory).Text(FText::FromString(TEXT("17:45 GOLDEN"))) ]
+						]
+						// 2026-11-28: night in the time box - switches to the Clear Night preset (moon, street-lamp pools, headlights)
+						+ SHorizontalBox::Slot().AutoWidth().Padding(0.0f, 0.0f, 6.0f, 0.0f)
+						[
+							SNew(SButton)
+							.ButtonStyle(&AmityMenuStyle::GetFlatButtonStyle())
+							.ButtonColorAndOpacity(FLinearColor(0.10f, 0.13f, 0.24f, 1.0f))
+							.ContentPadding(FMargin(12.0f, 7.0f))
+							.OnClicked_Lambda([this]()
+							{
+								if (UWorld* W = GetWorld()) { if (UTricityEnvironmentSubsystem* E = W->GetSubsystem<UTricityEnvironmentSubsystem>()) { if (!E->IsDirectorActive()) E->ActivateDirector(); E->SetTimeOfDayWithDayNight(22.5f); StatusBannerMessage = TEXT("Time of Day set to 22:30 Night (Clear Night: moonlight, street lamps, headlights)."); RequestRebuildMenu(); } }
+								return FReply::Handled();
+							})
+							[ SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold", 9)).ColorAndOpacity(AmityMenuStyle::WarmIvory).Text(FText::FromString(TEXT("22:30 NIGHT"))) ]
 						]
 						+ SHorizontalBox::Slot().AutoWidth()
 						[
@@ -3417,6 +3546,7 @@ TSharedRef<SWidget> UAmityStartMenu::BuildSettingRow(
 					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 11))
 					.ColorAndOpacity(FSlateColor(AmityMenuStyle::WarmIvory))
 					.Text(FText::FromString(Label))
+					.AutoWrapText(true)
 				]
 				+ SVerticalBox::Slot()
 				.AutoHeight()
@@ -3425,6 +3555,7 @@ TSharedRef<SWidget> UAmityStartMenu::BuildSettingRow(
 					.Font(FCoreStyle::GetDefaultFontStyle("Regular", 9))
 					.ColorAndOpacity(FSlateColor(AmityMenuStyle::MutedIvory))
 					.Text(FText::FromString(HintText))
+					.AutoWrapText(true)
 				]
 			]
 
@@ -3458,6 +3589,8 @@ TSharedRef<SWidget> UAmityStartMenu::BuildSettingRow(
 					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 11))
 					.ColorAndOpacity(FSlateColor(AmityMenuStyle::SunsetAmber))
 					.Text(FText::FromString(ValueText))
+					.WrapTextAt(190.0f)
+					.Justification(ETextJustify::Center)
 				]
 			]
 
@@ -3478,6 +3611,18 @@ TSharedRef<SWidget> UAmityStartMenu::BuildSettingRow(
 				]
 			]
 		];
+}
+
+bool UAmityStartMenu::CheckGraphicsWidgetBuild(UObject* WorldContextObject)
+{
+	if (!GEngine || !FSlateApplication::IsInitialized()) return false;
+	UWorld* World=GEngine->GetWorldFromContextObject(WorldContextObject,EGetWorldErrorMode::ReturnNull);
+	if (!World) return false;
+	auto* Scratch=NewObject<UAmityStartMenu>(World);
+	auto Widget=Scratch->BuildGraphicsTab();
+	Widget->SlatePrepass();
+	const FVector2D Size=Widget->GetDesiredSize();
+	return FMath::IsFinite(Size.X) && FMath::IsFinite(Size.Y) && Size.X>0 && Size.Y>0;
 }
 
 TSharedRef<SWidget> UAmityStartMenu::BuildGraphicsTab()
@@ -3504,17 +3649,18 @@ TSharedRef<SWidget> UAmityStartMenu::BuildGraphicsTab()
 			];
 	};
 
-	static const int32 ResSteps[7] = { 50, 60, 70, 75, 85, 90, 100 };
+	static const int32 ResSteps[] = { 50, 58, 67, 75, 77, 85, 90, 100, 125, 150, 200 };
 	static const int32 FpsSteps[5] = { 30, 60, 90, 120, 0 };
 
 	auto StepRes = [this](int32 Delta)
 	{
-		int32 BestIdx = 4;
-		for (int32 i = 0; i < 7; ++i)
+		int32 BestIdx = 0;
+		for (int32 i = 0; i < UE_ARRAY_COUNT(ResSteps); ++i)
 		{
-			if (ResSteps[i] == WorkingConfig.ResolutionScalePct) { BestIdx = i; break; }
+			if (FMath::Abs(ResSteps[i]-WorkingConfig.ResolutionScalePct)<FMath::Abs(ResSteps[BestIdx]-WorkingConfig.ResolutionScalePct)) BestIdx=i;
 		}
-		WorkingConfig.ResolutionScalePct = ResSteps[FMath::Clamp(BestIdx + Delta, 0, 6)];
+		WorkingConfig.UpscaleMode=EAmityUpscaleMode::Custom;
+		WorkingConfig.ResolutionScalePct = ResSteps[FMath::Clamp(BestIdx + Delta, 0, int32(UE_ARRAY_COUNT(ResSteps))-1)];
 		ApplyWorkingConfig(false, FString::Printf(TEXT("Resolution Scale set to %d%% (live preview)."), WorkingConfig.ResolutionScalePct));
 	};
 
@@ -3529,6 +3675,123 @@ TSharedRef<SWidget> UAmityStartMenu::BuildGraphicsTab()
 		ApplyWorkingConfig(false, FString::Printf(TEXT("FPS Cap set to %s."), *AmityMenuStyle::FpsCapLabel(WorkingConfig.FrameRateCap)));
 	};
 
+	auto Graphics = [this]() -> UAmityGraphicsSettingsSubsystem*
+	{
+		const auto* W=GetWorld(); auto* GI=W?W->GetGameInstance():nullptr;
+		return GI?GI->GetSubsystem<UAmityGraphicsSettingsSubsystem>():nullptr;
+	};
+	auto StepOutput = [this](int32 Delta)
+	{
+		const auto Modes=UAmityGraphicsSettingsSubsystem::SupportedOutputResolutions();
+		if (Modes.IsEmpty()) { StatusBannerMessage=TEXT("No supported display modes reported by this device."); RequestRebuildMenu(); return; }
+		const auto Current=WorkingConfig.OutputWidth>0?FIntPoint(WorkingConfig.OutputWidth,WorkingConfig.OutputHeight):UAmityGraphicsSettingsSubsystem::ActiveOutputResolution();
+		int32 Index=Modes.IndexOfByKey(Current);
+		if (Index==INDEX_NONE) Index=0;
+		const auto Next=Modes[FMath::Clamp(Index+Delta,0,Modes.Num()-1)];
+		WorkingConfig.OutputWidth=Next.X; WorkingConfig.OutputHeight=Next.Y;
+		ApplyWorkingConfig(false,TEXT("Display preview: Keep or Revert below. Auto-revert after 15 seconds."));
+	};
+	auto StepUpscale = [this](int32 Delta)
+	{
+		WorkingConfig.UpscaleMode=static_cast<EAmityUpscaleMode>((int32(WorkingConfig.UpscaleMode)+Delta+7)%7);
+		ApplyWorkingConfig(false,TEXT("Updated temporal upscaling. Output resolution is unchanged."));
+	};
+	auto ToggleRT = [this]()
+	{
+		if (!UAmityGraphicsSettingsSubsystem::HardwareRTAvailable()) { StatusBannerMessage=UAmityGraphicsSettingsSubsystem::HardwareRTStatus(); RequestRebuildMenu(); return; }
+		WorkingConfig.bHardwareRayTracing=!WorkingConfig.bHardwareRayTracing;
+		ApplyWorkingConfig(false,TEXT("Updated hardware Lumen GI/reflections. First-use shader/scene warm-up may hitch."));
+	};
+	auto StepPool = [this](int32 Delta)
+	{
+		const int32 Budgets[]={0,2048,3584,4608,6144,8192}; int32 Index=0;
+		for (int32 I=0;I<UE_ARRAY_COUNT(Budgets);++I) if (Budgets[I]==WorkingConfig.TexturePoolBudgetMb) Index=I;
+		WorkingConfig.TexturePoolBudgetMb=Budgets[FMath::Clamp(Index+Delta,0,int32(UE_ARRAY_COUNT(Budgets))-1)];
+		ApplyWorkingConfig(false,TEXT("Texture budget updated; effective pool is capped to leave GPU-memory headroom."));
+	};
+	auto GetPopulationSettings = [this]() -> UTricityWorldPopulationSettings*
+	{
+		UWorld* W = GetWorld(); UGameInstance* GI = W ? W->GetGameInstance() : nullptr;
+		return GI ? GI->GetSubsystem<UTricityWorldPopulationSettings>() : nullptr;
+	};
+	auto ApplyPopulationChange = [this](const FString& Message)
+	{
+		if (UWorld* W = GetWorld()) if (UTricityPopulationDirectorSubsystem* Director = W->GetSubsystem<UTricityPopulationDirectorSubsystem>()) Director->RebuildPopulation();
+		StatusBannerMessage = Message; RequestRebuildMenu();
+	};
+	auto StepPopulationDensity = [GetPopulationSettings, ApplyPopulationChange](int32 Delta)
+	{
+		if (UTricityWorldPopulationSettings* Pop = GetPopulationSettings())
+		{
+			const int32 Current = static_cast<int32>(Pop->GetConfig().Density);
+			const ETricityPopulationDensity Next = static_cast<ETricityPopulationDensity>(FMath::Clamp(Current + Delta, 0, 5));
+			Pop->SetDensity(Next, true);
+			ApplyPopulationChange(FString::Printf(TEXT("Population Density set to %s."), *UTricityWorldPopulationSettings::DensityLabel(Next)));
+		}
+	};
+	const UTricityWorldPopulationSettings* PopulationSettings = GetPopulationSettings();
+	const FTricityWorldPopulationConfig PopulationConfig = PopulationSettings ? PopulationSettings->GetConfig() : FTricityWorldPopulationConfig();
+	auto GetTrafficSubsystem = [this]() -> UTricityTrafficSimulationSubsystem*
+	{
+		UWorld* W = GetWorld();
+		return W ? W->GetSubsystem<UTricityTrafficSimulationSubsystem>() : nullptr;
+	};
+	auto GetFirstTrafficSpawner = [this]() -> ATricityTrafficSpawner*
+	{
+		UWorld* W = GetWorld();
+		if (!W) return nullptr;
+		for (TActorIterator<ATricityTrafficSpawner> It(W); It; ++It) return *It;
+		return nullptr;
+	};
+	auto ApplyTrafficRule = [this](TFunction<void(ATricityTrafficSpawner*)> Apply)
+	{
+		if (UWorld* W = GetWorld())
+			for (TActorIterator<ATricityTrafficSpawner> It(W); It; ++It)
+				if (ATricityTrafficSpawner* Spawner = *It) Apply(Spawner);
+	};
+	auto ApplyAmbientTrafficChange = [this](const FString& Message)
+	{
+		if (UWorld* W = GetWorld())
+			if (auto* Director = W->GetSubsystem<UTricityPopulationDirectorSubsystem>()) Director->RebuildTrafficPopulation();
+		StatusBannerMessage = Message;
+		RequestRebuildMenu();
+	};
+	auto ToggleAmbientTraffic = [GetPopulationSettings, ApplyAmbientTrafficChange]()
+	{
+		if (auto* P = GetPopulationSettings())
+		{
+			P->SetTrafficEnabled(!P->GetConfig().bTrafficEnabled, true);
+			ApplyAmbientTrafficChange(P->GetConfig().bTrafficEnabled ? TEXT("Ambient traffic enabled.") : TEXT("Ambient traffic disabled."));
+		}
+	};
+	auto ToggleTrafficPaint = [GetPopulationSettings, ApplyAmbientTrafficChange]()
+	{
+		if (auto* P = GetPopulationSettings())
+		{
+			P->SetAutomotivePaintEnabled(!P->GetConfig().bUseAutomotivePaint, true);
+			ApplyAmbientTrafficChange(TEXT("Traffic vehicle paint updated."));
+		}
+	};
+	auto StepAmbientCarLimit = [GetPopulationSettings, ApplyAmbientTrafficChange](int32 Delta)
+	{
+		if (auto* P = GetPopulationSettings())
+		{
+			P->SetTrafficVehicleLimit(FMath::Clamp(P->GetTrafficActorBudget() + Delta * 5, 0, 40), true);
+			ApplyAmbientTrafficChange(TEXT("Ambient car limit saved and applied."));
+		}
+	};
+	auto StepAmbientSpeed = [GetPopulationSettings, ApplyAmbientTrafficChange](int32 Delta)
+	{
+		if (auto* P = GetPopulationSettings())
+		{
+			P->SetTrafficSpeedMultiplier(P->GetConfig().TrafficSpeedMultiplier + Delta * 0.1f, true);
+			ApplyAmbientTrafficChange(TEXT("Ambient car speed saved and applied."));
+		}
+	};
+	const FIntPoint Output=WorkingConfig.OutputWidth>0?FIntPoint(WorkingConfig.OutputWidth,WorkingConfig.OutputHeight):UAmityGraphicsSettingsSubsystem::ActiveOutputResolution();
+	const FString OutputLabel=Output.X>0?FString::Printf(TEXT("%d x %d"),Output.X,Output.Y):TEXT("Current display");
+	const FString RenderLabel=Output.X>0?FString::Printf(TEXT("%d%% (~%d x %d internal)"),WorkingConfig.ResolutionScalePct,FMath::RoundToInt(Output.X*WorkingConfig.ResolutionScalePct*.01f),FMath::RoundToInt(Output.Y*WorkingConfig.ResolutionScalePct*.01f)):FString::Printf(TEXT("%d%%"),WorkingConfig.ResolutionScalePct);
+
 	return SNew(SVerticalBox)
 
 		+ SVerticalBox::Slot()
@@ -3541,19 +3804,40 @@ TSharedRef<SWidget> UAmityStartMenu::BuildGraphicsTab()
 			+ SHorizontalBox::Slot().FillWidth(1.0f).Padding(0.0f, 0.0f, 6.0f, 0.0f) [ MakePresetBtn(TEXT("MEDIUM (SMOOTH)"), EAmityGraphicsPreset::Medium) ]
 			+ SHorizontalBox::Slot().FillWidth(1.0f).Padding(0.0f, 0.0f, 6.0f, 0.0f) [ MakePresetBtn(TEXT("HIGH"), EAmityGraphicsPreset::High) ]
 			+ SHorizontalBox::Slot().FillWidth(1.0f) [ MakePresetBtn(TEXT("EPIC"), EAmityGraphicsPreset::Epic) ]
+			+ SHorizontalBox::Slot().FillWidth(1.0f) [ MakePresetBtn(TEXT("RT ULTRA"), EAmityGraphicsPreset::RayTracingUltra) ]
 		]
 
 		+ SVerticalBox::Slot()
 		.FillHeight(1.0f)
 		[
 			SNew(SScrollBox)
+			+ SScrollBox::Slot().Padding(0.0f,2.0f)
+			[ BuildSettingRow(TEXT("Output Resolution"),OutputLabel,TEXT("Monitor-supported modes only. Display changes auto-revert after 15 seconds."),[StepOutput](){StepOutput(-1);},[StepOutput](){StepOutput(1);}) ]
+			+ SScrollBox::Slot().Padding(0.0f,2.0f)
+			[ BuildSettingRow(TEXT("Display Mode"),WorkingConfig.WindowMode==0?TEXT("Fullscreen"):WorkingConfig.WindowMode==1?TEXT("Borderless (desktop output)"):TEXT("Windowed"),TEXT("Borderless uses desktop resolution; use render scale to reduce internal pixels."),
+				[this](){WorkingConfig.WindowMode=(WorkingConfig.WindowMode+2)%3;if(WorkingConfig.OutputWidth==0){const auto Modes=UAmityGraphicsSettingsSubsystem::SupportedOutputResolutions();if(!Modes.IsEmpty()){WorkingConfig.OutputWidth=Modes.Last().X;WorkingConfig.OutputHeight=Modes.Last().Y;}}ApplyWorkingConfig(false,TEXT("Previewing display mode; Keep or Revert."));},
+				[this](){WorkingConfig.WindowMode=(WorkingConfig.WindowMode+1)%3;if(WorkingConfig.OutputWidth==0){const auto Modes=UAmityGraphicsSettingsSubsystem::SupportedOutputResolutions();if(!Modes.IsEmpty()){WorkingConfig.OutputWidth=Modes.Last().X;WorkingConfig.OutputHeight=Modes.Last().Y;}}ApplyWorkingConfig(false,TEXT("Previewing display mode; Keep or Revert."));}) ]
+			+ SScrollBox::Slot().Padding(0.0f,2.0f)
+			[ BuildSettingRow(TEXT("Confirm Display"),Graphics() && Graphics()->IsDisplayConfirmationPending()?TEXT("KEEP or REVERT — 15-second timeout"):TEXT("No pending display change"),TEXT("Left arrow reverts. Right arrow keeps and saves this display mode."),
+				[this,Graphics](){if(auto* G=Graphics()){G->RevertDisplayChange();WorkingConfig=G->GetConfig();RequestRebuildMenu();}},
+				[this,Graphics](){if(auto* G=Graphics()){G->ConfirmDisplayChange();WorkingConfig=G->GetConfig();RequestRebuildMenu();}}) ]
+			+ SScrollBox::Slot().Padding(0.0f,2.0f)
+			[ BuildSettingRow(TEXT("Upscaling / Super Resolution"),UAmityGraphicsSettingsSubsystem::UpscaleLabel(WorkingConfig.UpscaleMode),TEXT("Built-in TSR. Lower input resolution reconstructs to output resolution; 150% supersamples. DLSS/FSR are not installed."),[StepUpscale](){StepUpscale(-1);},[StepUpscale](){StepUpscale(1);}) ]
+			+ SScrollBox::Slot().Padding(0.0f,2.0f)
+			[ BuildSettingRow(TEXT("Hardware Ray Tracing — GI / Reflections"),WorkingConfig.bHardwareRayTracing?(UAmityGraphicsSettingsSubsystem::HardwareRTAvailable()?TEXT("On — Hardware Lumen"):TEXT("Requested — unavailable, software fallback")):TEXT("Off"),UAmityGraphicsSettingsSubsystem::HardwareRTStatus()+TEXT(". Requires Lumen; higher GPU/VRAM cost."),ToggleRT,ToggleRT) ]
+			+ SScrollBox::Slot().Padding(0.0f,2.0f)
+			[ BuildSettingRow(TEXT("Ray-Traced Direct Shadows"),WorkingConfig.bRayTracedShadows?TEXT("Requested (requires Hardware RT)"):TEXT("Off — VSM / shadow maps"),TEXT("Separate from Lumen tracing. Higher cost; foliage transmission and wind shadows need visual testing."),[this](){WorkingConfig.bRayTracedShadows=!WorkingConfig.bRayTracedShadows;ApplyWorkingConfig(false,TEXT("Updated RT shadows."));},[this](){WorkingConfig.bRayTracedShadows=!WorkingConfig.bRayTracedShadows;ApplyWorkingConfig(false,TEXT("Updated RT shadows."));}) ]
+			+ SScrollBox::Slot().Padding(0.0f,2.0f)
+			[ BuildSettingRow(TEXT("Texture VRAM Budget"),WorkingConfig.TexturePoolBudgetMb==0?TEXT("Auto — GPU-aware"):FString::Printf(TEXT("%d MB requested"),WorkingConfig.TexturePoolBudgetMb),TEXT("Not total VRAM usage. Hardware headroom cap reserves memory for RT, shadows and framebuffers."),[StepPool](){StepPool(-1);},[StepPool](){StepPool(1);}) ]
+			+ SScrollBox::Slot().Padding(0.0f,2.0f)
+			[ BuildSettingRow(TEXT("Maximum Quality Streaming"),WorkingConfig.bMaximumQuality?TEXT("On — predictive preload, RAM/VRAM budgeted"):TEXT("Off"),TEXT("Opt-in. Nearer detail LODs, higher texture mips and speed-based preload ahead; withdraws distant residency first under memory pressure. Never forces the map resident."),[this](){WorkingConfig.bMaximumQuality=!WorkingConfig.bMaximumQuality;ApplyWorkingConfig(false,TEXT("Updated Maximum Quality streaming."));},[this](){WorkingConfig.bMaximumQuality=!WorkingConfig.bMaximumQuality;ApplyWorkingConfig(false,TEXT("Updated Maximum Quality streaming."));}) ]
 
 			+ SScrollBox::Slot().Padding(0.0f, 2.0f)
 			[
 				BuildSettingRow(
 					TEXT("Resolution Scale"),
-					FString::Printf(TEXT("%d%%"), WorkingConfig.ResolutionScalePct),
-					TEXT("Reduces pixel shader GPU load directly; 75-85% recommended for smooth open-world."),
+					RenderLabel,
+					TEXT("Internal linear resolution: below 100% upscales, above 100% supersamples. Manual scale switches to Custom."),
 					[StepRes]() { StepRes(-1); },
 					[StepRes]() { StepRes(+1); })
 			]
@@ -3567,11 +3851,13 @@ TSharedRef<SWidget> UAmityStartMenu::BuildGraphicsTab()
 					[this]()
 					{
 						WorkingConfig.GIMode = static_cast<EAmityGIMode>((static_cast<int32>(WorkingConfig.GIMode) + 2) % 3);
+						if (WorkingConfig.GIMode!=EAmityGIMode::Lumen) WorkingConfig.bHardwareRayTracing=false;
 						ApplyWorkingConfig(false, FString::Printf(TEXT("GI Mode set to %s."), *AmityMenuStyle::GIModeLabel(WorkingConfig.GIMode)));
 					},
 					[this]()
 					{
 						WorkingConfig.GIMode = static_cast<EAmityGIMode>((static_cast<int32>(WorkingConfig.GIMode) + 1) % 3);
+						if (WorkingConfig.GIMode!=EAmityGIMode::Lumen) WorkingConfig.bHardwareRayTracing=false;
 						ApplyWorkingConfig(false, FString::Printf(TEXT("GI Mode set to %s."), *AmityMenuStyle::GIModeLabel(WorkingConfig.GIMode)));
 					})
 			]
@@ -3605,11 +3891,13 @@ TSharedRef<SWidget> UAmityStartMenu::BuildGraphicsTab()
 					[this]()
 					{
 						WorkingConfig.AAMode = static_cast<EAmityAAMode>((static_cast<int32>(WorkingConfig.AAMode) + 3) % 4);
+						WorkingConfig.UpscaleMode=EAmityUpscaleMode::Custom;
 						ApplyWorkingConfig(false, FString::Printf(TEXT("Anti-Aliasing set to %s."), *AmityMenuStyle::AAModeLabel(WorkingConfig.AAMode)));
 					},
 					[this]()
 					{
 						WorkingConfig.AAMode = static_cast<EAmityAAMode>((static_cast<int32>(WorkingConfig.AAMode) + 1) % 4);
+						WorkingConfig.UpscaleMode=EAmityUpscaleMode::Custom;
 						ApplyWorkingConfig(false, FString::Printf(TEXT("Anti-Aliasing set to %s."), *AmityMenuStyle::AAModeLabel(WorkingConfig.AAMode)));
 					})
 			]
@@ -3627,9 +3915,19 @@ TSharedRef<SWidget> UAmityStartMenu::BuildGraphicsTab()
 			+ SScrollBox::Slot().Padding(0.0f, 2.0f)
 			[
 				BuildSettingRow(
-					TEXT("Textures & VRAM Pool"),
-					AmityMenuStyle::TexturePoolLabel(WorkingConfig.TextureQuality),
-					TEXT("Fixes default 1000MB pool thrashing on 8GB VRAM GPUs (raises pool to 1.5 - 4.5 GB)."),
+					TEXT("Vegetation Density"),
+					UAmityGraphicsSettingsSubsystem::VegetationDensityLabel(UAmityGraphicsSettingsSubsystem::EffectiveVegetationDensity(WorkingConfig)),
+					TEXT("Grass and ground cover density and draw distance (Low 25% / Medium 50% / High 75% / Ultra 100%). Trees are not affected."),
+					[this]() { WorkingConfig.VegetationDensity = FMath::Clamp(UAmityGraphicsSettingsSubsystem::EffectiveVegetationDensity(WorkingConfig) - 1, 0, 3); ApplyWorkingConfig(false, TEXT("Updated Vegetation Density.")); },
+					[this]() { WorkingConfig.VegetationDensity = FMath::Clamp(UAmityGraphicsSettingsSubsystem::EffectiveVegetationDensity(WorkingConfig) + 1, 0, 3); ApplyWorkingConfig(false, TEXT("Updated Vegetation Density.")); })
+			]
+
+			+ SScrollBox::Slot().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("Texture Detail"),
+					AmityMenuStyle::QualityLevelLabel(WorkingConfig.TextureQuality),
+					TEXT("Texture detail only. The separate VRAM Budget control sets the streaming pool, with hardware headroom."),
 					[this]() { WorkingConfig.TextureQuality = FMath::Clamp(WorkingConfig.TextureQuality - 1, 0, 3); ApplyWorkingConfig(false, TEXT("Updated Texture & VRAM Pool.")); },
 					[this]() { WorkingConfig.TextureQuality = FMath::Clamp(WorkingConfig.TextureQuality + 1, 0, 3); ApplyWorkingConfig(false, TEXT("Updated Texture & VRAM Pool.")); })
 			]
@@ -3673,6 +3971,208 @@ TSharedRef<SWidget> UAmityStartMenu::BuildGraphicsTab()
 					[StepFps]() { StepFps(-1); },
 					[StepFps]() { StepFps(+1); })
 			]
+
+			+ SScrollBox::Slot().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("Population Density"), UTricityWorldPopulationSettings::DensityLabel(PopulationConfig.Density),
+					TEXT("Controls nearby full NPC/car Actors; Indian Scale keeps the larger population statistical and lightweight."),
+					[StepPopulationDensity]() { StepPopulationDensity(-1); }, [StepPopulationDensity]() { StepPopulationDensity(+1); })
+			]
+
+			+ SScrollBox::Slot().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("City NPCs"), PopulationConfig.bNpcEnabled ? TEXT("On") : TEXT("Off"), TEXT("Spawns NavMesh-driven pedestrians around the player."),
+					[GetPopulationSettings, ApplyPopulationChange]() { if (auto* P=GetPopulationSettings()) { P->SetNpcEnabled(!P->GetConfig().bNpcEnabled,true); ApplyPopulationChange(TEXT("Updated City NPC setting.")); } },
+					[GetPopulationSettings, ApplyPopulationChange]() { if (auto* P=GetPopulationSettings()) { P->SetNpcEnabled(!P->GetConfig().bNpcEnabled,true); ApplyPopulationChange(TEXT("Updated City NPC setting.")); } })
+			]
+
+			+ SScrollBox::Slot().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("NPC Generated Voices"), PopulationConfig.bNpcVoiceEnabled ? TEXT("On") : TEXT("Off"), TEXT("Plays the imported university and market dialogue from nearby NPCs."),
+					[GetPopulationSettings, ApplyPopulationChange]() { if (auto* P=GetPopulationSettings()) { P->SetNpcVoiceEnabled(!P->GetConfig().bNpcVoiceEnabled,true); ApplyPopulationChange(TEXT("Updated NPC Voice setting.")); } },
+					[GetPopulationSettings, ApplyPopulationChange]() { if (auto* P=GetPopulationSettings()) { P->SetNpcVoiceEnabled(!P->GetConfig().bNpcVoiceEnabled,true); ApplyPopulationChange(TEXT("Updated NPC Voice setting.")); } })
+			]
+
+            + SScrollBox::Slot().Padding(0.0f, 14.0f, 0.0f, 3.0f)
+            [
+                SNew(STextBlock)
+                .Text(FText::FromString(TEXT("TRAFFIC")))
+                .Font(FCoreStyle::GetDefaultFontStyle("Bold", 12))
+                .ColorAndOpacity(FLinearColor(0.35f, 0.78f, 1.0f, 1.0f))
+            ]
+            + SScrollBox::Slot().Padding(0.0f, 2.0f)
+            [
+                BuildSettingRow(TEXT("Ambient Cars"), PopulationConfig.bTrafficEnabled ? TEXT("On") : TEXT("Off"),
+                    TEXT("Controls the existing ambient cars. Changes are saved and applied immediately."),
+                    ToggleAmbientTraffic, ToggleAmbientTraffic)
+            ]
+            + SScrollBox::Slot().Padding(0.0f, 2.0f)
+            [
+                BuildSettingRow(TEXT("Ambient Car Limit"),
+                    PopulationSettings ? FString::Printf(TEXT("%d cars"), PopulationSettings->GetTrafficActorBudget()) : TEXT("Unavailable"),
+                    TEXT("Maximum ambient cars, from 0 to 40. Independent of pedestrian density."),
+                    [StepAmbientCarLimit]() { StepAmbientCarLimit(-1); },
+                    [StepAmbientCarLimit]() { StepAmbientCarLimit(1); })
+            ]
+            + SScrollBox::Slot().Padding(0.0f, 2.0f)
+            [
+                BuildSettingRow(TEXT("Vehicle Paint"),
+                    PopulationConfig.bUseAutomotivePaint ? TEXT("Automotive Pack") : TEXT("City Sample Original"),
+                    TEXT("Body paint only. Original City Sample glass, tyres, trim and interiors stay assigned."),
+                    ToggleTrafficPaint, ToggleTrafficPaint)
+            ]
+            + SScrollBox::Slot().Padding(0.0f, 2.0f)
+            [
+                BuildSettingRow(TEXT("Ambient Car Speed"),
+                    FString::Printf(TEXT("%.0f%%"), PopulationConfig.TrafficSpeedMultiplier * 100.0f),
+                    TEXT("Adjusts the existing path-driven cars from 50% to 120%."),
+                    [StepAmbientSpeed]() { StepAmbientSpeed(-1); },
+                    [StepAmbientSpeed]() { StepAmbientSpeed(1); })
+            ]
+            + SScrollBox::Slot().Padding(12.0f, 8.0f)
+            [
+                SNew(STextBlock)
+                .Text(FText::FromString(GetFirstTrafficSpawner()
+                    ? TEXT("Traffic spawner present. Road settings apply to its configured lanes and vehicle profiles.")
+                    : TEXT("Ambient cars follow nearby GPS road segments. Full lane traffic and signal rules still require vehicle profiles and a traffic spawner.")))
+                .AutoWrapText(true)
+                .Font(FCoreStyle::GetDefaultFontStyle("Regular", 11))
+                .ColorAndOpacity(FLinearColor(0.75f, 0.8f, 0.85f, 1.0f))
+            ]
+            + SScrollBox::Slot().Padding(12.0f, 2.0f, 12.0f, 8.0f)
+            [
+                SNew(STextBlock)
+                .Text_Lambda([this]()
+                {
+                    UWorld* W = GetWorld();
+                    const auto* Director = W ? W->GetSubsystem<UTricityPopulationDirectorSubsystem>() : nullptr;
+                    const int32 Count = Director ? Director->GetAmbientCarCount() : 0;
+                    return FText::FromString(Count > 0
+                        ? FString::Printf(TEXT("Active ambient cars: %d"), Count)
+                        : TEXT("Active ambient cars: 0. Enable Ambient Cars and resume near a loaded road to populate traffic."));
+                })
+                .AutoWrapText(true)
+                .Font(FCoreStyle::GetDefaultFontStyle("Regular", 11))
+            ]
+            + SScrollBox::Slot()
+            [
+                SNew(SVerticalBox)
+                .Visibility(GetFirstTrafficSpawner() ? EVisibility::Visible : EVisibility::Collapsed)
+
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 14.0f, 0.0f, 3.0f)
+			[
+				SNew(SBorder)
+				.BorderImage(FCoreStyle::Get().GetBrush("NoBorder"))
+				.Padding(FMargin(0.0f, 6.0f))
+				[
+					SNew(STextBlock)
+					.Text(FText::FromString(TEXT("ROAD TRAFFIC  ·  LIVE SESSION")))
+					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 12))
+					.ColorAndOpacity(FLinearColor(0.35f, 0.78f, 1.0f, 1.0f))
+				]
+			]
+
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("Road Traffic Simulation"),
+					GetTrafficSubsystem() && GetTrafficSubsystem()->IsTrafficEnabled() ? TEXT("On") : TEXT("Off"),
+					TEXT("Pauses or resumes the C++ lane-following traffic and its spawners for this session."),
+					[this, GetTrafficSubsystem, ApplyTrafficRule]()
+					{
+						if (UTricityTrafficSimulationSubsystem* Sim = GetTrafficSubsystem())
+						{
+							const bool bEnable = !Sim->IsTrafficEnabled();
+						Sim->SetTrafficEnabled(bEnable);
+						ApplyTrafficRule([bEnable](ATricityTrafficSpawner* S) { S->ConfigureRuntimeSpawning(bEnable, S->SpawnIntervalSeconds, S->LocalVehicleLimit); });
+						StatusBannerMessage = bEnable ? TEXT("Road traffic resumed.") : TEXT("Road traffic paused.");
+						RequestRebuildMenu();
+						}
+					},
+					[this, GetTrafficSubsystem, ApplyTrafficRule]()
+					{
+						if (UTricityTrafficSimulationSubsystem* Sim = GetTrafficSubsystem())
+						{
+							const bool bEnable = !Sim->IsTrafficEnabled();
+						Sim->SetTrafficEnabled(bEnable);
+						ApplyTrafficRule([bEnable](ATricityTrafficSpawner* S) { S->ConfigureRuntimeSpawning(bEnable, S->SpawnIntervalSeconds, S->LocalVehicleLimit); });
+						StatusBannerMessage = bEnable ? TEXT("Road traffic resumed.") : TEXT("Road traffic paused.");
+						RequestRebuildMenu();
+						}
+					})
+			]
+
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("Maximum Active Cars"),
+					GetTrafficSubsystem() ? FString::Printf(TEXT("%d cars"), GetTrafficSubsystem()->GetDensitySettings().MaximumActiveVehicles) : TEXT("Unavailable"),
+					TEXT("Global runtime cap. Use the arrows to adjust in steps of 10; every spawner obeys this cap."),
+					[this, GetTrafficSubsystem, ApplyTrafficRule]()
+					{
+						if (UTricityTrafficSimulationSubsystem* Sim = GetTrafficSubsystem())
+						{
+							FTricityTrafficDensitySettings D = Sim->GetDensitySettings(); D.MaximumActiveVehicles = FMath::Clamp(D.MaximumActiveVehicles - 10, 0, 120); Sim->ConfigureDensitySettings(D);
+							ApplyTrafficRule([&D](ATricityTrafficSpawner* S) { S->ConfigureRuntimeSpawning(S->IsRuntimeSpawningEnabled(), S->SpawnIntervalSeconds, D.MaximumActiveVehicles); });
+							StatusBannerMessage = FString::Printf(TEXT("Traffic cap: %d cars."), D.MaximumActiveVehicles); RequestRebuildMenu();
+						}
+					},
+					[this, GetTrafficSubsystem, ApplyTrafficRule]()
+					{
+						if (UTricityTrafficSimulationSubsystem* Sim = GetTrafficSubsystem())
+						{
+							FTricityTrafficDensitySettings D = Sim->GetDensitySettings(); D.MaximumActiveVehicles = FMath::Clamp(D.MaximumActiveVehicles + 10, 0, 120); Sim->ConfigureDensitySettings(D);
+							ApplyTrafficRule([&D](ATricityTrafficSpawner* S) { S->ConfigureRuntimeSpawning(S->IsRuntimeSpawningEnabled(), S->SpawnIntervalSeconds, D.MaximumActiveVehicles); });
+							StatusBannerMessage = FString::Printf(TEXT("Traffic cap: %d cars."), D.MaximumActiveVehicles); RequestRebuildMenu();
+						}
+					})
+			]
+
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("Spawn Interval"),
+					GetFirstTrafficSpawner() ? FString::Printf(TEXT("%.1f sec"), GetFirstTrafficSpawner()->SpawnIntervalSeconds) : TEXT("No spawner in this level"),
+					TEXT("Time between vehicle spawn attempts on configured lanes."),
+					[this, GetFirstTrafficSpawner, ApplyTrafficRule]( ) { if (ATricityTrafficSpawner* First = GetFirstTrafficSpawner()) { const float V = FMath::Clamp(First->SpawnIntervalSeconds + 0.5f, 0.5f, 10.0f); ApplyTrafficRule([V](ATricityTrafficSpawner* S) { S->ConfigureRuntimeSpawning(S->IsRuntimeSpawningEnabled(), V, S->LocalVehicleLimit); }); StatusBannerMessage = FString::Printf(TEXT("Traffic spawn interval: %.1f seconds."), V); RequestRebuildMenu(); } },
+					[this, GetFirstTrafficSpawner, ApplyTrafficRule]( ) { if (ATricityTrafficSpawner* First = GetFirstTrafficSpawner()) { const float V = FMath::Clamp(First->SpawnIntervalSeconds - 0.5f, 0.5f, 10.0f); ApplyTrafficRule([V](ATricityTrafficSpawner* S) { S->ConfigureRuntimeSpawning(S->IsRuntimeSpawningEnabled(), V, S->LocalVehicleLimit); }); StatusBannerMessage = FString::Printf(TEXT("Traffic spawn interval: %.1f seconds."), V); RequestRebuildMenu(); } })
+			]
+
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("Follow Traffic Ahead"),
+					GetFirstTrafficSpawner() && GetFirstTrafficSpawner()->bFollowLeader ? TEXT("On") : TEXT("Off"),
+					TEXT("Applies safe following behavior to active cars and future spawns."),
+					[this, GetFirstTrafficSpawner, ApplyTrafficRule]() { if (ATricityTrafficSpawner* F = GetFirstTrafficSpawner()) { const bool B = !F->bFollowLeader; ApplyTrafficRule([B](ATricityTrafficSpawner* S) { S->ConfigureRuntimeBehavior(B, S->bRespectSignals, S->RuntimeSpeedLimitMultiplier, S->RuntimeHeadwayMultiplier); }); StatusBannerMessage = B ? TEXT("Traffic following enabled.") : TEXT("Traffic following disabled."); RequestRebuildMenu(); } },
+					[this, GetFirstTrafficSpawner, ApplyTrafficRule]() { if (ATricityTrafficSpawner* F = GetFirstTrafficSpawner()) { const bool B = !F->bFollowLeader; ApplyTrafficRule([B](ATricityTrafficSpawner* S) { S->ConfigureRuntimeBehavior(B, S->bRespectSignals, S->RuntimeSpeedLimitMultiplier, S->RuntimeHeadwayMultiplier); }); StatusBannerMessage = B ? TEXT("Traffic following enabled.") : TEXT("Traffic following disabled."); RequestRebuildMenu(); } })
+			]
+
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("Obey Traffic Signals"),
+					GetFirstTrafficSpawner() && GetFirstTrafficSpawner()->bRespectSignals ? TEXT("On") : TEXT("Off"),
+					TEXT("Cars stop for configured signal controllers. Requires valid signal links on the lane graph."),
+					[this, GetFirstTrafficSpawner, ApplyTrafficRule]() { if (ATricityTrafficSpawner* F = GetFirstTrafficSpawner()) { const bool B = !F->bRespectSignals; ApplyTrafficRule([B](ATricityTrafficSpawner* S) { S->ConfigureRuntimeBehavior(S->bFollowLeader, B, S->RuntimeSpeedLimitMultiplier, S->RuntimeHeadwayMultiplier); }); StatusBannerMessage = B ? TEXT("Signal compliance enabled.") : TEXT("Signal compliance disabled."); RequestRebuildMenu(); } },
+					[this, GetFirstTrafficSpawner, ApplyTrafficRule]() { if (ATricityTrafficSpawner* F = GetFirstTrafficSpawner()) { const bool B = !F->bRespectSignals; ApplyTrafficRule([B](ATricityTrafficSpawner* S) { S->ConfigureRuntimeBehavior(S->bFollowLeader, B, S->RuntimeSpeedLimitMultiplier, S->RuntimeHeadwayMultiplier); }); StatusBannerMessage = B ? TEXT("Signal compliance enabled.") : TEXT("Signal compliance disabled."); RequestRebuildMenu(); } })
+			]
+
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 2.0f)
+			[
+				BuildSettingRow(
+					TEXT("Traffic Speed Limit"),
+					GetFirstTrafficSpawner() ? FString::Printf(TEXT("%.0f%%"), GetFirstTrafficSpawner()->RuntimeSpeedLimitMultiplier * 100.0f) : TEXT("No spawner in this level"),
+					TEXT("Speed multiplier applied to lane speed limits (50–120%)."),
+					[this, GetFirstTrafficSpawner, ApplyTrafficRule]( ) { if (ATricityTrafficSpawner* F = GetFirstTrafficSpawner()) { const float V = FMath::Clamp(F->RuntimeSpeedLimitMultiplier - 0.1f, 0.5f, 1.2f); ApplyTrafficRule([V](ATricityTrafficSpawner* S) { S->ConfigureRuntimeBehavior(S->bFollowLeader, S->bRespectSignals, V, S->RuntimeHeadwayMultiplier); }); StatusBannerMessage = FString::Printf(TEXT("Traffic speed limit: %.0f%%."), V * 100.0f); RequestRebuildMenu(); } },
+					[this, GetFirstTrafficSpawner, ApplyTrafficRule]( ) { if (ATricityTrafficSpawner* F = GetFirstTrafficSpawner()) { const float V = FMath::Clamp(F->RuntimeSpeedLimitMultiplier + 0.1f, 0.5f, 1.2f); ApplyTrafficRule([V](ATricityTrafficSpawner* S) { S->ConfigureRuntimeBehavior(S->bFollowLeader, S->bRespectSignals, V, S->RuntimeHeadwayMultiplier); }); StatusBannerMessage = FString::Printf(TEXT("Traffic speed limit: %.0f%%."), V * 100.0f); RequestRebuildMenu(); } })
+			]
+
+            ]
+
 		]
 
 		+ SVerticalBox::Slot()

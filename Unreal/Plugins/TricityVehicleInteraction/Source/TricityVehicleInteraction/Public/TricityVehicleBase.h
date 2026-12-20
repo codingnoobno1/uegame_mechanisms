@@ -11,6 +11,7 @@
 class UAudioComponent;
 class UCameraComponent;
 class UMaterialInstanceDynamic;
+class USoundBase;
 class USpotLightComponent;
 class USpringArmComponent;
 class UTricityVehicleInteractionComponent;
@@ -100,6 +101,21 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tricity|Vehicle|Audio")
 	TObjectPtr<UAudioComponent> EngineAudioComp;
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tricity|Vehicle|Audio")
+	TObjectPtr<USoundBase> DoorOpenSound;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tricity|Vehicle|Audio")
+	TObjectPtr<USoundBase> DoorCloseSound;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tricity|Vehicle|Audio")
+	TObjectPtr<USoundBase> EngineIdleLoopSound;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tricity|Vehicle|Audio")
+	TObjectPtr<USoundBase> EngineStarterSound;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tricity|Vehicle|Audio")
+	TObjectPtr<USoundBase> EngineShutoffSound;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tricity|Vehicle|Identity")
 	FName PreferredVehicleTagId = TEXT("VEH_HERO_RHD_SEDAN");
 
@@ -145,6 +161,8 @@ protected:
 	void ApplyLightingVisuals();
 	void UpdateEngineAudioAndTraction(float DeltaSeconds);
 	void HandleVehicleDestruction();
+	UFUNCTION() void HandleDoorAudioStateChanged(FName DoorId, ETricityDoorState NewState);
+	UFUNCTION() void HandleIgnitionAudioChanged(bool bEngineRunning);
 
 	void InputThrottle(float Value);
 	void InputBrakeReverse(float Value);

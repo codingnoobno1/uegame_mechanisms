@@ -129,6 +129,41 @@ struct TRICITYMAP_API FTricityMapPoiInfo
 	UPROPERTY(BlueprintReadOnly) bool bPlayable = false;
 };
 
+/** Runtime graph overlay contributed by an independent highway corridor package (TricityHighways). */
+struct TRICITYMAP_API FTricityNavOverlayNode
+{
+	int32 LocalId = 0;
+	FVector2D PositionEnuM = FVector2D::ZeroVector;
+	bool bSpliceToExisting = false;
+};
+
+struct TRICITYMAP_API FTricityNavOverlayEdge
+{
+	int32 FromLocalId = 0;
+	int32 ToLocalId = 0;
+	float LengthM = 0.0f;
+	float SpeedKph = 60.0f;
+	int32 Lanes = 2;
+	bool bOneWay = true;
+	bool bRoundabout = false;
+	FString RoadName;
+	FString RoadClass;
+};
+
+struct TRICITYMAP_API FTricityCorridorGraphOverlay
+{
+	FName OverlayId = NAME_None;
+	FString DisplayName;
+	bool bExtendPlayableBounds = false;
+	FVector2D PlayableBoundsMinEnuM = FVector2D::ZeroVector;
+	FVector2D PlayableBoundsMaxEnuM = FVector2D::ZeroVector;
+	TArray<FTricityNavOverlayNode> Nodes;
+	TArray<FTricityNavOverlayEdge> Edges;
+	TArray<FTricityDestinationInfo> Destinations;
+};
+
+DECLARE_MULTICAST_DELEGATE(FTricityNavGraphChangedDelegate);
+
 /** Single shared geographical data, lane-aware data-only road graph & GPS subsystem consumed by Minimap, Driving HUD & Full-Screen Map. */
 UCLASS()
 class TRICITYMAP_API UTricityMapDataSubsystem : public UGameInstanceSubsystem
@@ -215,6 +250,17 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Tricity|Map")
 	int32 GetEdgeCount() const { return TotalPlayableEdges; }
+	/** Directed, vehicle-allowed road segments near a world position; does not alter GPS guidance. */
+	TArray<FTricityNavRouteSegment> GetNearbyVehicleRoads(const FVector& FocusCm, float RadiusM) const;
+
+	/** Register or replace a runtime highway corridor overlay (nodes, edges, destinations, playable bounds). */
+	int32 RegisterCorridorOverlay(const FTricityCorridorGraphOverlay& Overlay);
+
+	/** Remove a previously registered runtime highway corridor overlay and rebuild the active graph cleanly. */
+	bool UnregisterCorridorOverlay(FName OverlayId);
+
+	/** Fired whenever base graph or highway overlays change so Mass Traffic and UI can refresh. */
+	FTricityNavGraphChangedDelegate OnNavGraphChanged;
 
 	/** Convert Unreal World cm (X=East, Y=South, Z=Up) <-> Tricity ENU metres (X=East, Y=North). */
 	UFUNCTION(BlueprintPure, Category = "Tricity|Map")
@@ -241,17 +287,25 @@ private:
 
 	static FString ComputeCell252Id(double EnuX, double EnuY);
 	static ETricityGpsTurnDirection ClassifyTurnAngleDeg(float SignedDeltaDeg, bool bNextRoundabout);
+	void SnapshotBaseGraph();
+	void RebuildMergedGraph();
 
 	TArray<FTricityMapRegionInfo> Regions;
+	TArray<FTricityMapRegionInfo> BaseRegions;
 	TArray<FTricityMapTileInfo> Tiles;
 	TArray<FTricityMapPoiInfo> Pois;
 	TArray<FTricityDestinationInfo> Destinations;
+	TArray<FTricityDestinationInfo> BaseDestinations;
 	TArray<FGraphNode> Nodes;
+	TArray<FGraphNode> BaseNodes;
 	TMap<int32, int32> NodeIndexById;
 	TMap<int32, TArray<FGraphEdge>> Adj;
+	TMap<int32, TArray<FGraphEdge>> BaseAdj;
+	TMap<FName, FTricityCorridorGraphOverlay> CorridorOverlays;
 	int32 TotalPlayableEdges = 0;
 	bool bDataLoaded = false;
 	bool bCorridorGraphLoaded = false;
+	bool bDefaultLoadAttempted = false;
 	FString LoadedRootDir;
 
 	bool bHasWaypoint = false;

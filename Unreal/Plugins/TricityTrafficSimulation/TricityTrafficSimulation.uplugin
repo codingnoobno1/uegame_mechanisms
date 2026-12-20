@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Tricity Traffic Simulation",
+  "Description": "Scalable left-hand traffic agents, lane occupancy, signals, yielding, pooling and density management.",
+  "Category": "Tricity|Traffic",
+  "CanContainContent": true,
+  "Modules": [
+    { "Name": "TricityTrafficSimulation", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "GMADAWorldCore", "Enabled": true },
+    { "Name": "TricityMobility", "Enabled": true },
+    { "Name": "TricitySignals", "Enabled": true },
+    { "Name": "TricityVehicleModding", "Enabled": true },
+    { "Name": "ChaosVehiclesPlugin", "Enabled": true }
+  ]
+}

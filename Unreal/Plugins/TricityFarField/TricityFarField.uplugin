@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "Tricity Far Field",
+	"Description": "Automatic far preview of buildings beyond the World Partition loading range: baked lowest-LOD copies or boxes of each building, shown until the building's own cells are active. No per-building settings. Design: design/GMADA_RegionalRuntime/47_FAR_FIELD_AND_AUTO_REPRESENTATION.md",
+	"Category": "Tricity|World",
+	"CanContainContent": false,
+	"EnabledByDefault": false,
+	"Modules": [
+		{
+			"Name": "TricityFarField",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "TricityFarFieldEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	]
+}

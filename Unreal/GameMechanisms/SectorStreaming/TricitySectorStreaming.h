@@ -39,6 +39,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector") TArray<TObjectPtr<AActor>> MidActors;
 	/** Stage A far shells / skyline (always loaded, visibility switched). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector") TArray<TObjectPtr<AActor>> FarActors;
+	/** Optional World Partition grids this sector's readiness query must cover. Empty means all matching grids. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector") TArray<FName> ReadinessTargetGrids;
 
 	/** Distances are to the footprint edge (0 inside), metres; all configurable starting values. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector") float PreloadRadiusM = 650.f;
@@ -54,8 +56,27 @@ public:
 	/** A state must be held this long before it may be lowered again. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector") float MinDwellS = 3.f;
 
+	/**
+	 * GMADA floor admission. Near detail stays hidden until a downward trace hits a real road or deck.
+	 * An HLOD proxy and a landscape hit under a bridge do not admit the sector.
+	 * Leave this off for the EXP-01 prototype. TricitySector.FloorAdmission 1 forces it on for every anchor.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector|Admission") bool bRequireFloorAdmission = false;
+	/** Stable registry id. Empty uses SectorId. Cell indices and actor labels are rejected. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector|Admission") FName AdmissionFeatureId = NAME_None;
+	/** Optional actor tag the floor must carry, such as a registered GMADA road id. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector|Admission") FName RequiredFloorTag = NAME_None;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector|Admission") float FloorProbeDropCm = 350.f;
+	/** Front and rear samples used when the pawn is not a wheeled vehicle. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector|Admission") float FloorProbeHalfLengthM = 1.5f;
+	/** 0 disables the grade test. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector|Admission") float FloorMaxSlopeDegrees = 25.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector|Admission") float AdmissionTimeoutS = 8.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Sector|Admission") int32 AdmissionMaxAttempts = 3;
+
 	/** Distance (m) from a world point to the footprint edge (0 inside). */
 	float DistanceToFootprintM(const FVector& P) const;
+	FName GetAdmissionFeatureId() const { return AdmissionFeatureId.IsNone() ? SectorId : AdmissionFeatureId; }
 };
 
 UCLASS()
@@ -69,6 +90,14 @@ public:
 	virtual TStatId GetStatId() const override;
 	virtual bool IsTickableInEditor() const override { return false; }
 	virtual void Deinitialize() override;
+
+	/** Discovered anchor for a sector id, or null. */
+	const ATricitySectorAnchor* FindAnchor(FName SectorId) const;
+	/** Keeps the near layer at MinState or above (0 releases, 1 loaded, 2 activated) in hybrid mode. */
+	void SetExternalDemand(FName SectorId, uint8 MinState);
+	void ClearExternalDemand();
+	/** The requested near state once streaming confirmed it (state 2 also needs floor admission when required); 0 otherwise. */
+	uint8 GetConfirmedState(FName SectorId) const;
 
 private:
 	struct FSectorRuntime
@@ -89,14 +118,19 @@ private:
 		int32 Transitions = 0;
 		int32 InsideNotReadyFrames = 0;
 		int32 InsideFrames = 0;
+		bool bFloorHeldThisVisit = false;
+		bool bFloorAdmitted = false;
 	};
 
 	void Discover();
 	void Apply(FSectorRuntime& S, uint8 NewState, float DistM, float SpeedMps, float TtrS);
-	bool IsReady(const FSectorRuntime& S, uint8 State) const;
+	bool IsReady(const FSectorRuntime& S, uint8 State, const FVector& ProbeLocation, const APawn* Pawn) const;
+	bool EnsureSectorRegistered(FName FeatureId) const;
+	void UpdateFloorAdmission(FSectorRuntime& S, const ATricitySectorAnchor* Anchor, const APawn* Pawn, const FVector& ProbeLocation, uint8 Want, float DistM);
 	void SetStageVisible(const TArray<TObjectPtr<AActor>>& Actors, bool bVisible);
 
 	TArray<FSectorRuntime> Sectors;
+	TMap<FName, uint8> ExternalDemand;
 	double NextDiscover = 0.0;
 	double Now = 0.0;
 	int32 LastMode = -1;

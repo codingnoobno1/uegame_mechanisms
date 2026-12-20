@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "GMADA Editor",
+	"Description": "Editor validation for GMADA imports. Refuses a manifest until a sector registry snapshot exists. Does not write geography.",
+	"Category": "GMADA|Editor",
+	"CanContainContent": false,
+	"EnabledByDefault": true,
+	"Modules": [
+		{
+			"Name": "GMADAEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "GMADAWorldCore",
+			"Enabled": true
+		},
+		{
+			"Name": "GMADACityPopulation",
+			"Enabled": true
+		}
+	]
+}

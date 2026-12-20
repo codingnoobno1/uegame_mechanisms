@@ -1,125 +1,261 @@
 {
-    "FileVersion": 3,
-    "EngineAssociation": "5.3",
-    "Category": "",
-    "Description": "",
-    "Modules": [
-        {
-            "Name": "amityhorror",
-            "Type": "Runtime",
-            "LoadingPhase": "Default",
-            "AdditionalDependencies": [
-                "Engine"
-            ]
-        }
-    ],
-    "Plugins": [
-        {
-            "Name": "ModelingToolsEditorMode",
-            "Enabled": true,
-            "TargetAllowList": [
-                "Editor"
-            ]
-        },
-        {
-            "Name": "ActorPalette",
-            "Enabled": true
-        },
-        {
-            "Name": "PythonAutomationTest",
-            "Enabled": true
-        },
-        {
-            "Name": "GeometryScripting",
-            "Enabled": true
-        },
-        {
-            "Name": "PythonFoundationPackages",
-            "Enabled": true
-        },
-        {
-            "Name": "ChaosVehiclesPlugin",
-            "Enabled": true
-        },
-        {
-            "Name": "MotionWarping",
-            "Enabled": true
-        },
-        {
-            "Name": "AnimationWarping",
-            "Enabled": true
-        },
-        {
-            "Name": "ControlRig",
-            "Enabled": true
-        },
-        {
-            "Name": "IKRig",
-            "Enabled": true
-        },
-        {
-            "Name": "FullBodyIK",
-            "Enabled": true
-        },
-        {
-            "Name": "OnlineSubsystem",
-            "Enabled": true
-        },
-        {
-            "Name": "OnlineSubsystemUtils",
-            "Enabled": true
-        },
-        {
-            "Name": "OnlineSubsystemNull",
-            "Enabled": true
-        },
-        {
-            "Name": "ReplicationGraph",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityCore",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityRendering",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityUI",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityMap",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityAudio",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityPhone",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityInventory",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityWeapons",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityNetwork",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityVehicleInteraction",
-            "Enabled": true
-        },
-        {
-            "Name": "TricityAnimation",
-            "Enabled": true
-        }
-    ]
+	"FileVersion": 3,
+	"EngineAssociation": "5.3",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "amityhorror",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ModelingToolsEditorMode",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "ActorPalette",
+			"Enabled": true
+		},
+		{
+			"Name": "PythonAutomationTest",
+			"Enabled": true
+		},
+		{
+			"Name": "GeometryScripting",
+			"Enabled": true
+		},
+		{
+			"Name": "PCG",
+			"Enabled": true
+		},
+		{
+			"Name": "PythonFoundationPackages",
+			"Enabled": true
+		},
+		{
+			"Name": "ChaosVehiclesPlugin",
+			"Enabled": true
+		},
+		{
+			"Name": "MotionWarping",
+			"Enabled": true
+		},
+		{
+			"Name": "AnimationWarping",
+			"Enabled": true
+		},
+		{
+			"Name": "ControlRig",
+			"Enabled": true
+		},
+		{
+			"Name": "IKRig",
+			"Enabled": true
+		},
+		{
+			"Name": "FullBodyIK",
+			"Enabled": true
+		},
+		{
+			"Name": "OnlineSubsystem",
+			"Enabled": true
+		},
+		{
+			"Name": "OnlineSubsystemUtils",
+			"Enabled": true
+		},
+		{
+			"Name": "OnlineSubsystemNull",
+			"Enabled": true
+		},
+		{
+			"Name": "ReplicationGraph",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityCore",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityRendering",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityUI",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityMap",
+			"Enabled": true
+		},
+		{
+			"Name": "TricitySaveLoad",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityStory",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityAudio",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityPhone",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityInventory",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityWeapons",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityNetwork",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityAccountCommerce",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityVehicleInteraction",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityAnimation",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityVehicleModding",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityMobility",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityTaxi",
+			"Enabled": true
+		},
+		{
+			"Name": "TricitySignals",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityTrafficSimulation",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityCityLife",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityWorldPopulation",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityWorldRuntime",
+			"Enabled": true
+		},
+		{
+			"Name": "GMADAWorldCore",
+			"Enabled": true
+		},
+		{
+			"Name": "GMADACityPopulation",
+			"Enabled": true
+		},
+		{
+			"Name": "GMADAEditor",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityTrafficBehavior",
+			"Enabled": true
+		},
+		{
+			"Name": "StructUtils",
+			"Enabled": true
+		},
+		{
+			"Name": "MassEntity",
+			"Enabled": true
+		},
+		{
+			"Name": "ZoneGraph",
+			"Enabled": true
+		},
+		{
+			"Name": "ZoneGraphAnnotations",
+			"Enabled": true
+		},
+		{
+			"Name": "SmartObjects",
+			"Enabled": true
+		},
+		{
+			"Name": "StateTree",
+			"Enabled": true
+		},
+		{
+			"Name": "MassGameplay",
+			"Enabled": true
+		},
+		{
+			"Name": "MassAI",
+			"Enabled": true
+		},
+		{
+			"Name": "MassCrowd",
+			"Enabled": true
+		},
+		{
+			"Name": "AnimToTexture",
+			"Enabled": true
+		},
+		{
+			"Name": "ContextualAnimation",
+			"Enabled": true
+		},
+		{
+			"Name": "RuleProcessor",
+			"Enabled": true
+		},
+		{
+			"Name": "Traffic",
+			"Enabled": true
+		},
+		{
+			"Name": "CitySampleMassCrowd",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityMassRoads",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityHighways",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityFarField",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityInteriorV3",
+			"Enabled": true
+		}
+	]
 }

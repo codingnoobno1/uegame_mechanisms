@@ -1,0 +1,64 @@
+{
+  "schema": "tricity-population-v1",
+  "datasetId": "tricity-fictional-balanced-v1",
+  "sourceCitation": "Fictional design defaults only; replace regional and faith weights with reviewed Census/official planning data before production.",
+  "reviewDate": "2026-11-29",
+  "regionalBackgrounds": [
+    { "name": "ChandigarhTricity", "weight": 24.0 },
+    { "name": "PunjabMalwa", "weight": 17.0 },
+    { "name": "PunjabDoaba", "weight": 9.0 },
+    { "name": "PunjabMajha", "weight": 7.0 },
+    { "name": "Haryana", "weight": 13.0 },
+    { "name": "Himachal", "weight": 6.0 },
+    { "name": "Jammu", "weight": 3.0 },
+    { "name": "KashmirValley", "weight": 2.0 },
+    { "name": "Kerala", "weight": 3.0 },
+    { "name": "Bihar", "weight": 6.0 },
+    { "name": "UttarPradesh", "weight": 5.0 },
+    { "name": "DelhiNCR", "weight": 3.0 },
+    { "name": "International", "weight": 2.0 }
+  ],
+  "faithPresentations": [
+    { "name": "Unspecified", "weight": 35.0 },
+    { "name": "Sikh", "weight": 28.0 },
+    { "name": "Hindu", "weight": 29.0 },
+    { "name": "Muslim", "weight": 4.0 },
+    { "name": "Christian", "weight": 2.0 },
+    { "name": "Jain", "weight": 1.0 },
+    { "name": "Other", "weight": 1.0 }
+  ],
+  "languagesByRegion": {
+    "ChandigarhTricity": { "options": [{ "name": "Hindi", "weight": 45.0 }, { "name": "Punjabi", "weight": 45.0 }, { "name": "English", "weight": 10.0 }] },
+    "PunjabMalwa": { "options": [{ "name": "Punjabi", "weight": 88.0 }, { "name": "Hindi", "weight": 12.0 }] },
+    "PunjabDoaba": { "options": [{ "name": "Punjabi", "weight": 88.0 }, { "name": "Hindi", "weight": 12.0 }] },
+    "PunjabMajha": { "options": [{ "name": "Punjabi", "weight": 90.0 }, { "name": "Hindi", "weight": 10.0 }] },
+    "Haryana": { "options": [{ "name": "Haryanvi", "weight": 72.0 }, { "name": "Hindi", "weight": 28.0 }] },
+    "Himachal": { "options": [{ "name": "Pahari", "weight": 65.0 }, { "name": "Hindi", "weight": 35.0 }] },
+    "Jammu": { "options": [{ "name": "Dogri", "weight": 62.0 }, { "name": "Hindi", "weight": 38.0 }] },
+    "KashmirValley": { "options": [{ "name": "Kashmiri", "weight": 68.0 }, { "name": "Urdu", "weight": 24.0 }, { "name": "Hindi", "weight": 8.0 }] },
+    "Kerala": { "options": [{ "name": "Malayalam", "weight": 88.0 }, { "name": "English", "weight": 12.0 }] },
+    "Bihar": { "options": [{ "name": "Bhojpuri", "weight": 56.0 }, { "name": "Hindi", "weight": 44.0 }] },
+    "UttarPradesh": { "options": [{ "name": "Hindi", "weight": 82.0 }, { "name": "Bhojpuri", "weight": 18.0 }] },
+    "DelhiNCR": { "options": [{ "name": "Hindi", "weight": 75.0 }, { "name": "English", "weight": 25.0 }] },
+    "International": { "options": [{ "name": "English", "weight": 100.0 }] }
+  },
+  "voiceTones": [
+    { "name": "Soft", "weight": 10.0 }, { "name": "Warm", "weight": 14.0 },
+    { "name": "Bright", "weight": 10.0 }, { "name": "Deep", "weight": 9.0 },
+    { "name": "Raspy", "weight": 5.0 }, { "name": "Formal", "weight": 10.0 },
+    { "name": "Energetic", "weight": 12.0 }, { "name": "Reserved", "weight": 10.0 },
+    { "name": "Melodic", "weight": 8.0 }, { "name": "Direct", "weight": 12.0 }
+  ],
+  "personalityTraits": [
+    { "name": "Curious", "weight": 8.0 }, { "name": "Studious", "weight": 7.0 },
+    { "name": "Social", "weight": 8.0 }, { "name": "Shy", "weight": 5.0 },
+    { "name": "Ambitious", "weight": 7.0 }, { "name": "Practical", "weight": 8.0 },
+    { "name": "Creative", "weight": 6.0 }, { "name": "Athletic", "weight": 5.0 },
+    { "name": "Rebellious", "weight": 4.0 }, { "name": "Compassionate", "weight": 7.0 },
+    { "name": "Humorous", "weight": 6.0 }, { "name": "Romantic", "weight": 4.0 },
+    { "name": "RiskTaking", "weight": 3.0 }, { "name": "Disciplined", "weight": 6.0 },
+    { "name": "Opportunistic", "weight": 3.0 }, { "name": "StreetSmart", "weight": 4.0 },
+    { "name": "Nerdy", "weight": 5.0 }, { "name": "Charismatic", "weight": 4.0 },
+    { "name": "Anxious", "weight": 4.0 }, { "name": "Calm", "weight": 5.0 }
+  ]
+}

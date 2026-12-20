@@ -1,10 +1,39 @@
 #include "TricityMapDataSubsystem.h"
 #include "Algo/Reverse.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
+#include "GMADAGeoSubsystem.h"
 #include "HAL/PlatformTime.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
+
+TArray<FTricityNavRouteSegment> UTricityMapDataSubsystem::GetNearbyVehicleRoads(const FVector& FocusCm, float RadiusM) const
+{
+	TArray<FTricityNavRouteSegment> Result;
+	const FVector2D Focus = UnrealWorldCmToEnuM(FocusCm);
+	for (const auto& Pair : Adj)
+	{
+		const int32* From = NodeIndexById.Find(Pair.Key);
+		if (!From) continue;
+		const FVector2D A(Nodes[*From].X, Nodes[*From].Y);
+		for (const FGraphEdge& Edge : Pair.Value)
+		{
+			const int32* To = NodeIndexById.Find(Edge.V);
+			if (!Edge.bVehOk || !To) continue;
+			const FVector2D B(Nodes[*To].X, Nodes[*To].Y);
+			const FVector2D AB = B - A;
+			if (AB.SizeSquared() < 400.0) continue;
+			const double T = FMath::Clamp(FVector2D::DotProduct(Focus - A, AB) / AB.SizeSquared(), 0.0, 1.0);
+			if (FVector2D::DistSquared(Focus, A + AB * T) > FMath::Square(RadiusM)) continue;
+			FTricityNavRouteSegment& S = Result.AddDefaulted_GetRef();
+			S.StartEnuM = A; S.EndEnuM = B; S.LengthM = AB.Size(); S.SpeedMps = Edge.SpeedMps;
+			S.LaneCount = Edge.Lanes; S.RoadClass = Edge.RoadClass; S.RoadName = Edge.RoadName;
+		}
+	}
+	return Result;
+}
 
 void UTricityMapDataSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
@@ -14,10 +43,11 @@ void UTricityMapDataSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 
 bool UTricityMapDataSubsystem::EnsureDefaultMapDataLoaded()
 {
-	if (bDataLoaded && bCorridorGraphLoaded)
+	if ((bDataLoaded && bCorridorGraphLoaded) || bDefaultLoadAttempted)
 	{
-		return true;
+		return bDataLoaded || bCorridorGraphLoaded;
 	}
+	bDefaultLoadAttempted = true;
 	const FString DefaultDir = FPaths::Combine(FPaths::ProjectContentDir(), TEXT("Tricity_UT/UI/MapTiles"));
 	LoadCompiledMapData(DefaultDir);
 
@@ -28,6 +58,11 @@ bool UTricityMapDataSubsystem::EnsureDefaultMapDataLoaded()
 	if (FPaths::FileExists(CorridorGraphPath))
 	{
 		LoadCorridorNavGraph(CorridorGraphPath);
+	}
+	if (!bDataLoaded && !bCorridorGraphLoaded)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[TricityMap] no road graph loaded from %s or %s; traffic, pedestrians and GPS have no roads"),
+			*DefaultDir, *CorridorGraphPath);
 	}
 	return bDataLoaded || bCorridorGraphLoaded;
 }
@@ -172,6 +207,15 @@ bool UTricityMapDataSubsystem::LoadCompiledMapData(const FString& MapTilesRootDi
 		}
 	}
 	bDataLoaded = (Nodes.Num() > 0);
+	SnapshotBaseGraph();
+	if (CorridorOverlays.Num() > 0)
+	{
+		RebuildMergedGraph();
+	}
+	else
+	{
+		OnNavGraphChanged.Broadcast();
+	}
 	return bDataLoaded;
 }
 
@@ -189,6 +233,12 @@ bool UTricityMapDataSubsystem::LoadCorridorNavGraph(const FString& NavGraphJsonP
 	}
 
 	// Replace active graph with verified continuous Amity 82A -> Sukhna Lake lane-aware corridor graph.
+	// Keep the tile graph aside: a corridor file with no usable edges must not leave traffic and GPS with no roads.
+	auto PrevNodes = MoveTemp(Nodes);
+	auto PrevNodeIndexById = MoveTemp(NodeIndexById);
+	auto PrevAdj = MoveTemp(Adj);
+	auto PrevDestinations = MoveTemp(Destinations);
+	const int32 PrevTotalPlayableEdges = TotalPlayableEdges;
 	Nodes.Reset();
 	NodeIndexById.Reset();
 	Adj.Reset();
@@ -263,6 +313,18 @@ bool UTricityMapDataSubsystem::LoadCorridorNavGraph(const FString& NavGraphJsonP
 		}
 	}
 
+	if (Nodes.Num() == 0 || TotalPlayableEdges == 0)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[TricityMap] corridor graph %s has no usable roads; keeping the tile graph (%d nodes)"),
+			*NavGraphJsonPath, PrevNodes.Num());
+		Nodes = MoveTemp(PrevNodes);
+		NodeIndexById = MoveTemp(PrevNodeIndexById);
+		Adj = MoveTemp(PrevAdj);
+		Destinations = MoveTemp(PrevDestinations);
+		TotalPlayableEdges = PrevTotalPlayableEdges;
+		return false;
+	}
+
 	const TArray<TSharedPtr<FJsonValue>>* DestArr = nullptr;
 	if (Root->TryGetArrayField(TEXT("destinations"), DestArr) && DestArr)
 	{
@@ -319,7 +381,205 @@ bool UTricityMapDataSubsystem::LoadCorridorNavGraph(const FString& NavGraphJsonP
 
 	bCorridorGraphLoaded = (Nodes.Num() > 0 && TotalPlayableEdges > 0);
 	bDataLoaded = bDataLoaded || bCorridorGraphLoaded;
+	SnapshotBaseGraph();
+	if (CorridorOverlays.Num() > 0)
+	{
+		RebuildMergedGraph();
+	}
+	else
+	{
+		OnNavGraphChanged.Broadcast();
+	}
 	return bCorridorGraphLoaded;
+}
+
+void UTricityMapDataSubsystem::SnapshotBaseGraph()
+{
+	BaseNodes = Nodes;
+	BaseAdj = Adj;
+	BaseDestinations = Destinations;
+	BaseRegions = Regions;
+}
+
+int32 UTricityMapDataSubsystem::RegisterCorridorOverlay(const FTricityCorridorGraphOverlay& Overlay)
+{
+	if (Overlay.OverlayId.IsNone())
+	{
+		return 0;
+	}
+	if (BaseNodes.IsEmpty() && !Nodes.IsEmpty() && CorridorOverlays.IsEmpty())
+	{
+		SnapshotBaseGraph();
+	}
+	const int32 EdgesBefore = TotalPlayableEdges;
+	CorridorOverlays.Add(Overlay.OverlayId, Overlay);
+	RebuildMergedGraph();
+	return FMath::Max(0, TotalPlayableEdges - EdgesBefore);
+}
+
+bool UTricityMapDataSubsystem::UnregisterCorridorOverlay(FName OverlayId)
+{
+	if (CorridorOverlays.Remove(OverlayId) <= 0)
+	{
+		return false;
+	}
+	RebuildMergedGraph();
+	return true;
+}
+
+void UTricityMapDataSubsystem::RebuildMergedGraph()
+{
+	Nodes = BaseNodes;
+	Adj = BaseAdj;
+	Destinations = BaseDestinations;
+	Regions = BaseRegions;
+
+	NodeIndexById.Reset();
+	int32 MaxNodeId = 1000000;
+	for (int32 i = 0; i < Nodes.Num(); ++i)
+	{
+		NodeIndexById.Add(Nodes[i].Id, i);
+		MaxNodeId = FMath::Max(MaxNodeId, Nodes[i].Id);
+	}
+
+	TotalPlayableEdges = 0;
+	for (const auto& Pair : Adj)
+	{
+		TotalPlayableEdges += Pair.Value.Num();
+	}
+
+	TArray<FName> SortedOverlayIds;
+	CorridorOverlays.GetKeys(SortedOverlayIds);
+	SortedOverlayIds.Sort(FNameLexicalLess());
+
+	int32 NextGlobalNodeId = MaxNodeId + 1000;
+	constexpr double SpliceSearchRadiusM = 45.0;
+	constexpr double SpliceSearchRadiusSq = SpliceSearchRadiusM * SpliceSearchRadiusM;
+
+	for (const FName& Id : SortedOverlayIds)
+	{
+		const FTricityCorridorGraphOverlay& Ov = CorridorOverlays[Id];
+		const int32 PreOverlayNodeCount = Nodes.Num();
+
+		if (Ov.bExtendPlayableBounds)
+		{
+			FTricityMapRegionInfo Reg;
+			Reg.RegionId = Ov.OverlayId;
+			Reg.DisplayName = Ov.DisplayName.IsEmpty() ? Ov.OverlayId.ToString() : Ov.DisplayName;
+			Reg.bPlayable = true;
+			Reg.BoundsMinEnuM = Ov.PlayableBoundsMinEnuM;
+			Reg.BoundsMaxEnuM = Ov.PlayableBoundsMaxEnuM;
+			Regions.Add(Reg);
+		}
+
+		TMap<int32, int32> LocalToGlobal;
+		LocalToGlobal.Reserve(Ov.Nodes.Num());
+		for (const FTricityNavOverlayNode& N : Ov.Nodes)
+		{
+			const int32 GlobalId = ++NextGlobalNodeId;
+			const int32 ArrIdx = Nodes.Add({ GlobalId, N.PositionEnuM.X, N.PositionEnuM.Y });
+			NodeIndexById.Add(GlobalId, ArrIdx);
+			LocalToGlobal.Add(N.LocalId, GlobalId);
+
+			if (N.bSpliceToExisting && PreOverlayNodeCount > 0)
+			{
+				int32 BestExistingId = INDEX_NONE;
+				double BestD2 = SpliceSearchRadiusSq;
+				for (int32 k = 0; k < PreOverlayNodeCount; ++k)
+				{
+					const double DX = Nodes[k].X - N.PositionEnuM.X;
+					const double DY = Nodes[k].Y - N.PositionEnuM.Y;
+					const double D2 = DX * DX + DY * DY;
+					if (D2 < BestD2)
+					{
+						BestD2 = D2;
+						BestExistingId = Nodes[k].Id;
+					}
+				}
+				if (BestExistingId != INDEX_NONE)
+				{
+					const float SpliceDist = FMath::Max(1.0f, static_cast<float>(FMath::Sqrt(BestD2)));
+					auto AddSplice = [&](int32 FromId, int32 ToId)
+					{
+						FGraphEdge SE;
+						SE.V = ToId;
+						SE.DistM = SpliceDist;
+						SE.SpeedMps = 40.0f / 3.6f;
+						SE.bVehOk = true;
+						SE.bWalkOk = true;
+						SE.Lanes = 2;
+						SE.bRoundabout = false;
+						SE.RoadName = Ov.DisplayName.IsEmpty() ? Ov.OverlayId.ToString() : Ov.DisplayName;
+						SE.RoadClass = TEXT("RC_CORRIDOR_SPLICE");
+						SE.CollisionCells.AddUnique(ComputeCell252Id(N.PositionEnuM.X, N.PositionEnuM.Y));
+						Adj.FindOrAdd(FromId).Add(MoveTemp(SE));
+						TotalPlayableEdges++;
+					};
+					AddSplice(BestExistingId, GlobalId);
+					AddSplice(GlobalId, BestExistingId);
+				}
+			}
+		}
+
+		for (const FTricityNavOverlayEdge& E : Ov.Edges)
+		{
+			const int32* GU = LocalToGlobal.Find(E.FromLocalId);
+			const int32* GV = LocalToGlobal.Find(E.ToLocalId);
+			if (!GU || !GV) continue;
+			const int32* UIdx = NodeIndexById.Find(*GU);
+			const int32* VIdx = NodeIndexById.Find(*GV);
+			if (!UIdx || !VIdx) continue;
+
+			const FVector2D PA(Nodes[*UIdx].X, Nodes[*UIdx].Y);
+			const FVector2D PB(Nodes[*VIdx].X, Nodes[*VIdx].Y);
+			const float LenM = E.LengthM > 0.5f ? E.LengthM : FMath::Max(0.5f, static_cast<float>(FVector2D::Distance(PA, PB)));
+			const float SpeedMps = FMath::Clamp(E.SpeedKph, 15.0f, 140.0f) / 3.6f;
+
+			TArray<FString> Cells;
+			Cells.AddUnique(ComputeCell252Id(PA.X, PA.Y));
+			Cells.AddUnique(ComputeCell252Id(PB.X, PB.Y));
+			Cells.AddUnique(ComputeCell252Id((PA.X + PB.X) * 0.5, (PA.Y + PB.Y) * 0.5));
+
+			auto AddDir = [&](int32 FromId, int32 ToId)
+			{
+				FGraphEdge GE;
+				GE.V = ToId;
+				GE.DistM = LenM;
+				GE.SpeedMps = SpeedMps;
+				GE.bVehOk = true;
+				GE.bWalkOk = true;
+				GE.Lanes = FMath::Max(1, E.Lanes);
+				GE.bRoundabout = E.bRoundabout;
+				GE.RoadName = E.RoadName;
+				GE.RoadClass = E.RoadClass;
+				GE.CollisionCells = Cells;
+				Adj.FindOrAdd(FromId).Add(MoveTemp(GE));
+				TotalPlayableEdges++;
+			};
+			AddDir(*GU, *GV);
+			if (!E.bOneWay)
+			{
+				AddDir(*GV, *GU);
+			}
+		}
+
+		for (const FTricityDestinationInfo& Dest : Ov.Destinations)
+		{
+			const bool bExists = Destinations.ContainsByPredicate([&](const FTricityDestinationInfo& Existing)
+			{
+				return Existing.DestId == Dest.DestId;
+			});
+			if (!bExists)
+			{
+				Destinations.Add(Dest);
+			}
+		}
+	}
+
+	bCorridorGraphLoaded = bCorridorGraphLoaded || (Nodes.Num() > 0 && TotalPlayableEdges > 0);
+	bDataLoaded = bDataLoaded || bCorridorGraphLoaded;
+	LastBestSegIdx = -1;
+	OnNavGraphChanged.Broadcast();
 }
 
 bool UTricityMapDataSubsystem::IsPointInPlayableArea(FVector2D EnuM) const
@@ -345,6 +605,22 @@ bool UTricityMapDataSubsystem::IsPointInPlayableArea(FVector2D EnuM) const
 
 FString UTricityMapDataSubsystem::GetRegionNameAtEnu(FVector2D EnuM) const
 {
+	const UWorld* World = GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr;
+	if (const UGMADAGeoSubsystem* Geo = World ? World->GetSubsystem<UGMADAGeoSubsystem>() : nullptr)
+	{
+		const FGMADAPlayerLocation Hit = Geo->LocateAreaAndParcel(EnuMToUnrealWorldCm(EnuM));
+		const FGMADASectorDescriptor* Area = Geo->FindSector(Hit.AreaId);
+		const FGMADASectorDescriptor* Parcel = Geo->FindSector(Hit.ParcelId);
+		if (Area && Parcel)
+		{
+			return FString::Printf(TEXT("%s \u00B7 %s"), *Parcel->OfficialName, *Area->OfficialName);
+		}
+		if (Area || Parcel)
+		{
+			return (Area ? Area : Parcel)->OfficialName;
+		}
+	}
+
 	if (EnuM.X >= -1008.0 && EnuM.X <= 1008.0 && EnuM.Y >= -1008.0 && EnuM.Y <= 1008.0)
 	{
 		return TEXT("Sector 82A, Mohali (Amity University)");
@@ -744,20 +1020,33 @@ FTricityNavRouteResult UTricityMapDataSubsystem::ComputeRoute(FVector2D StartEnu
 		Out.Status = ETricityRouteStatus::OutsidePlayableArea;
 		return Out;
 	}
-	auto Nearest = [&](FVector2D P, double& OutDist) -> int32 {
+	TSet<int32> IncomingNodeIds;
+	IncomingNodeIds.Reserve(Nodes.Num());
+	for (const auto& Pair : Adj)
+	{
+		for (const FGraphEdge& E : Pair.Value)
+		{
+			IncomingNodeIds.Add(E.V);
+		}
+	}
+	auto Nearest = [&](FVector2D P, bool bRequireOutgoing, double& OutDist) -> int32 {
 		int32 Best = -1;
 		OutDist = 1e18;
 		for (const auto& N : Nodes)
 		{
-			if (!Adj.Contains(N.Id)) continue;
+			const bool bHasOut = Adj.Contains(N.Id);
+			if (bRequireOutgoing ? !bHasOut : (!bHasOut && !IncomingNodeIds.Contains(N.Id)))
+			{
+				continue;
+			}
 			const double D = FMath::Sqrt(FMath::Square(N.X - P.X) + FMath::Square(N.Y - P.Y));
 			if (D < OutDist) { OutDist = D; Best = N.Id; }
 		}
 		return Best;
 	};
 	double SD = 0, GD = 0;
-	const int32 S = Nearest(StartEnuM, SD);
-	const int32 G = Nearest(GoalEnuM, GD);
+	const int32 S = Nearest(StartEnuM, true, SD);
+	const int32 G = Nearest(GoalEnuM, false, GD);
 	if (S < 0 || G < 0 || SD > 350.0 || GD > 350.0)
 	{
 		Out.Status = ETricityRouteStatus::NoNearbyRoad;

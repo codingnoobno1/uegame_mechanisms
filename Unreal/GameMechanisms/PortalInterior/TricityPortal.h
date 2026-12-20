@@ -240,6 +240,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Portal") bool bBenchmarkOnly = false;
 	UPROPERTY(EditAnywhere, Category = "Tricity|Portal") bool bDebugLog = true;
 
+	/** Open balcony backdrop: one mapped capture shared by the front and its four returns. */
+	bool bBalconyBackdrop = false;
+	float BalconyReturnDepthCm = 900.f;
+
 	UPROPERTY(VisibleAnywhere, Category = "Tricity|Portal") TObjectPtr<UStaticMeshComponent> Surface;
 	UPROPERTY(VisibleAnywhere, Category = "Tricity|Portal") TObjectPtr<USceneCaptureComponent2D> Capture;
 
@@ -271,6 +275,8 @@ private:
 	void ApplyWindowNearClip(FMatrix& Projection) const;
 	void DumpTarget(const FString& Tag);
 	void CaptureExteriorReference();
+	void BuildBalconyReturns();
+	void SetPortalSurfacesVisible(bool bVisible);
 	FName GetRetainRequestId() const;
 
 	FString DiagDir;                 // -TricityPortalDiag=<dir>: raw render-target PNG dumps + one exterior reference capture
@@ -284,6 +290,7 @@ private:
 
 	UPROPERTY(Transient) TObjectPtr<UTextureRenderTarget2D> Target;
 	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Mid;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> BalconyReturns;
 	bool bActive = false;
 	bool bRetainingExterior = false;
 	bool bGlobalClipPlaneEnabled = false;
@@ -392,6 +399,13 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Portal") bool bAllowVehicles = false;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Portal") bool bRequireCharacterPawn = true;
 	UPROPERTY(EditAnywhere, Category = "Tricity|Portal") FVector TriggerExtent = FVector(60.f, 90.f, 110.f);
+	/** Off (default): a pawn arriving here keeps its mirrored offset from the source trigger (lands on the threshold).
+	 *  On: it lands on a fixed, authored spot (ArrivalAnchorLocal, in this entrance's frame) facing ArrivalYawLocal
+	 *  (relative to this entrance's yaw). Use it for doors in walls, where the mirrored offset leaves the wall right behind
+	 *  the pawn and the third-person camera collapses into the character. The anchor still passes the floor + capsule checks. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Portal") bool bUseArrivalAnchor = false;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Portal", meta = (EditCondition = "bUseArrivalAnchor")) FVector ArrivalAnchorLocal = FVector::ZeroVector;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tricity|Portal", meta = (EditCondition = "bUseArrivalAnchor")) float ArrivalYawLocal = 0.f;
 
 	UPROPERTY(VisibleAnywhere, Category = "Tricity|Portal") TObjectPtr<UBoxComponent> Trigger;
 

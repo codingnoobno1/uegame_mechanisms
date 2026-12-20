@@ -22,6 +22,7 @@
 class ULevelStreamingDynamic;
 class UStaticMesh;
 class UHierarchicalInstancedStaticMeshComponent;
+class UStaticMeshComponent;
 class UBoxComponent;
 class APawn;
 
@@ -144,6 +145,7 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Tricity|Interior")
 	int32 GetAuthoritativeOccupantCount() const;
+	TArray<APawn*> GetAuthoritativeOccupants() const;
 
 	UFUNCTION(BlueprintPure, Category = "Tricity|Interior")
 	bool HasAuthoritativeOccupant(const APawn* Pawn) const;
@@ -246,5 +248,5 @@ private:
 	void Rebuild();
 
 	UPROPERTY(Transient)
-	TArray<TObjectPtr<UHierarchicalInstancedStaticMeshComponent>> Built;
+	TArray<TObjectPtr<UStaticMeshComponent>> Built;
 };

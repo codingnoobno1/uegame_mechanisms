@@ -1,0 +1,14 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Tricity Mobility Core",
+  "Description": "Stable lane/junction graph, LHT routing and validation shared by traffic, signals and pedestrians.",
+  "Category": "Tricity",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    { "Name": "TricityMobility", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [ { "Name": "TricityCore", "Enabled": true } ]
+}

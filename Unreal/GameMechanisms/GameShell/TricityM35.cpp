@@ -17,7 +17,9 @@
 #include "Components/SpotLightComponent.h"
 #include "WheeledVehiclePawn.h"
 #include "Components/PointLightComponent.h"
+#include "TricityGameSave.h"
 #include "TricityMapDataSubsystem.h"
+#include "TricitySaveSubsystem.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogTricityArrival, Log, All);
 
@@ -136,7 +138,28 @@ AActor* ATricityM35GameMode::ChoosePlayerStart_Implementation(AController* Playe
 	{
 		Tag = UrlTag;
 	}
+
+	// A restore payload already knows where the player goes; pick the tagged start nearest the saved spot so streaming
+	// begins close by. The placement provider then teleports to the exact position.
 	UWorld* World = GetWorld();
+	if (World && World->URL.HasOption(TEXT("TricityRestore")))
+	{
+		if (const UTricitySaveSubsystem* Saves = UTricitySaveSubsystem::Get(World))
+		{
+			if (const UTricityGameSave* Payload = Saves->GetPendingPayload())
+			{
+				for (const FString& Option : Payload->Header.TravelOptions)
+				{
+					if (Option.StartsWith(TEXT("M35Start=")))
+					{
+						Tag = Option.Mid(9);
+						break;
+					}
+				}
+			}
+		}
+	}
+
 	for (TActorIterator<APlayerStart> It(World); World && It; ++It)
 	{
 		if (It->PlayerStartTag.ToString().Equals(Tag, ESearchCase::IgnoreCase))

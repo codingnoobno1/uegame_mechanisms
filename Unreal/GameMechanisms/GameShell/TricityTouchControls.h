@@ -41,6 +41,8 @@ private:
 	TObjectPtr<UTouchInterface> StickOnly;
 
 	TSharedPtr<SWidget> Overlay;
+	/** Our own copy of the engine's virtual joystick, mounted ABOVE the HUD layers (see Setup). */
+	TSharedPtr<class SVirtualJoystick> Joystick;
 	TMap<FKey, TWeakPtr<SWidget>> Buttons;
 	bool bSetup = false;
 };

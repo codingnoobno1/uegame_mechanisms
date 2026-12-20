@@ -22,6 +22,10 @@
     {
       "Name": "TricityUI",
       "Enabled": true
+    },
+    {
+      "Name": "GMADAWorldCore",
+      "Enabled": true
     }
   ]
 }

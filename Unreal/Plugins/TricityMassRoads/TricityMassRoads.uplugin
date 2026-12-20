@@ -1,0 +1,31 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "Tricity Mass Roads",
+	"Description": "Feeds the existing Tricity road graph into City Sample Mass Traffic as ZoneGraph lanes. Does not add City Sample meshes.",
+	"Category": "Tricity|Traffic",
+	"CanContainContent": false,
+	"EnabledByDefault": true,
+	"Modules": [
+		{
+			"Name": "TricityMassRoads",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "Traffic",
+			"Enabled": true
+		},
+		{
+			"Name": "ZoneGraph",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityMap",
+			"Enabled": true
+		}
+	]
+}

@@ -80,6 +80,15 @@ struct FTricityView
 	int32 FpsCap = -1;
 	TArray<FString> ConsoleCommands;
 	TArray<FString> HideActorTags;
+	TArray<FString> PostSettleCommands;     // run once after settle+measure, right before the screenshot (e.g. tricity.envdump)
+	FString LightProfile;                  // optional calibrated A-D profile applied after the camera is positioned
+	// Optional scripted camera walk after settle (review videos): camera moves Loc->MoveTo, LookAt->LookTo over MoveS,
+	// with a frame shot every ShotEveryS ("<view>_fNNN"). Exposure adapts naturally (no camera cut).
+	bool bMove = false;
+	FVector MoveTo = FVector::ZeroVector;
+	FVector LookTo = FVector::ZeroVector;
+	double MoveS = 0.0;
+	double ShotEveryS = 0.2;
 };
 
 UCLASS()
@@ -137,6 +146,14 @@ private:
 	int32 ShotsDone = 0;
 	int32 EventsDone = 0;
 	int32 StreamTeleports = 0;
+	// on-foot walk_to:x,y event (ordinary movement input) + portal transfer detection (pawn jump > 15 m in one frame)
+	bool bWalkActive = false;
+	FVector2D WalkTarget = FVector2D::ZeroVector;
+	bool bHaveFootLoc = false;
+	FVector LastFootLoc = FVector::ZeroVector;
+	TArray<TPair<double, FString>> PendingAutoShots;
+	TArray<TSharedPtr<FJsonValue>> PortalJumps;
+	void UpdateFootWalk(double T);
 
 	TSharedPtr<FJsonObject> Root;
 	TArray<TSharedPtr<FJsonValue>> ScenarioResults;
@@ -171,7 +188,10 @@ private:
 	double ViewT = 0.0;
 	bool bViewShot = false;
 	double ViewShotT = 0.0;
+	double ViewReadyWaitS = 0.0;            // time this view spent waiting for streaming / shader compilation
+	int32 ViewWalkFrames = 0;
 	FString LodMeshPrefix = TEXT("SM_PG");
+	FString CaptureLabel;
 	TWeakObjectPtr<class ACameraActor> ViewCam;
 	TArray<TSharedPtr<FJsonValue>> ViewResults;      // synthetic touches sent to on-screen buttons this scenario
 
@@ -181,6 +201,18 @@ private:
 	FRotator CamRotTarget = FRotator::ZeroRotator;
 	double CamRotT0 = 0.0;
 	double CamRotDur = 0.0;
+
+	// Test-only actuator for kit review (PGKit gate leaves): event "actor_yaw:<Tag>,<YawDeg>,<Seconds>" swings every actor
+	// carrying <Tag> about its own pivot; samples log the yaw of every actor tagged "PGKIT_*" as "kit_actors".
+	struct FTricityActorYaw
+	{
+		TWeakObjectPtr<AActor> Actor;
+		double Yaw0 = 0.0;
+		double Yaw1 = 0.0;
+		double T0 = 0.0;
+		double Dur = 0.0;
+	};
+	TArray<FTricityActorYaw> ActorYaws;
 	TMap<FString, TWeakObjectPtr<AActor>> PortalTestBlockers;
 	void CleanupPortalTestBlockers();
 	TSharedPtr<FJsonObject> BuildPortalSummary() const;

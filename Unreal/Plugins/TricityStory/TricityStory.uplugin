@@ -1,0 +1,27 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "TricityStory",
+  "Description": "Story mode: chapters, story state saved with the game, and the comic viewer for story beats.",
+  "Category": "Tricity",
+  "CanContainContent": false,
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "TricityStory",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "TricitySaveLoad",
+      "Enabled": true
+    },
+    {
+      "Name": "TricityMap",
+      "Enabled": true
+    }
+  ]
+}

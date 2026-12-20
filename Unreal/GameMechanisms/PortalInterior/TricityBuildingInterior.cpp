@@ -9,11 +9,27 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "HAL/IConsoleManager.h"
+#include "MeshCardBuild.h"
+#include "StaticMeshResources.h"
+#include "PrimitiveSceneProxy.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "TricityPortal.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogTricityInterior, Log, All);
+static TAutoConsoleVariable<int32> CVarMarbellaLumenSplit(TEXT("tricity.render.MarbellaLumenSplit"), 0,
+	TEXT("EXPERIMENTAL, disabled: isolated v005 opaque/glass render batches. 1=HISM, 2=individual components. Coverage gate has not passed. Restart/reconstruct actors after changing. Original collision is retained."));
+
+// IsNaniteEnabled() is editor-only data in UE 5.3 (WITH_EDITORONLY_DATA); game builds ask the cooked render data instead.
+static bool TricityMeshUsesNanite(const UStaticMesh* Mesh)
+{
+#if WITH_EDITOR
+	return Mesh && Mesh->IsNaniteEnabled();
+#else
+	return Mesh && Mesh->HasValidNaniteData();
+#endif
+}
 
 // ------------------------------------------------------------------------------------------------ interior
 
@@ -155,6 +171,16 @@ int32 ATricityBuildingInterior::GetAuthoritativeOccupantCount() const
 		}
 	}
 	return ValidCount;
+}
+
+TArray<APawn*> ATricityBuildingInterior::GetAuthoritativeOccupants() const
+{
+	TArray<APawn*> Out;
+	for (const TWeakObjectPtr<APawn>& Pawn : AuthoritativeOccupants)
+	{
+		if (Pawn.IsValid()) Out.Add(Pawn.Get());
+	}
+	return Out;
 }
 
 bool ATricityBuildingInterior::HasAuthoritativeOccupant(const APawn* Pawn) const
@@ -546,7 +572,7 @@ int32 ATricityPropInstancer::GetInstanceTotal() const
 
 void ATricityPropInstancer::Rebuild()
 {
-	for (UHierarchicalInstancedStaticMeshComponent* C : Built)
+	for (UStaticMeshComponent* C : Built)
 	{
 		if (C)
 		{
@@ -570,5 +596,58 @@ void ATricityPropInstancer::Rebuild()
 		C->RegisterComponent();
 		C->AddInstances(B.Instances, false, false);
 		Built.Add(C);
+		// Versioned opaque/glass render split: UE 5.3 cannot capture non-Nanite ISMs into Lumen's
+		// surface cache. Keep the original batch for collision; do not enable Nanite on translucent glass.
+		const FString MeshName = B.Mesh->GetName();
+		if (CVarMarbellaLumenSplit.GetValueOnGameThread() != 0 && (MeshName == TEXT("SM_MB3_TowerWing_FloorBay") || MeshName == TEXT("SM_MB3_TowerWing_FloorBay_Top")))
+		{
+			const FString Base = TEXT("/Game/Tricity_UT/Buildings/Luxury82A/LumenRepair_v005/") + MeshName.Replace(TEXT("SM_MB3_"), TEXT("SM_MB5_"));
+			UStaticMesh* Opaque = LoadObject<UStaticMesh>(nullptr, *(Base + TEXT("_Opaque")));
+			UStaticMesh* Glass = LoadObject<UStaticMesh>(nullptr, *(Base + TEXT("_Glass")));
+			if (Opaque && Glass && TricityMeshUsesNanite(Opaque))
+			{
+#if WITH_EDITOR
+				// Offscreen uncooked runs can load these assets before their asynchronous cards finish.
+				if (GCardRepresentationAsyncQueue) GCardRepresentationAsyncQueue->BlockUntilBuildComplete(Opaque, true);
+				const FStaticMeshRenderData* RD = Opaque->GetRenderData();
+				const FCardRepresentationData* Cards = RD && RD->LODResources.Num() ? RD->LODResources[0].CardRepresentationData : nullptr;
+				UE_LOG(LogTricityInterior, Display, TEXT("[MarbellaLumen] %s built_cards=%d valid_nanite=%d instance_scale=%s"), *Opaque->GetName(), Cards ? Cards->MeshCardsBuildData.CardBuildData.Num() : -1, Opaque->HasValidNaniteData(), *B.Instances[0].GetScale3D().ToString());
+#endif
+				C->SetVisibility(false);
+				C->SetHiddenInGame(true);
+				C->bVisibleInRayTracing = false;
+				C->bAffectDynamicIndirectLighting = false;
+				C->bAffectDistanceFieldLighting = false;
+				C->SetCastShadow(false);
+				C->MarkRenderStateDirty();
+				for (UStaticMesh* Part : { Opaque, Glass })
+				{
+					if (CVarMarbellaLumenSplit.GetValueOnGameThread() == 2)
+					{
+						for (const FTransform& Instance : B.Instances)
+						{
+							UStaticMeshComponent* Single = NewObject<UStaticMeshComponent>(this, NAME_None, RF_Transient);
+							Single->SetMobility(EComponentMobility::Static); Single->SetupAttachment(RootComponent);
+							Single->SetStaticMesh(Part); Single->SetRelativeTransform(Instance);
+							Single->SetCastShadow(B.bCastShadow); Single->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+							Single->RegisterComponent(); Built.Add(Single);
+						}
+						continue;
+					}
+					UHierarchicalInstancedStaticMeshComponent* Render = NewObject<UHierarchicalInstancedStaticMeshComponent>(this, NAME_None, RF_Transient);
+					Render->SetMobility(EComponentMobility::Static); Render->SetupAttachment(RootComponent);
+					Render->SetStaticMesh(Part); Render->SetCullDistances(B.CullStart, B.CullEnd);
+					Render->bAffectDynamicIndirectLighting = true;
+					Render->bAffectDistanceFieldLighting = true;
+					Render->bVisibleInRayTracing = true;
+					Render->bDisallowNanite = false;
+					Render->SetCastShadow(B.bCastShadow); Render->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+					Render->RegisterComponent(); Render->AddInstances(B.Instances, false, false); Built.Add(Render);
+					Render->InvalidateLumenSurfaceCache();
+					if (Render->SceneProxy) UE_LOG(LogTricityInterior, Display, TEXT("[MarbellaLumen] proxy part=%s lumen=%d raytrace=%d dynamicGI=%d distancefield=%d casts=%d"), *Part->GetName(), Render->SceneProxy->IsVisibleInLumenScene(), Render->bVisibleInRayTracing, Render->SceneProxy->AffectsDynamicIndirectLighting(), Render->SceneProxy->AffectsDistanceFieldLighting(), B.bCastShadow);
+					UE_LOG(LogTricityInterior, Display, TEXT("[MarbellaLumen] %s part=%s nanite=%d indirect=%d distancefield=%d instances=%d"), *GetName(), *Part->GetName(), TricityMeshUsesNanite(Part), Render->bAffectDynamicIndirectLighting, Render->bAffectDistanceFieldLighting, B.Instances.Num());
+				}
+			}
+		}
 	}
 }

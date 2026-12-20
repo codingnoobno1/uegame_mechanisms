@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "GMADA World Core",
+	"Description": "GMADA regional runtime core: sector registry, spatial lookup and geo frame. The pilot starts only on bound maps with a validated registry of the expected revision.",
+	"Category": "GMADA|World",
+	"CanContainContent": false,
+	"EnabledByDefault": true,
+	"Modules": [
+		{
+			"Name": "GMADAWorldCore",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

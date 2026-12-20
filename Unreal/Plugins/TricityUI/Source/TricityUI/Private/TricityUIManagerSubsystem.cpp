@@ -4,27 +4,56 @@
 #include "Engine/GameViewportClient.h"
 #include "HAL/FileManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/PackageName.h"
 #include "Misc/Paths.h"
+#include "UObject/UObjectGlobals.h"
 
 #if !UE_SERVER
+#include "Framework/Application/SlateApplication.h"
 #include "MoviePlayer.h"
+#include "Styling/CoreStyle.h"
 #include "Widgets/Images/SImage.h"
+#include "Widgets/Images/SThrobber.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
-#include "Widgets/Layout/SSpacer.h"
-#include "Widgets/Notifications/SProgressBar.h"
+#include "Widgets/Layout/SScaleBox.h"
 #include "Widgets/SBoxPanel.h"
+#include "Widgets/SNullWidget.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Text/STextBlock.h"
 #endif
 
+DEFINE_LOG_CATEGORY_STATIC(LogTricityLoading, Log, All);
+
+namespace
+{
+bool IsCorridorMap(const FString& MapName)
+{
+	return MapName.Contains(TEXT("LV_Tricity_FreeRoam_Arcade")) || MapName.Contains(TEXT("LV_Tricity_M35_Playable"))
+		|| MapName.Contains(TEXT("LV_Tricity_World"));
+}
+}
+
 void UTricityUIManagerSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
+	if (!IsRunningDedicatedServer() && !IsRunningCommandlet() && GEngine)
+	{
+		FCoreUObjectDelegates::PreLoadMapWithContext.AddUObject(this, &UTricityUIManagerSubsystem::OnPreLoadMap);
+		FCoreUObjectDelegates::PostLoadMapWithWorld.AddUObject(this, &UTricityUIManagerSubsystem::OnPostLoadMap);
+		GEngine->OnTravelFailure().AddUObject(this, &UTricityUIManagerSubsystem::OnTravelFailure);
+	}
 }
 
 void UTricityUIManagerSubsystem::Deinitialize()
 {
+	FCoreUObjectDelegates::PreLoadMapWithContext.RemoveAll(this);
+	FCoreUObjectDelegates::PostLoadMapWithWorld.RemoveAll(this);
+	if (GEngine)
+	{
+		GEngine->OnTravelFailure().RemoveAll(this);
+	}
+	FinishLevelLoad();
 #if !UE_SERVER
 	if (!IsRunningDedicatedServer())
 	{
@@ -54,7 +83,7 @@ int32 UTricityUIManagerSubsystem::GetZOrderForLayer(ETricityUILayer Layer) const
 	case ETricityUILayer::FullScreenMap:     return 40;
 	case ETricityUILayer::PauseMenu:         return 50;
 	case ETricityUILayer::ModalDialog:       return 60;
-	case ETricityUILayer::LoadingScreen:     return 90;
+	case ETricityUILayer::LoadingScreen:     return 1150;
 	case ETricityUILayer::NotificationLayer: return 95;
 	case ETricityUILayer::DebugLayer:        return 100;
 	default:                                 return 10;
@@ -107,126 +136,75 @@ void UTricityUIManagerSubsystem::RegisterLayerWidgetFactory(ETricityUILayer Laye
 	}
 }
 
-TSharedRef<SWidget> UTricityUIManagerSubsystem::BuildLoadingScreenSlateWidget(const FString& RegionName, const FString& StatusLine) const
+TSharedRef<SWidget> UTricityUIManagerSubsystem::BuildLoadingScreenSlateWidget() const
 {
-	static const TArray<FString> Tips = {
-		TEXT("Explore Sector 82A, the boulevard, and Sukhna Lakefront to discover key Tricity landmarks."),
-		TEXT("Press [M] for the Full-Screen Geographical Map powered by real WorldCompiler road graphs."),
-		TEXT("Press [I] or [Tab] to inspect Inventory & Weapons. All item transactions are server-authoritative."),
-		TEXT("Press [E] near a Chaos vehicle to enter the right-hand Indian driver seat; occupied seats are protected."),
-		TEXT("Press [P] to open your Tricity Smartphone for contacts, messages, and companion handoff status.")
-	};
-
-	const TArray<FString> Artworks = DiscoverBackdropArtworkPaths();
-	const FSlateBrush* BgBrush = nullptr;
-	if (Artworks.Num() > 0)
-	{
-		const int32 Idx = RotatingArtworkIndex++ % Artworks.Num();
-		BgBrush = FTricityRuntimeTextureCache::Get().LoadPngBrushFromDisk(Artworks[Idx]);
-	}
-	const FString TipText = Tips[RotatingArtworkIndex % Tips.Num()];
+	const bool bCorridor = IsCorridorMap(PendingMap);
+	const TCHAR* ImagePath = bCorridor
+		? TEXT("Tricity_UT/UI/MenuV2/Loading/SukhnaLake_InGame.png")
+		: TEXT("Tricity_UT/UI/MenuV2/Hero/BG_B2_ChandigarhBoulevard_native_1376x768.png");
+	const FSlateBrush* Art = FTricityRuntimeTextureCache::Get().LoadPngBrushFromDisk(
+		FPaths::Combine(FPaths::ProjectContentDir(), ImagePath));
+	const FSlateBrush* White = FCoreStyle::Get().GetBrush(TEXT("WhiteBrush"));
+	const FLinearColor Ink = FLinearColor::FromSRGBColor(FColor(12, 18, 25));
+	const FLinearColor Amber = FLinearColor::FromSRGBColor(FColor(233, 173, 98));
+	const FLinearColor Muted = FLinearColor::FromSRGBColor(FColor(187, 198, 208));
 
 	return SNew(SOverlay)
+		.Clipping(EWidgetClipping::ClipToBoundsAlways)
 		+ SOverlay::Slot()
 		[
-			SNew(SBorder)
-			.BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
-			.BorderBackgroundColor(TricityUIStyle::ObsidianSolid)
-			[
-				BgBrush
-					? StaticCastSharedRef<SWidget>(SNew(SImage).Image(BgBrush).ColorAndOpacity(FLinearColor(0.55f, 0.55f, 0.58f, 1.0f)))
-					: StaticCastSharedRef<SWidget>(SNew(SSpacer))
-			]
-		]
-		// Bottom cinematic dusk gradient slab + gold progress bar (matches Image 3 Loading Screen Identity)
-		+ SOverlay::Slot()
-		.HAlign(HAlign_Center)
-		.VAlign(VAlign_Center)
-		[
-			SNew(SVerticalBox)
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
-			[
-				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
-				[
-					SNew(STextBlock)
-					.Text(FText::FromString(TEXT("TRICITY")))
-					.Font(TricityUIStyle::MakeItalicFont(52))
-					.ColorAndOpacity(TricityUIStyle::TricolorWhite)
-				]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(8.0f, 0.0f, 0.0f, 0.0f).VAlign(VAlign_Center)
-				[
-					SNew(STextBlock)
-					.Text(FText::FromString(TEXT("/")))
-					.Font(TricityUIStyle::MakeItalicFont(52))
-					.ColorAndOpacity(TricityUIStyle::TricolorSaffron)
-				]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
-				[
-					SNew(STextBlock)
-					.Text(FText::FromString(TEXT("/")))
-					.Font(TricityUIStyle::MakeItalicFont(52))
-					.ColorAndOpacity(TricityUIStyle::TricolorWhite)
-				]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
-				[
-					SNew(STextBlock)
-					.Text(FText::FromString(TEXT("/")))
-					.Font(TricityUIStyle::MakeItalicFont(52))
-					.ColorAndOpacity(TricityUIStyle::TricolorGreen)
-				]
-			]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.0f, 4.0f, 0.0f, 0.0f)
-			[
-				SNew(STextBlock)
-				.Text(FText::FromString(TEXT("O P E N   W O R L D   P R O T O T Y P E")))
-				.Font(TricityUIStyle::MakeBoldFont(13))
-				.ColorAndOpacity(TricityUIStyle::ChandigarhGold)
-			]
+			SNew(SImage).Image(White).ColorAndOpacity(Ink)
 		]
 		+ SOverlay::Slot()
-		.HAlign(HAlign_Fill)
-		.VAlign(VAlign_Bottom)
-		.Padding(48.0f, 0.0f, 48.0f, 36.0f)
+		[
+			Art
+				? StaticCastSharedRef<SWidget>(SNew(SScaleBox).Stretch(EStretch::ScaleToFill)
+					[SNew(SImage).Image(Art)])
+				: SNullWidget::NullWidget
+		]
+		+ SOverlay::Slot().VAlign(VAlign_Bottom)
 		[
 			SNew(SBorder)
-			.BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
-			.BorderBackgroundColor(TricityUIStyle::ObsidianGlass)
-			.Padding(FMargin(24.0f, 16.0f))
+			.BorderImage(White)
+			.BorderBackgroundColor(Ink.CopyWithNewOpacity(0.96f))
+			.Padding(FMargin(32.f, 20.f, 32.f, 24.f))
 			[
 				SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight()
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 7.f)
 				[
 					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().FillWidth(1.0f).VAlign(VAlign_Center)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0.f, 0.f, 10.f, 0.f)
+					[
+						bShowLoadingSpinner
+							? StaticCastSharedRef<SWidget>(SNew(SBox).WidthOverride(20.f).HeightOverride(20.f)
+								[SNew(SCircularThrobber).NumPieces(6).Period(1.15f).Radius(8.f)])
+							: SNullWidget::NullWidget
+					]
+					+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
 					[
 						SNew(STextBlock)
-						.Text(FText::FromString(FString::Printf(TEXT("LOADING %s  ·  %s"), *RegionName.ToUpper(), *StatusLine)))
-						.Font(TricityUIStyle::MakeItalicFont(15))
-						.ColorAndOpacity(TricityUIStyle::TextPrimary)
-					]
-					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
-					[
-						SNew(STextBlock)
-						.Text(FText::FromString(TEXT("ALPHA 0.3E")))
-						.Font(TricityUIStyle::MakeBoldFont(12))
-						.ColorAndOpacity(TricityUIStyle::ChandigarhGold)
-					]
-				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 10.0f, 0.0f, 10.0f)
-				[
-					SNew(SBox).HeightOverride(8.0f)
-					[
-						SNew(SProgressBar)
-						.FillColorAndOpacity(TricityUIStyle::ChandigarhGold)
+						.Text(FText::FromString(CurrentLoadingStatus))
+						.Font(FCoreStyle::GetDefaultFontStyle("Bold", 13))
+						.ColorAndOpacity(Amber)
 					]
 				]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
 					SNew(STextBlock)
-					.Text(FText::FromString(FString::Printf(TEXT("(i) Tip: %s"), *TipText)))
-					.Font(TricityUIStyle::MakeRegularFont(12))
-					.ColorAndOpacity(TricityUIStyle::TextSecondary)
+					.Text(FText::FromString(CurrentLoadingRegion))
+					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 30))
+					.ColorAndOpacity(FLinearColor::White)
+					.AutoWrapText(true)
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
+				[
+					bCorridor
+						? StaticCastSharedRef<SWidget>(SNew(STextBlock)
+							.Text(NSLOCTEXT("TricityLoading", "DriveControls", "W / S  Accelerate or brake     A / D  Steer     M  Map"))
+							.Font(FCoreStyle::GetDefaultFontStyle("Regular", 13))
+							.ColorAndOpacity(Muted)
+							.AutoWrapText(true))
+						: SNullWidget::NullWidget
 				]
 			]
 		];
@@ -246,7 +224,7 @@ void UTricityUIManagerSubsystem::AttachLayerToViewport(ETricityUILayer Layer)
 	}
 	else if (Layer == ETricityUILayer::LoadingScreen)
 	{
-		WidgetToMount = BuildLoadingScreenSlateWidget(CurrentLoadingRegion, CurrentLoadingStatus);
+		WidgetToMount = BuildLoadingScreenSlateWidget();
 	}
 
 	if (WidgetToMount.IsValid())
@@ -302,32 +280,95 @@ void UTricityUIManagerSubsystem::SetGameplayContext(bool bInDrivingVehicle, bool
 
 void UTricityUIManagerSubsystem::BeginAsyncLevelLoad(const FString& TargetMapPath, bool bShowIndeterminateSpinner, const FString& RegionDisplayName)
 {
-	bSpawnBlockedUntilCollision = true;
-	CurrentLoadingRegion = RegionDisplayName.IsEmpty() ? TEXT("Tricity World") : RegionDisplayName;
-	CurrentLoadingStatus = FString::Printf(TEXT("Loading level %s..."), *FPaths::GetBaseFilename(TargetMapPath));
+	RequestLevelTravel(TargetMapPath, RegionDisplayName, bShowIndeterminateSpinner);
+}
 
-#if !UE_SERVER
-	if (!IsRunningDedicatedServer() && IsMoviePlayerEnabled())
+bool UTricityUIManagerSubsystem::RequestLevelTravel(const FString& TargetMapPath, const FString& RegionDisplayName, bool bShowIndeterminateSpinner)
+{
+	UWorld* World = GetWorld();
+	FString Package = TargetMapPath;
+	FString Options;
+	TargetMapPath.Split(TEXT("?"), &Package, &Options);
+	if (!World || bLoading || !PendingMap.IsEmpty() || !FPackageName::IsValidLongPackageName(Package) || !FPackageName::DoesPackageExist(Package))
 	{
-		FLoadingScreenAttributes Attrs;
-		Attrs.bAutoCompleteWhenLoadingCompletes = true;
-		Attrs.MinimumLoadingScreenDisplayTime = 1.0f;
-		Attrs.WidgetLoadingScreen = BuildLoadingScreenSlateWidget(CurrentLoadingRegion, CurrentLoadingStatus);
-		GetMoviePlayer()->SetupLoadingScreen(Attrs);
+		return false;
+	}
+
+	PendingMap = Package;
+	PendingRegion = RegionDisplayName;
+	bShowLoadingSpinner = bShowIndeterminateSpinner;
+	UGameplayStatics::OpenLevel(World, FName(*Package), true, Options);
+	return true;
+}
+
+void UTricityUIManagerSubsystem::OnPreLoadMap(const FWorldContext& WorldContext, const FString& MapName)
+{
+#if !UE_SERVER
+	if (WorldContext.OwningGameInstance != GetGameInstance() || !FSlateApplication::IsInitialized())
+	{
+		return;
+	}
+
+	const bool bRequested = PendingMap == MapName;
+	const bool bCorridor = IsCorridorMap(MapName);
+	if (!bRequested && !bCorridor)
+	{
+		return;
+	}
+
+	CurrentLoadingRegion = bRequested && !PendingRegion.IsEmpty() ? PendingRegion
+		: bCorridor ? TEXT("Sukhna Lake / Sector 82A") : FPackageName::GetShortName(MapName);
+	CurrentLoadingStatus = bCorridor ? TEXT("Loading the drive") : TEXT("Loading map");
+	PendingMap = MapName;
+	bLoading = true;
+	if (IsMoviePlayerEnabled() && GetMoviePlayer()->IsInitialized())
+	{
+		FLoadingScreenAttributes Attributes;
+		Attributes.bMoviesAreSkippable = false;
+		Attributes.WidgetLoadingScreen = BuildLoadingScreenSlateWidget();
+		GetMoviePlayer()->SetupLoadingScreen(Attributes);
+		UE_LOG(LogTricityLoading, Display, TEXT("MoviePlayer loading screen prepared for %s"), *MapName);
+	}
+	else
+	{
+		SetLayerVisible(ETricityUILayer::LoadingScreen, true);
 	}
 #endif
+}
 
-	SetLayerVisible(ETricityUILayer::LoadingScreen, true);
-	if (UWorld* W = GetWorld())
+void UTricityUIManagerSubsystem::OnPostLoadMap(UWorld* LoadedWorld)
+{
+	if (bLoading && (!LoadedWorld || LoadedWorld->GetGameInstance() == GetGameInstance()))
 	{
-		UGameplayStatics::OpenLevel(W, FName(*TargetMapPath));
+		UE_LOG(LogTricityLoading, Display, TEXT("Map load %s for %s"),
+			LoadedWorld ? TEXT("completed") : TEXT("failed"), *PendingMap);
+		FinishLevelLoad();
+	}
+}
+
+void UTricityUIManagerSubsystem::OnTravelFailure(UWorld* World, ETravelFailure::Type Failure, const FString& Error)
+{
+	if (!PendingMap.IsEmpty() && World == GetWorld())
+	{
+		UE_LOG(LogTricityLoading, Warning, TEXT("Unable to load %s: %s"), *PendingMap, *Error);
+		FinishLevelLoad();
 	}
 }
 
 void UTricityUIManagerSubsystem::NotifySpawnCollisionReady()
 {
-	bSpawnBlockedUntilCollision = false;
 	SetLayerVisible(ETricityUILayer::LoadingScreen, false);
+}
+
+void UTricityUIManagerSubsystem::FinishLevelLoad()
+{
+	NotifySpawnCollisionReady();
+	bLoading = false;
+	bShowLoadingSpinner = true;
+	PendingMap.Reset();
+	PendingRegion.Reset();
+	CurrentLoadingStatus.Reset();
+	CurrentLoadingRegion.Reset();
 }
 
 void UTricityUIManagerSubsystem::ShowNotificationBanner(const FString& Message, float DurationSec)

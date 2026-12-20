@@ -1,6 +1,7 @@
 #include "TricityTouchControls.h"
 
 #include "AmityMinimap.h"
+#include "AmityStartMenu.h"
 
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
@@ -13,6 +14,7 @@
 #include "Misc/CommandLine.h"
 #include "Styling/CoreStyle.h"
 #include "UnrealClient.h"
+#include "TricityAmbientCar.h"
 #include "WheeledVehiclePawn.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
@@ -20,6 +22,8 @@
 #include "Widgets/SCompoundWidget.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Text/STextBlock.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SVirtualJoystick.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogTricityTouch, Log, All);
 
@@ -147,6 +151,17 @@ void UTricityTouchControlsSubsystem::Deinitialize()
 		}
 		Overlay.Reset();
 	}
+	if (Joystick.IsValid())
+	{
+		if (UWorld* World = GetWorld())
+		{
+			if (UGameViewportClient* VC = World->GetGameViewport())
+			{
+				VC->RemoveViewportWidgetContent(Joystick.ToSharedRef());
+			}
+		}
+		Joystick.Reset();
+	}
 	Super::Deinitialize();
 }
 
@@ -193,7 +208,17 @@ void UTricityTouchControlsSubsystem::Setup()
 	{
 		StickOnly = DuplicateObject<UTouchInterface>(Default, this);
 		StickOnly->Controls.RemoveAll([](const FTouchInputControl& C) { return C.MainInputKey != EKeys::Gamepad_LeftX; });
-		PC->ActivateTouchInterface(StickOnly);
+		// The engine mounts the player controller's joystick at viewport ZOrder 0. On the Tricity drive maps the TricityUI
+		// gameplay/vehicle HUD layers (ZOrder 10-20, full-screen SCompoundWidgets = hit-testable) sit above it and swallow every
+		// touch, so the stick looked dead (phone test 2026-11-28). Remove the engine's joystick and mount our own at ZOrder 25:
+		// above those HUD layers, below the buttons (30), prompts (40) and menus.
+		PC->ActivateTouchInterface(nullptr);
+		if (SVirtualJoystick::ShouldDisplayTouchInterface())
+		{
+			Joystick = SNew(SVirtualJoystick);
+			VC->AddViewportWidgetContent(Joystick.ToSharedRef(), 25);
+			StickOnly->Activate(Joystick);
+		}
 	}
 
 	// the radar sits bottom-left, exactly where the thumb stick goes on a phone
@@ -206,7 +231,8 @@ void UTricityTouchControlsSubsystem::Setup()
 	auto InCar = [WeakWorld]()
 	{
 		const APlayerController* P = WeakWorld.IsValid() ? WeakWorld->GetFirstPlayerController() : nullptr;
-		return P && P->GetPawn() && P->GetPawn()->IsA<AWheeledVehiclePawn>();
+		const APawn* Pawn = P ? P->GetPawn() : nullptr;
+		return Pawn && (Pawn->IsA<AWheeledVehiclePawn>() || Pawn->IsA<ATricityAmbientCar>());
 	};
 	auto ShowInCar = [InCar]() { return InCar() ? EVisibility::Visible : EVisibility::Collapsed; };
 
@@ -215,6 +241,34 @@ void UTricityTouchControlsSubsystem::Setup()
 	TSharedPtr<SWidget> BtnE, BtnReset, BtnSpace, BtnBrake, BtnGas;
 
 	Overlay = SNew(SOverlay)
+		// top right: MENU opens the Tricity start menu (map list, settings) - the phone has no P / Tab / Esc key
+		+ SOverlay::Slot()
+		.HAlign(HAlign_Right)
+		.VAlign(VAlign_Top)
+		.Padding(FMargin(0.f, 24.f, 40.f, 0.f))
+		[
+			SNew(SBox).WidthOverride(150.f).HeightOverride(70.f)
+			[
+				SNew(SButton)
+				.ButtonColorAndOpacity(FLinearColor(0.10f, 0.10f, 0.12f, 0.75f))
+				.HAlign(HAlign_Center).VAlign(VAlign_Center)
+				.OnClicked_Lambda([WeakWorld]()
+				{
+					if (WeakWorld.IsValid())
+					{
+						if (UAmityStartMenu* Menu = WeakWorld->GetSubsystem<UAmityStartMenu>())
+						{
+							Menu->ToggleMenu();
+						}
+					}
+					return FReply::Handled();
+				})
+				[
+					SNew(STextBlock).Text(FText::FromString(TEXT("MENU"))).Font(FCoreStyle::GetDefaultFontStyle("Bold", 22))
+					.ColorAndOpacity(FLinearColor::White)
+				]
+			]
+		]
 		// right edge, middle: get in/out and reset
 		+ SOverlay::Slot()
 		.HAlign(HAlign_Right)
@@ -225,7 +279,7 @@ void UTricityTouchControlsSubsystem::Setup()
 			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 16.f)
 			[
 				SAssignNew(BtnE, STricityTouchButton).Key(EKeys::E).Size(FVector2D(130.f, 90.f)).Color(Blue)
-				.Label_Lambda([InCar]() { return FText::FromString(InCar() ? TEXT("GET OUT\n(E)") : TEXT("GET IN\n(E)")); })
+				.Label_Lambda([InCar]() { return FText::FromString(InCar() ? TEXT("EXIT\n(E)") : TEXT("ENTER\n(E)")); })
 			]
 			+ SVerticalBox::Slot().AutoHeight()
 			[
@@ -269,5 +323,5 @@ void UTricityTouchControlsSubsystem::Setup()
 	Buttons.Add(EKeys::S, BtnBrake);
 	Buttons.Add(EKeys::W, BtnGas);
 	VC->AddViewportWidgetContent(Overlay.ToSharedRef(), 30);
-	UE_LOG(LogTricityTouch, Display, TEXT("[TricityTouch] touch controls on (stick: %s)"), StickOnly ? TEXT("left only") : TEXT("none"));
+	UE_LOG(LogTricityTouch, Display, TEXT("[TricityTouch] touch controls on (stick: %s, own joystick at z25: %s)"), StickOnly ? TEXT("left only") : TEXT("none"), Joystick.IsValid() ? TEXT("yes") : TEXT("no"));
 }

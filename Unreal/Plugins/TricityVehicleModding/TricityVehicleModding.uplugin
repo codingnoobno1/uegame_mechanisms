@@ -1,0 +1,18 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Tricity Vehicle Modding",
+  "Description": "Data-driven vehicle definitions, validation, registry and feature assembly for Blender-authored cars.",
+  "Category": "Tricity",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [
+    { "Name": "TricityVehicleModding", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "ChaosVehiclesPlugin", "Enabled": true },
+    { "Name": "TricityCore", "Enabled": true },
+    { "Name": "TricityVehicleInteraction", "Enabled": true }
+  ]
+}

@@ -12,12 +12,22 @@
 #include "WorldPartition/WorldPartitionRuntimeCell.h"
 #include "WorldPartition/WorldPartitionStreamingSource.h"
 #include "WorldPartition/WorldPartitionSubsystem.h"
+#include "ChaosWheeledVehicleMovementComponent.h"
+#include "TricityStreamingCoordinator.h"
+#include "TricityWorldReadinessSubsystem.h"
+#include "TricityWorldRegistrySubsystem.h"
+#include "WheeledVehiclePawn.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogTricitySector, Log, All);
 
 static TAutoConsoleVariable<int32> CVarTricitySectorMode(
 	TEXT("TricitySector.Mode"), 0,
 	TEXT("EXP-01 sector representation: 0 hybrid predictive (default), 1 full detail always, 2 simplified (mid proxies only), 3 far image shells only"),
+	ECVF_Default);
+
+static TAutoConsoleVariable<int32> CVarTricitySectorFloorAdmission(
+	TEXT("TricitySector.FloorAdmission"), 0,
+	TEXT("GMADA floor admission: 0 uses each anchor flag, 1 requires a real road or deck under the wheels before near detail. HLOD proxies and landscape hits fail closed."),
 	ECVF_Default);
 
 static const TCHAR* StateName(uint8 S) { return S == 2 ? TEXT("Activated") : (S == 1 ? TEXT("Loaded") : TEXT("Unloaded")); }
@@ -68,41 +78,197 @@ void UTricitySectorStreamingSubsystem::Discover()
 	}
 }
 
-bool UTricitySectorStreamingSubsystem::IsReady(const FSectorRuntime& S, uint8 State) const
+namespace
+{
+	bool WantsFloorAdmission(const ATricitySectorAnchor* Anchor)
+	{
+		return Anchor && (Anchor->bRequireFloorAdmission || CVarTricitySectorFloorAdmission.GetValueOnGameThread() != 0);
+	}
+
+	void AddFloorProbe(TArray<FTricityCollisionProbe>& Probes, const ATricitySectorAnchor* Anchor, const APawn* Pawn, const FVector& Sample)
+	{
+		const float Drop = FMath::Max(50.0f, Anchor->FloorProbeDropCm);
+		FTricityCollisionProbe Probe;
+		Probe.Start = Sample + FVector(0.0f, 0.0f, 80.0f);
+		Probe.End = Sample - FVector(0.0f, 0.0f, Drop);
+		Probe.RequiredActorTag = Anchor->RequiredFloorTag;
+		Probe.bRejectLandscape = true;
+		Probe.bRejectVisualProxy = true;
+		Probe.MaxDropCm = Drop + 80.0f;
+		Probe.MaxSlopeDegrees = FMath::Max(0.0f, Anchor->FloorMaxSlopeDegrees);
+		Probe.IgnoredActor = const_cast<APawn*>(Pawn);
+		Probes.Add(Probe);
+	}
+
+	void CollectFloorProbes(const ATricitySectorAnchor* Anchor, const APawn* Pawn, TArray<FTricityCollisionProbe>& OutProbes)
+	{
+		if (!Anchor || !Pawn)
+		{
+			return;
+		}
+		if (const AWheeledVehiclePawn* Vehicle = Cast<AWheeledVehiclePawn>(Pawn))
+		{
+			if (const UChaosWheeledVehicleMovementComponent* Movement = Cast<UChaosWheeledVehicleMovementComponent>(Vehicle->GetVehicleMovementComponent()))
+			{
+				const int32 WheelCount = Movement->GetNumWheels();
+				for (int32 Index = 0; Index < WheelCount; ++Index)
+				{
+					const FWheelStatus& Wheel = Movement->GetWheelState(Index);
+					const FVector Sample = Wheel.bInContact ? Wheel.ContactPoint : Pawn->GetActorLocation();
+					AddFloorProbe(OutProbes, Anchor, Pawn, Sample);
+				}
+			}
+		}
+		if (OutProbes.Num() > 0)
+		{
+			return;
+		}
+
+		const FVector Origin = Pawn->GetActorLocation();
+		const FVector Forward = Pawn->GetActorForwardVector();
+		const float HalfCm = FMath::Max(0.0f, Anchor->FloorProbeHalfLengthM) * 100.0f;
+		AddFloorProbe(OutProbes, Anchor, Pawn, Origin);
+		if (HalfCm > 1.0f)
+		{
+			AddFloorProbe(OutProbes, Anchor, Pawn, Origin + Forward * HalfCm);
+			AddFloorProbe(OutProbes, Anchor, Pawn, Origin - Forward * HalfCm);
+		}
+	}
+}
+
+FTricityWorldReadinessQuery MakeReadinessQuery(const ATricitySectorAnchor* A, uint8 State, const FVector& ProbeLocation, const APawn* Pawn)
+{
+	FTricityWorldReadinessQuery Query;
+	if (!A)
+	{
+		return Query;
+	}
+	Query.FeatureId = A->GetAdmissionFeatureId();
+	Query.DataLayer = A->NearDataLayer;
+	Query.RequiredLayerState = static_cast<EDataLayerRuntimeState>(FMath::Clamp<uint8>(State, 0, 2));
+	Query.RequiredCellState = static_cast<EWorldPartitionRuntimeCellState>(FMath::Clamp<uint8>(State, 0, 2));
+	Query.Location = ProbeLocation;
+	Query.RadiusCm = FMath::Max(100.0f, A->NearSwitchM * 100.0f);
+	for (const FName& Grid : A->ReadinessTargetGrids)
+	{
+		if (!Grid.IsNone())
+		{
+			Query.TargetGrids.Add(Grid);
+		}
+	}
+	if (State == 2 && WantsFloorAdmission(A))
+	{
+		CollectFloorProbes(A, Pawn, Query.CollisionProbes);
+	}
+	return Query;
+}
+
+bool UTricitySectorStreamingSubsystem::IsReady(const FSectorRuntime& S, uint8 State, const FVector& ProbeLocation, const APawn* Pawn) const
 {
 	const ATricitySectorAnchor* A = S.Anchor.Get();
 	UWorld* World = GetWorld();
-	if (!A || !A->NearDataLayer || !World)
-	{
-		return true;
-	}
-	UDataLayerManager* DLM = UDataLayerManager::GetDataLayerManager(World);
-	const UDataLayerInstance* Inst = DLM ? DLM->GetDataLayerInstanceFromAsset(A->NearDataLayer) : nullptr;
-	if (!Inst)
-	{
-		return true;
-	}
-	const EDataLayerRuntimeState Want = State == 2 ? EDataLayerRuntimeState::Activated : (State == 1 ? EDataLayerRuntimeState::Loaded : EDataLayerRuntimeState::Unloaded);
-	if (DLM->GetDataLayerInstanceEffectiveRuntimeState(Inst) != Want)
+	if (!A || !World)
 	{
 		return false;
 	}
-	if (State == 0)
+	if (!A->NearDataLayer)
 	{
-		return true;
+		return State == 0; // No detailed layer is a valid unloaded state; it is never valid for activation.
 	}
-	UWorldPartitionSubsystem* WPS = World->GetSubsystem<UWorldPartitionSubsystem>();
-	if (!WPS)
+	UTricityWorldReadinessSubsystem* Readiness = World->GetSubsystem<UTricityWorldReadinessSubsystem>();
+	if (!Readiness)
 	{
-		return true;
+		return false;
 	}
-	FWorldPartitionStreamingQuerySource Q;
-	Q.bSpatialQuery = false;
-	Q.bDataLayersOnly = true;
-	Q.DataLayers.Add(Inst->GetDataLayerFName());
-	TArray<FWorldPartitionStreamingQuerySource> Qs;
-	Qs.Add(Q);
-	return WPS->IsStreamingCompleted(State == 2 ? EWorldPartitionRuntimeCellState::Activated : EWorldPartitionRuntimeCellState::Loaded, Qs, true);
+	if (State > 2)
+	{
+		return false;
+	}
+
+	FTricityWorldReadinessResult Result;
+	return Readiness->Evaluate(MakeReadinessQuery(A, State, ProbeLocation, Pawn), Result);
+}
+
+bool UTricitySectorStreamingSubsystem::EnsureSectorRegistered(FName FeatureId) const
+{
+	UWorld* World = GetWorld();
+	UTricityWorldRegistrySubsystem* Registry = World ? World->GetSubsystem<UTricityWorldRegistrySubsystem>() : nullptr;
+	if (!Registry)
+	{
+		return false;
+	}
+	FTricityFeatureRecord Existing;
+	if (Registry->ResolveFeature(FeatureId, Existing))
+	{
+		return Existing.Kind == ETricityFeatureKind::Sector;
+	}
+	FName Rejection = NAME_None;
+	if (!Registry->RegisterFeature(FeatureId, ETricityFeatureKind::Sector, FName(TEXT("GMADA")), Rejection))
+	{
+		UE_LOG(LogTricitySector, Warning, TEXT("[TricitySector] feature %s rejected diag=%s"), *FeatureId.ToString(), *Rejection.ToString());
+		return false;
+	}
+	return true;
+}
+
+void UTricitySectorStreamingSubsystem::UpdateFloorAdmission(FSectorRuntime& S, const ATricitySectorAnchor* Anchor, const APawn* Pawn, const FVector& ProbeLocation, uint8 Want, float DistM)
+{
+	S.bFloorAdmitted = false;
+	if (!WantsFloorAdmission(Anchor))
+	{
+		S.bFloorHeldThisVisit = false;
+		return;
+	}
+
+	UWorld* World = GetWorld();
+	UTricityStreamingCoordinator* Coordinator = World ? World->GetSubsystem<UTricityStreamingCoordinator>() : nullptr;
+	const FName FeatureId = Anchor->GetAdmissionFeatureId();
+	if (!Coordinator || !EnsureSectorRegistered(FeatureId))
+	{
+		return;
+	}
+
+	if (DistM > Anchor->UnloadRadiusM || Want == 0)
+	{
+		if (Coordinator->HasDemand(FeatureId))
+		{
+			Coordinator->CancelResidency(FeatureId);
+		}
+		S.bFloorHeldThisVisit = false;
+		return;
+	}
+
+	const FTricityWorldReadinessQuery Query = MakeReadinessQuery(Anchor, Want, ProbeLocation, Pawn);
+	const bool bTimedOut = Coordinator->GetPhase(FeatureId) == ETricityResidencyPhase::SafeHold && Coordinator->IsDemandReleased(FeatureId);
+	if (bTimedOut)
+	{
+		if (!S.bFloorHeldThisVisit)
+		{
+			UE_LOG(LogTricitySector, Warning, TEXT("[TricitySector] %s floor hold diag=%s"), *FeatureId.ToString(), *Coordinator->GetDiagnostic(FeatureId).ToString());
+		}
+		S.bFloorHeldThisVisit = true;
+	}
+	else if (!S.bFloorHeldThisVisit && !(Coordinator->HasDemand(FeatureId) && !Coordinator->IsDemandReleased(FeatureId)))
+	{
+		FTricityStreamingRequest Request;
+		Request.FeatureId = FeatureId;
+		Request.BuildId = FName(TEXT("gmada-sector-floor"));
+		Request.TimeoutSeconds = FMath::Max(1.0f, Anchor->AdmissionTimeoutS);
+		Request.MaxAttempts = FMath::Max(1, Anchor->AdmissionMaxAttempts);
+		Request.bHasReadinessQuery = true;
+		Request.Query = Query;
+		if (!Coordinator->RequestResidency(Request))
+		{
+			UE_LOG(LogTricitySector, Warning, TEXT("[TricitySector] %s floor request rejected"), *FeatureId.ToString());
+			return;
+		}
+	}
+	else
+	{
+		Coordinator->SetReadinessQuery(FeatureId, Query);
+	}
+
+	S.bFloorAdmitted = Coordinator->IsTraversalAdmitted(FeatureId);
 }
 
 void UTricitySectorStreamingSubsystem::SetStageVisible(const TArray<TObjectPtr<AActor>>& Actors, bool bVisible)
@@ -242,14 +408,19 @@ void UTricitySectorStreamingSubsystem::Tick(float DeltaTime)
 					Want = 1;                   // step down to resident-invisible while still inside the unload radius
 				}
 			}
+			if (const uint8* External = ExternalDemand.Find(A->SectorId))
+			{
+				Want = FMath::Max(Want, *External);
+			}
 		}
 		if (bModeChanged || Want != S.Requested)
 		{
 			Apply(S, Want, Dist, SpeedMps, Ttr);
 		}
 
-		// ---- readiness + latency
-		S.bReady = IsReady(S, S.Requested);
+		// ---- readiness + latency. Floor admission is a second gate: cells can be loaded while the road is still unproven.
+		S.bReady = IsReady(S, S.Requested, P, Pawn);
+		UpdateFloorAdmission(S, A, Pawn, P, S.Requested, Dist);
 		if (S.PendingSince >= 0.0 && S.bReady)
 		{
 			const float L = float(Now - S.PendingSince);
@@ -262,7 +433,8 @@ void UTricitySectorStreamingSubsystem::Tick(float DeltaTime)
 		}
 
 		// ---- stage visibility (never hide the mid proxies before the detailed layer is confirmed visible)
-		const bool bNearShown = S.Requested == 2 && S.bReady;
+		const bool bFloorAllowsNear = !WantsFloorAdmission(A) || S.bFloorAdmitted;
+		const bool bNearShown = S.Requested == 2 && S.bReady && bFloorAllowsNear;
 		bool bFar = S.bFarVisible, bMid = S.bMidVisible;
 		switch (Mode)
 		{
@@ -308,8 +480,69 @@ void UTricitySectorStreamingSubsystem::Tick(float DeltaTime)
 	}
 }
 
+const ATricitySectorAnchor* UTricitySectorStreamingSubsystem::FindAnchor(FName SectorId) const
+{
+	for (const FSectorRuntime& S : Sectors)
+	{
+		const ATricitySectorAnchor* A = S.Anchor.Get();
+		if (A && A->SectorId == SectorId)
+		{
+			return A;
+		}
+	}
+	return nullptr;
+}
+
+void UTricitySectorStreamingSubsystem::SetExternalDemand(FName SectorId, uint8 MinState)
+{
+	const uint8 State = FMath::Min<uint8>(MinState, 2);
+	const uint8* Previous = ExternalDemand.Find(SectorId);
+	if (State == 0)
+	{
+		if (Previous)
+		{
+			ExternalDemand.Remove(SectorId);
+			UE_LOG(LogTricitySector, Display, TEXT("[TricitySector] %s external demand released"), *SectorId.ToString());
+		}
+		return;
+	}
+	if (!Previous || *Previous != State)
+	{
+		ExternalDemand.Add(SectorId, State);
+		UE_LOG(LogTricitySector, Display, TEXT("[TricitySector] %s external demand %s"), *SectorId.ToString(), StateName(State));
+	}
+}
+
+void UTricitySectorStreamingSubsystem::ClearExternalDemand()
+{
+	ExternalDemand.Reset();
+}
+
+uint8 UTricitySectorStreamingSubsystem::GetConfirmedState(FName SectorId) const
+{
+	for (const FSectorRuntime& S : Sectors)
+	{
+		const ATricitySectorAnchor* A = S.Anchor.Get();
+		if (!A || A->SectorId != SectorId)
+		{
+			continue;
+		}
+		if (!S.bReady)
+		{
+			return 0;
+		}
+		if (S.Requested == 2 && WantsFloorAdmission(A) && !S.bFloorAdmitted)
+		{
+			return 1;
+		}
+		return S.Requested;
+	}
+	return 0;
+}
+
 void UTricitySectorStreamingSubsystem::Deinitialize()
 {
+	ExternalDemand.Reset();
 	for (const FSectorRuntime& S : Sectors)
 	{
 		UE_LOG(LogTricitySector, Display, TEXT("[TricitySector] summary %s transitions=%d latency_avg=%.3f latency_max=%.3f samples=%d inside_frames=%d inside_not_ready_frames=%d"),

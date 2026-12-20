@@ -1,11 +1,13 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "Engine/EngineBaseTypes.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "TricityUIManagerSubsystem.generated.h"
 
 #if !UE_SERVER
 class SWidget;
 #endif
+struct FWorldContext;
 
 UENUM(BlueprintType)
 enum class ETricityUILayer : uint8
@@ -51,6 +53,7 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Tricity|UI")
 	void BeginAsyncLevelLoad(const FString& TargetMapPath, bool bShowIndeterminateSpinner = true, const FString& RegionDisplayName = TEXT("Mohali Sector 82A"));
+	bool RequestLevelTravel(const FString& TargetMapPath, const FString& RegionDisplayName, bool bShowIndeterminateSpinner = true);
 
 	UFUNCTION(BlueprintCallable, Category = "Tricity|UI")
 	void NotifySpawnCollisionReady();
@@ -73,7 +76,7 @@ public:
 #if !UE_SERVER
 	/** Registers a lazy Slate widget factory for an independent UI layer (avoids monolithic God-widgets). */
 	void RegisterLayerWidgetFactory(ETricityUILayer Layer, TFunction<TSharedRef<SWidget>()> Factory);
-	TSharedRef<SWidget> BuildLoadingScreenSlateWidget(const FString& RegionName, const FString& StatusLine) const;
+	TSharedRef<SWidget> BuildLoadingScreenSlateWidget() const;
 #endif
 
 	UPROPERTY(BlueprintAssignable, Category = "Tricity|UI")
@@ -83,15 +86,21 @@ private:
 	int32 GetZOrderForLayer(ETricityUILayer Layer) const;
 	void AttachLayerToViewport(ETricityUILayer Layer);
 	void DetachLayerFromViewport(ETricityUILayer Layer);
+	void FinishLevelLoad();
+	void OnPreLoadMap(const FWorldContext& WorldContext, const FString& MapName);
+	void OnPostLoadMap(UWorld* LoadedWorld);
+	void OnTravelFailure(UWorld* World, ETravelFailure::Type Failure, const FString& Error);
 
 	TSet<ETricityUILayer> ActiveLayers;
 	bool bDrivingVehicle = false;
 	bool bCameraLabMap = false;
-	bool bSpawnBlockedUntilCollision = false;
+	bool bLoading = false;
+	bool bShowLoadingSpinner = true;
 	FString ActiveNotificationText;
-	FString CurrentLoadingStatus = TEXT("Streaming Tricity world & collision...");
-	FString CurrentLoadingRegion = TEXT("Sector 82A, Mohali");
-	mutable int32 RotatingArtworkIndex = 0;
+	FString CurrentLoadingStatus;
+	FString CurrentLoadingRegion;
+	FString PendingMap;
+	FString PendingRegion;
 
 #if !UE_SERVER
 	TMap<ETricityUILayer, TFunction<TSharedRef<SWidget>()>> LayerFactories;

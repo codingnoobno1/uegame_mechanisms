@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Tricity World Population",
+  "Description": "Runtime NPC and ambient traffic placement with paths, generated dialogue and persistent density settings.",
+  "Category": "Tricity|World",
+  "CanContainContent": false,
+  "Modules": [{ "Name": "TricityWorldPopulation", "Type": "Runtime", "LoadingPhase": "Default" }],
+  "Plugins": [
+    { "Name": "GMADAWorldCore", "Enabled": true },
+    { "Name": "EnhancedInput", "Enabled": true },
+    { "Name": "TricityCityLife", "Enabled": true },
+    { "Name": "TricityAudio", "Enabled": true },
+    { "Name": "TricityMap", "Enabled": true }
+  ]
+}

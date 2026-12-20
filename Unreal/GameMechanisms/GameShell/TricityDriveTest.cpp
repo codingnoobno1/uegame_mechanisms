@@ -7,6 +7,7 @@
 #include "AmityStartMenu.h"
 #include "AmityStartMenu.h"
 #include "TricityEnvironmentSubsystem.h"
+#include "TricityLightingCalibrationTypes.h"
 #include "TricityPerfUtils.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformTime.h"
@@ -48,6 +49,7 @@
 #include "TricityTouchControls.h"
 #include "TricityBuildingInterior.h"
 #include "TricityPortal.h"
+#include "TricityHighwayCorridorSubsystem.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
@@ -55,11 +57,16 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Engine/OverlapResult.h"
 #include "SceneManagement.h"
 #include "StaticMeshResources.h"
 #include "WheeledVehiclePawn.h"
 #include "WorldPartition/WorldPartition.h"
 #include "WorldPartition/WorldPartitionSubsystem.h"
+#if WITH_EDITOR
+#include "ShaderCompiler.h"
+#endif
 
 DEFINE_LOG_CATEGORY_STATIC(LogTricityDrive, Log, All);
 
@@ -101,6 +108,94 @@ namespace
 	{
 		// [yaw, pitch, roll]
 		return MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{Num(R.Yaw), Num(R.Pitch), Num(R.Roll)});
+	}
+
+	/** Event "probe_grid:name,x0,y0,x1,y1,step,ztop,zbottom": landing survey with the runtime collision the portal sees.
+	 *  Per cell: floor (ECC_Visibility, simple query - same as ATricityPortalEntrance::ValidateDestinationPlacement),
+	 *  capsule blocking test (ECC_Pawn, same lift and shrink as the portal), and the free spring-arm length behind a pawn
+	 *  facing yaw -90 / +90 / 0 / 180 at pitch -10 (ECC_Camera sphere sweep, like USpringArmComponent). Writes <out_dir>/probe_<name>.json. */
+	void RunLandingProbeGrid(UWorld* World, APawn* Pawn, const FString& OutDir, const FString& Args)
+	{
+		TArray<FString> P;
+		Args.ParseIntoArray(P, TEXT(","));
+		if (!World || P.Num() < 8)
+		{
+			return;
+		}
+		const double X0 = FCString::Atod(*P[1]), Y0 = FCString::Atod(*P[2]), X1 = FCString::Atod(*P[3]), Y1 = FCString::Atod(*P[4]);
+		const double Step = FMath::Max(10.0, FCString::Atod(*P[5]));
+		const double ZTop = FCString::Atod(*P[6]), ZBot = FCString::Atod(*P[7]);
+		float Radius = 42.f, HalfHeight = 88.f, ArmLen = 400.f, Probe = 12.f, ArmZ = 0.f;
+		if (const ACharacter* Ch = Cast<ACharacter>(Pawn))
+		{
+			Radius = Ch->GetCapsuleComponent()->GetScaledCapsuleRadius();
+			HalfHeight = Ch->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+		}
+		if (const USpringArmComponent* Arm = Pawn ? Pawn->FindComponentByClass<USpringArmComponent>() : nullptr)
+		{
+			ArmLen = Arm->TargetArmLength;
+			Probe = Arm->ProbeSize;
+			ArmZ = Arm->GetRelativeLocation().Z + Arm->TargetOffset.Z;
+		}
+		FCollisionQueryParams Q(SCENE_QUERY_STAT(TricityLandingProbe), false, Pawn);
+		const FCollisionShape Capsule = FCollisionShape::MakeCapsule(FMath::Max(10.f, Radius - 1.f), FMath::Max(10.f, HalfHeight - 3.f));
+		const FCollisionShape Sphere = FCollisionShape::MakeSphere(Probe);
+		TArray<TSharedPtr<FJsonValue>> Rows;
+		int32 Floors = 0, Clear = 0;
+		for (double X = X0; X <= X1 + 0.1; X += Step)
+		{
+			for (double Y = Y0; Y <= Y1 + 0.1; Y += Step)
+			{
+				FHitResult F;
+				if (!World->LineTraceSingleByChannel(F, FVector(X, Y, ZTop), FVector(X, Y, ZBot), ECC_Visibility, Q))
+				{
+					Rows.Add(MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{Num(X), Num(Y)}));
+					continue;
+				}
+				++Floors;
+				const double Fz = F.ImpactPoint.Z;
+				const FVector Center(X, Y, Fz + HalfHeight + 2.5 + 3.0);
+				TArray<FOverlapResult> Over;
+				World->OverlapMultiByChannel(Over, Center, FQuat::Identity, ECC_Pawn, Capsule, Q);
+				FString Blockers;
+				for (const FOverlapResult& O : Over)
+				{
+					if (O.bBlockingHit && O.GetActor() && !Blockers.Contains(O.GetActor()->GetActorNameOrLabel()))
+					{
+						Blockers += (Blockers.IsEmpty() ? TEXT("") : TEXT("|")) + O.GetActor()->GetActorNameOrLabel();
+					}
+				}
+				if (Blockers.IsEmpty() && F.ImpactNormal.Z >= 0.7f) { ++Clear; }
+				TArray<TSharedPtr<FJsonValue>> Row{Num(X), Num(Y), Num(Fz), Num(F.ImpactNormal.Z),
+					Str(F.GetActor() ? F.GetActor()->GetActorNameOrLabel() : TEXT("")), Str(Blockers)};
+				const FVector Pivot(X, Y, Fz + HalfHeight + 2.5 + ArmZ);
+				for (const double Yaw : {-90.0, 90.0, 0.0, 180.0})
+				{
+					FHitResult C;
+					const FVector Back = Pivot - FRotator(-10.0, Yaw, 0.0).Vector() * ArmLen;
+					const bool bHit = World->SweepSingleByChannel(C, Pivot, Back, FQuat::Identity, ECC_Camera, Sphere, Q);
+					Row.Add(Num(bHit ? C.Distance : ArmLen));
+					Row.Add(Str(bHit && C.GetActor() ? C.GetActor()->GetActorNameOrLabel() : TEXT("")));
+				}
+				Rows.Add(MakeShared<FJsonValueArray>(Row));
+			}
+		}
+		const TSharedRef<FJsonObject> O = MakeShared<FJsonObject>();
+		O->SetStringField(TEXT("name"), P[0]);
+		O->SetStringField(TEXT("columns"), TEXT("x,y,floor_z,floor_nz,floor_actor,capsule_blockers,cam_free_yaw_m90,cam_hit_m90,cam_free_yaw_p90,cam_hit_p90,cam_free_yaw_0,cam_hit_0,cam_free_yaw_180,cam_hit_180"));
+		O->SetNumberField(TEXT("radius"), Radius);
+		O->SetNumberField(TEXT("half_height"), HalfHeight);
+		O->SetNumberField(TEXT("arm_length"), ArmLen);
+		O->SetNumberField(TEXT("probe"), Probe);
+		O->SetNumberField(TEXT("arm_z"), ArmZ);
+		O->SetNumberField(TEXT("floor_cells"), Floors);
+		O->SetNumberField(TEXT("clear_cells"), Clear);
+		O->SetArrayField(TEXT("rows"), Rows);
+		FString Text;
+		const TSharedRef<TJsonWriter<>> W = TJsonWriterFactory<>::Create(&Text);
+		FJsonSerializer::Serialize(O, W);
+		FFileHelper::SaveStringToFile(Text, *(OutDir / FString::Printf(TEXT("probe_%s.json"), *P[0])));
+		UE_LOG(LogTemp, Display, TEXT("[TricityDrive] probe_grid %s: %d floor cells, %d clear"), *P[0], Floors, Clear);
 	}
 
 	bool WriteJson(const FString& Path, const TSharedRef<FJsonObject>& Obj)
@@ -341,6 +436,7 @@ bool UTricityDriveTestSubsystem::LoadSpec(const FString& Path)
 	J->TryGetBoolField(TEXT("probe_only"), bProbeOnly);
 	J->TryGetBoolField(TEXT("block_physical_input"), bBlockPhysicalInput);
 	J->TryGetStringField(TEXT("lod_mesh_prefix"), LodMeshPrefix);
+	J->TryGetStringField(TEXT("capture_label"), CaptureLabel);
 	{
 		const TArray<TSharedPtr<FJsonValue>>* VArr = nullptr;
 		if (J->TryGetArrayField(TEXT("views"), VArr))
@@ -357,6 +453,7 @@ bool UTricityDriveTestSubsystem::LoadSpec(const FString& Path)
 				O->TryGetNumberField(TEXT("settle_s"), V.SettleS);
 				O->TryGetNumberField(TEXT("measure_s"), V.MeasureS);
 				O->TryGetStringField(TEXT("weather_preset"), V.WeatherPreset);
+				O->TryGetStringField(TEXT("light_profile"), V.LightProfile);
 				O->TryGetStringField(TEXT("env_profile"), V.EnvProfile);
 				O->TryGetNumberField(TEXT("fps_cap"), V.FpsCap);
 				const TArray<TSharedPtr<FJsonValue>>* CA = nullptr;
@@ -367,6 +464,19 @@ bool UTricityDriveTestSubsystem::LoadSpec(const FString& Path)
 				if (O->TryGetArrayField(TEXT("hide_actor_tags"), CA))
 				{
 					for (const TSharedPtr<FJsonValue>& CV : *CA) { V.HideActorTags.Add(CV->AsString()); }
+				}
+				if (O->TryGetArrayField(TEXT("post_settle_cmds"), CA))
+				{
+					for (const TSharedPtr<FJsonValue>& CV : *CA) { V.PostSettleCommands.Add(CV->AsString()); }
+				}
+				if (O->TryGetArrayField(TEXT("move_to"), A) && A->Num() == 3)
+				{
+					V.bMove = true;
+					V.MoveTo = FVector((*A)[0]->AsNumber(), (*A)[1]->AsNumber(), (*A)[2]->AsNumber());
+					V.LookTo = V.LookAt;
+					if (O->TryGetArrayField(TEXT("look_to"), A) && A->Num() == 3) { V.LookTo = FVector((*A)[0]->AsNumber(), (*A)[1]->AsNumber(), (*A)[2]->AsNumber()); }
+					O->TryGetNumberField(TEXT("move_s"), V.MoveS);
+					O->TryGetNumberField(TEXT("shot_every_s"), V.ShotEveryS);
 				}
 				Views.Add(V);
 			}
@@ -496,6 +606,26 @@ UChaosWheeledVehicleMovementComponent* UTricityDriveTestSubsystem::GetMov() cons
 bool UTricityDriveTestSubsystem::StreamingDone() const
 {
 	const UWorld* World = GetWorld();
+	if (World)
+	{
+		if (const UTricityHighwayCorridorSubsystem* Hwy = World->GetSubsystem<UTricityHighwayCorridorSubsystem>())
+		{
+			const FTricityCorridorMetrics HM = Hwy->GetMetrics();
+			if (HM.ActivePackages > 0)
+			{
+				if (const APlayerController* PC = GetPC())
+				{
+					const FVector ProbeLoc = PC->GetPawn() ? PC->GetPawn()->GetActorLocation()
+						: (PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : FVector::ZeroVector);
+					FName CId, ChId;
+					if (!Hwy->IsCorridorCollisionReadyAt(ProbeLoc, CId, ChId) || HM.CollisionLoadingChunks > 0)
+					{
+						return false;
+					}
+				}
+			}
+		}
+	}
 	if (!World || !World->GetWorldPartition())
 	{
 		return true;
@@ -670,6 +800,10 @@ void UTricityDriveTestSubsystem::Teleport(const FVector& Loc, const FRotator& R)
 				Env->SetSurfaceTractionMode(Env->GetSurfaceTractionMode());
 			}
 		}
+		if (UTricityHighwayCorridorSubsystem* Hwy = World->GetSubsystem<UTricityHighwayCorridorSubsystem>())
+		{
+			Hwy->ForceEvaluateNow();
+		}
 	}
 }
 
@@ -700,9 +834,88 @@ void UTricityDriveTestSubsystem::ReleaseAllKeys()
 	}
 }
 
+void UTricityDriveTestSubsystem::UpdateFootWalk(double T)
+{
+	APlayerController* PC = GetPC();
+	APawn* P = PC ? PC->GetPawn() : nullptr;
+	if (!P || P->IsA<AWheeledVehiclePawn>())
+	{
+		return;
+	}
+	const FVector Loc = P->GetActorLocation();
+	if (bHaveFootLoc && FVector::Dist2D(Loc, LastFootLoc) > 1500.0)
+	{
+		// a portal (or any) transfer: stop steering toward a target in the old frame, and capture the arrival view
+		const int32 N = PortalJumps.Num();
+		const TSharedRef<FJsonObject> J = MakeShared<FJsonObject>();
+		J->SetNumberField(TEXT("t"), T);
+		J->SetField(TEXT("from"), Vec(LastFootLoc));
+		J->SetField(TEXT("to"), Vec(Loc));
+		J->SetField(TEXT("rot"), Rot(P->GetActorRotation()));
+		J->SetField(TEXT("ctrl_rot"), Rot(PC->GetControlRotation()));
+		J->SetBoolField(TEXT("walk_cancelled"), bWalkActive);
+		PortalJumps.Add(MakeShared<FJsonValueObject>(J));
+		bWalkActive = false;
+		const FString Base = FString::Printf(TEXT("%s_jump%d"), *Scenarios[Current].Name, N + 1);
+		PendingAutoShots.Add({T + 0.3, Base + TEXT("_arrival_0p3s")});
+		PendingAutoShots.Add({T + 2.5, Base + TEXT("_arrival_2p5s")});
+		UE_LOG(LogTricityDrive, Display, TEXT("[TricityDrive] pawn jump %d at t=%.2f: %s -> %s"), N + 1, T, *LastFootLoc.ToString(), *Loc.ToString());
+	}
+	LastFootLoc = Loc;
+	bHaveFootLoc = true;
+	for (int32 i = PendingAutoShots.Num() - 1; i >= 0; --i)
+	{
+		if (T >= PendingAutoShots[i].Key)
+		{
+			Shot(PendingAutoShots[i].Value);
+			PendingAutoShots.RemoveAt(i);
+		}
+	}
+	if (!bWalkActive)
+	{
+		return;
+	}
+	const FVector2D To = WalkTarget - FVector2D(Loc.X, Loc.Y);
+	if (To.Size() < 60.0)
+	{
+		bWalkActive = false;
+		UE_LOG(LogTricityDrive, Display, TEXT("[TricityDrive] walk_to reached %s at t=%.2f"), *WalkTarget.ToString(), T);
+		return;
+	}
+	const FVector2D Dir = To.GetSafeNormal();
+	const double Yaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
+	PC->SetControlRotation(FMath::RInterpTo(PC->GetControlRotation(), FRotator(-10.0, Yaw, 0.0), GetWorld()->GetDeltaSeconds(), 6.0f));
+	P->AddMovementInput(FVector(Dir.X, Dir.Y, 0.0), 1.0f);
+}
+
 void UTricityDriveTestSubsystem::ApplyAutopilot(double T)
 {
 	FTricityScenario& Sc = Scenarios[Current];
+	// On foot (-TricityStartOnFoot): walk the possessed character along the path with ordinary movement input.
+	if (APlayerController* WPC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr)
+	{
+		APawn* Walker = WPC->GetPawn();
+		if (Walker && !Walker->IsA<AWheeledVehiclePawn>() && Sc.Path.Num() > 1)
+		{
+			const FVector2D At(Walker->GetActorLocation().X, Walker->GetActorLocation().Y);
+			while (PathIdx < Sc.Path.Num() - 1 && FVector2D::Distance(At, Sc.Path[PathIdx].P) < 90.0)
+			{
+				++PathIdx;
+			}
+			const FVector2D To = Sc.Path[PathIdx].P - At;
+			if (PathIdx >= Sc.Path.Num() - 1 && To.Size() < 90.0)
+			{
+				bPathDone = true;
+				PathDoneT = T;
+				return;
+			}
+			const FVector2D Dir = To.GetSafeNormal();
+			const double Yaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
+			WPC->SetControlRotation(FMath::RInterpTo(WPC->GetControlRotation(), FRotator(-8.0, Yaw, 0.0), GetWorld()->GetDeltaSeconds(), 4.0f));
+			Walker->AddMovementInput(FVector(Dir.X, Dir.Y, 0.0), 1.0f);
+			return;
+		}
+	}
 	AWheeledVehiclePawn* Car = GetCar();
 	UChaosWheeledVehicleMovementComponent* Mov = GetMov();
 	if (!Car || !Mov || Sc.Path.Num() < 2)
@@ -843,6 +1056,44 @@ void UTricityDriveTestSubsystem::Sample(double T, const TCHAR* PhaseName)
 	UChaosWheeledVehicleMovementComponent* Mov = GetMov();
 	if (!Car || !Mov)
 	{
+		// On foot (no car in the map): pawn + third-person camera telemetry, so arrival framing / camera clipping
+		// after a portal transfer can be measured instead of judged from one screenshot.
+		APlayerController* FPC = GetPC();
+		APawn* P = FPC ? FPC->GetPawn() : nullptr;
+		if (!P || P->IsA<AWheeledVehiclePawn>() || !FPC->PlayerCameraManager)
+		{
+			return;
+		}
+		const TSharedRef<FJsonObject> S = MakeShared<FJsonObject>();
+		const FVector Cam = FPC->PlayerCameraManager->GetCameraLocation();
+		S->SetNumberField(TEXT("t"), T);
+		S->SetStringField(TEXT("phase"), PhaseName);
+		S->SetBoolField(TEXT("on_foot"), true);
+		S->SetField(TEXT("pawn_loc"), Vec(P->GetActorLocation()));
+		S->SetField(TEXT("pawn_rot"), Rot(P->GetActorRotation()));
+		S->SetField(TEXT("pawn_vel"), Vec(P->GetVelocity()));
+		S->SetField(TEXT("ctrl_rot"), Rot(FPC->GetControlRotation()));
+		S->SetField(TEXT("cam_loc"), Vec(Cam));
+		S->SetField(TEXT("cam_rot"), Rot(FPC->PlayerCameraManager->GetCameraRotation()));
+		S->SetNumberField(TEXT("cam_dist_cm"), FVector::Dist(Cam, P->GetActorLocation()));
+		if (const USpringArmComponent* Arm = P->FindComponentByClass<USpringArmComponent>())
+		{
+			S->SetNumberField(TEXT("arm_target_cm"), Arm->TargetArmLength);
+			S->SetNumberField(TEXT("arm_len_cm"), FVector::Dist(Arm->GetComponentLocation(), Arm->GetSocketLocation(USpringArmComponent::SocketName)));
+		}
+		if (const ACharacter* Ch = Cast<ACharacter>(P))
+		{
+			if (const UCapsuleComponent* Cap = Ch->GetCapsuleComponent())
+			{
+				// camera inside (or within 10 cm of) the pawn capsule = the view clips into the character
+				const FVector L = Cap->GetComponentTransform().InverseTransformPositionNoScale(Cam);
+				const float R = Cap->GetScaledCapsuleRadius() + 10.f;
+				const float H = Cap->GetScaledCapsuleHalfHeight() + 10.f;
+				const float Axial = FMath::Max(0.f, FMath::Abs((float)L.Z) - (H - R));
+				S->SetBoolField(TEXT("cam_in_capsule"), FMath::Sqrt(L.X * L.X + L.Y * L.Y + Axial * Axial) < R);
+			}
+		}
+		Samples.Add(MakeShared<FJsonValueObject>(S));
 		return;
 	}
 	const TSharedRef<FJsonObject> S = MakeShared<FJsonObject>();
@@ -948,6 +1199,8 @@ void UTricityDriveTestSubsystem::Sample(double T, const TCHAR* PhaseName)
 			S->SetStringField(TEXT("pawn"), P->GetClass()->GetName());
 			S->SetField(TEXT("pawn_loc"), Vec(P->GetActorLocation()));
 			S->SetBoolField(TEXT("on_foot"), !P->IsA<AWheeledVehiclePawn>());
+			S->SetField(TEXT("pawn_vel"), Vec(P->GetVelocity()));
+			S->SetField(TEXT("ctrl_rot"), Rot(PC->GetControlRotation()));
 			if (const ACharacter* Ch = Cast<ACharacter>(P))
 			{
 				S->SetBoolField(TEXT("crouched"), Ch->bIsCrouched);
@@ -1030,6 +1283,41 @@ void UTricityDriveTestSubsystem::Sample(double T, const TCHAR* PhaseName)
 			S->SetNumberField(TEXT("puddle_intensity"), Env->GetCurrentPuddleIntensity());
 		}
 	}
+	if (const UTricityHighwayCorridorSubsystem* Hwy = World ? World->GetSubsystem<UTricityHighwayCorridorSubsystem>() : nullptr)
+	{
+		const FTricityCorridorMetrics HM = Hwy->GetMetrics();
+		if (HM.ActivePackages > 0)
+		{
+			const TSharedRef<FJsonObject> HO = MakeShared<FJsonObject>();
+			HO->SetNumberField(TEXT("col_ready"), HM.CollisionReadyChunks);
+			HO->SetNumberField(TEXT("col_loading"), HM.CollisionLoadingChunks);
+			HO->SetNumberField(TEXT("r0"), HM.VisualActiveRLOD0);
+			HO->SetNumberField(TEXT("r1"), HM.VisualActiveRLOD1);
+			HO->SetNumberField(TEXT("r2"), HM.VisualActiveRLOD2);
+			HO->SetNumberField(TEXT("r3"), HM.VisualActiveRLOD3);
+			HO->SetNumberField(TEXT("r4"), HM.VisualActiveRLOD4);
+			HO->SetNumberField(TEXT("hism_inst"), HM.ActiveHismInstances);
+			HO->SetNumberField(TEXT("lead_m"), HM.MinCollisionLeadAheadM);
+			HO->SetNumberField(TEXT("col_warn"), HM.CollisionNotReadyWarnings);
+			HO->SetNumberField(TEXT("tick_us"), HM.LastTickUs);
+			S->SetObjectField(TEXT("hwy"), HO);
+		}
+	}
+	// kit review: yaw of every actor tagged PGKIT_* (gate leaves), so the gate state is in the telemetry
+	TSharedPtr<FJsonObject> Kit;
+	for (TActorIterator<AActor> It(World); It; ++It)
+	{
+		for (const FName& Tg : It->Tags)
+		{
+			if (Tg.ToString().StartsWith(TEXT("PGKIT_")))
+			{
+				if (!Kit.IsValid()) { Kit = MakeShared<FJsonObject>(); }
+				Kit->SetNumberField(Tg.ToString(), It->GetActorRotation().Yaw);
+				break;
+			}
+		}
+	}
+	if (Kit.IsValid()) { S->SetObjectField(TEXT("kit_actors"), Kit); }
 	Samples.Add(MakeShared<FJsonValueObject>(S));
 }
 
@@ -1062,6 +1350,10 @@ void UTricityDriveTestSubsystem::BeginScenario()
 {
 	FTricityScenario& Sc = Scenarios[Current];
 	Samples.Reset();
+	bWalkActive = false;
+	bHaveFootLoc = false;
+	PendingAutoShots.Reset();
+	PortalJumps.Reset();
 	FrameMs.Reset();
 	WallFrameMs.Reset();
 	WallFrameMsGameplay.Reset();
@@ -1311,6 +1603,7 @@ void UTricityDriveTestSubsystem::FinishScenario()
 	R->SetStringField(TEXT("traction_mode"), Sc.TractionMode);
 	R->SetNumberField(TEXT("fps_cap"), Sc.FpsCap);
 	R->SetArrayField(TEXT("samples"), Samples);
+	R->SetArrayField(TEXT("portal_jumps"), PortalJumps);
 	{
 		TArray<TSharedPtr<FJsonValue>> TL;
 		for (const FString& L : TouchLog) { TL.Add(Str(L)); }
@@ -1320,6 +1613,18 @@ void UTricityDriveTestSubsystem::FinishScenario()
 	if (TSharedPtr<FJsonObject> PSum = BuildPortalSummary())
 	{
 		R->SetObjectField(TEXT("portal_summary"), PSum);
+	}
+	if (const UTricityHighwayCorridorSubsystem* Hwy = GetWorld() ? GetWorld()->GetSubsystem<UTricityHighwayCorridorSubsystem>() : nullptr)
+	{
+		if (Hwy->GetMetrics().ActivePackages > 0)
+		{
+			TSharedPtr<FJsonObject> HJson;
+			const FString HStr = Hwy->ExportMetricsJsonString();
+			if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(HStr), HJson) && HJson.IsValid())
+			{
+				R->SetObjectField(TEXT("highway_summary"), HJson);
+			}
+		}
 	}
 	CleanupPortalTestBlockers();
 	ScenarioResults.Add(MakeShared<FJsonValueObject>(R));
@@ -1388,6 +1693,22 @@ void UTricityDriveTestSubsystem::BeginView()
 			ETricityWeatherPreset Preset;
 			if (UTricityEnvironmentSubsystem::ParsePresetName(V.WeatherPreset, Preset)) { Env->SetPresetImmediate(Preset); }
 		}
+		if (!V.LightProfile.IsEmpty())
+		{
+			const FString Key = V.LightProfile.ToLower();
+			ETricityLightProfile Profile = ETricityLightProfile::DayPhysical;
+			if (Key == TEXT("b")) { Profile = ETricityLightProfile::DayPhysicalB; }
+			else if (Key == TEXT("c")) { Profile = ETricityLightProfile::DayPhysicalC; }
+			else if (Key == TEXT("d")) { Profile = ETricityLightProfile::DayPhysicalD; }
+			else if (Key == TEXT("e")) { Profile = ETricityLightProfile::DayPhysicalE; }
+			if (Key == TEXT("a") || Key == TEXT("b") || Key == TEXT("c") || Key == TEXT("d") || Key == TEXT("e"))
+			{
+				FTricityLightCalibration C = Env->GetCalibration();
+				C.Profile = Profile;
+				Env->SetCalibration(C);
+				Env->SetCalibrationShowBaseline(false);
+			}
+		}
 	}
 	if (V.FpsCap >= 0)
 	{
@@ -1398,13 +1719,29 @@ void UTricityDriveTestSubsystem::BeginView()
 	}
 	if (PC && V.ConsoleCommands.Num() > 0)
 	{
-		for (const FString& Cmd : V.ConsoleCommands) { PC->ConsoleCommand(Cmd, true); }
+		for (const FString& Cmd : V.ConsoleCommands)
+		{
+			if (Cmd.StartsWith(TEXT("interior_retain:")))
+			{
+				if (UTricityPortalSubsystem* PSub = GetWorld()->GetSubsystem<UTricityPortalSubsystem>())
+				{
+					if (ATricityBuildingInterior* Interior = PSub->FindInterior(Cmd.RightChop(16)))
+					{
+						Interior->AddRetainRequest(TEXT("DriveTestCapture"));
+						Interior->RequestInteriorNow();
+					}
+				}
+			}
+			else { PC->ConsoleCommand(Cmd, true); }
+		}
 	}
 	ApplyHiddenActorTags(V.HideActorTags);
 	FrameMs.Reset(); WallFrameMs.Reset(); WallFrameMsGameplay.Reset(); GameMs.Reset(); RenderMs.Reset(); GpuMs.Reset(); DrawCalls.Reset(); Triangles.Reset();
 	LastWallSec = 0.0;
 	ViewT = 0.0;
 	bViewShot = false;
+	ViewReadyWaitS = 0.0;
+	ViewWalkFrames = 0;
 	UE_LOG(LogTricityDrive, Display, TEXT("[TricityDrive] view %d/%d %s (%.0f m)"), ViewIdx + 1, Views.Num(), *V.Name, FVector::Dist(V.Loc, V.LookAt) / 100.0);
 }
 
@@ -1418,6 +1755,27 @@ void UTricityDriveTestSubsystem::FinishView()
 	R->SetField(TEXT("look_at"), Vec(V.LookAt));
 	R->SetNumberField(TEXT("distance_m"), FVector::Dist(V.Loc, V.LookAt) / 100.0);
 	R->SetNumberField(TEXT("fov"), V.Fov);
+	R->SetStringField(TEXT("light_profile"), V.LightProfile);
+	R->SetStringField(TEXT("capture_label"), CaptureLabel);
+	// What was actually rendered, for same-camera validation.
+	if (APlayerController* PCR = GetPC())
+	{
+		if (PCR->PlayerCameraManager)
+		{
+			R->SetField(TEXT("actual_cam_loc"), Vec(PCR->PlayerCameraManager->GetCameraLocation()));
+			const FRotator CR = PCR->PlayerCameraManager->GetCameraRotation();
+			R->SetField(TEXT("actual_cam_rot"), Vec(FVector(CR.Pitch, CR.Yaw, CR.Roll)));
+			R->SetNumberField(TEXT("actual_cam_fov"), PCR->PlayerCameraManager->GetFOVAngle());
+		}
+		if (const APawn* P = PCR->GetPawn())
+		{
+			R->SetField(TEXT("pawn_loc"), Vec(P->GetActorLocation()));
+			R->SetStringField(TEXT("pawn_class"), P->GetClass()->GetName());
+		}
+	}
+	R->SetBoolField(TEXT("streaming_done"), StreamingDone());
+	R->SetNumberField(TEXT("ready_wait_s"), ViewReadyWaitS);
+	R->SetNumberField(TEXT("walk_frames"), ViewWalkFrames);
 	const TSharedRef<FJsonObject> F = MakeShared<FJsonObject>();
 	SummarizeMs(FrameMs, F, TEXT("frame_ms"));
 	SummarizeMs(GameMs, F, TEXT("game_ms"));
@@ -1451,6 +1809,7 @@ void UTricityDriveTestSubsystem::FinishView()
 	F->SetNumberField(TEXT("dxgi_vram_used_mb"), Mem.DxgiVramUsedMb);
 	F->SetNumberField(TEXT("dxgi_vram_budget_mb"), Mem.DxgiVramBudgetMb);
 	F->SetNumberField(TEXT("tex_pool_used_mb"), Mem.TexPoolUsedMb);
+	F->SetNumberField(TEXT("gpu_avg_ms"), GpuMs.Num() ? [&]() { double S=0; for (float X : GpuMs) S+=X; return S/GpuMs.Num(); }() : -1.0);
 	R->SetObjectField(TEXT("stats"), F);
 
 	// interiors (proximity streaming state)
@@ -1543,10 +1902,11 @@ void UTricityDriveTestSubsystem::Tick(float DeltaTime)
 	if (Phase == EPhase::Boot)
 	{
 		const bool bAnyPawn = GetPC() && GetPC()->GetPawn();
-		if (GetCar() || (bProbeOnly && bAnyPawn) || WallT > 40.0)
+		const bool bOnFootTest = FParse::Param(FCommandLine::Get(), TEXT("TricityStartOnFoot"));
+		if (GetCar() || ((bProbeOnly || bOnFootTest) && bAnyPawn) || WallT > 40.0)
 		{
 			Probe();
-			if (!GetCar() && !bProbeOnly)
+			if (!GetCar() && !bProbeOnly && !(bOnFootTest && bAnyPawn))
 			{
 				Notes.Add(TEXT("no wheeled vehicle pawn possessed by the player after 40 s"));
 				FinishAll();
@@ -1587,8 +1947,39 @@ void UTricityDriveTestSubsystem::Tick(float DeltaTime)
 	if (ViewIdx >= 0)
 	{
 		// probe-only "views" run: settle, measure, screenshot, next view
-		ViewT += DeltaTime;
 		const FTricityView& V = Views[ViewIdx];
+		// Review determinism: the view clock does not start until cells are streamed in and shaders are compiled.
+		if (ViewT <= 0.0 && ViewReadyWaitS < 180.0)
+		{
+			bool bPending = !StreamingDone();
+#if WITH_EDITOR
+			bPending |= (GShaderCompilingManager && GShaderCompilingManager->IsCompiling());
+#endif
+			if (bPending)
+			{
+				ViewReadyWaitS += DeltaTime;
+				return;
+			}
+		}
+		ViewT += DeltaTime;
+		if (V.bMove && V.MoveS > 0.0 && !bViewShot && ViewT >= V.SettleS)
+		{
+			const double A = FMath::Clamp((ViewT - V.SettleS) / V.MoveS, 0.0, 1.0);
+			if (ACameraActor* Cam = ViewCam.Get())
+			{
+				const FVector Loc = FMath::Lerp(V.Loc, V.MoveTo, A);
+				const FVector Look = FMath::Lerp(V.LookAt, V.LookTo, A);
+				Cam->SetActorLocationAndRotation(Loc, FRotationMatrix::MakeFromX(Look - Loc).Rotator());
+			}
+			if (ViewT < V.SettleS + V.MoveS)
+			{
+				if (ViewT - V.SettleS >= ViewWalkFrames * V.ShotEveryS)
+				{
+					Shot(FString::Printf(TEXT("view_%02d_%s_f%03d"), ViewIdx, *V.Name, ViewWalkFrames++), false);
+				}
+				return;
+			}
+		}
 		if (ViewT >= V.SettleS && !bViewShot)
 		{
 			const double NowSecV = FPlatformTime::Seconds();
@@ -1605,6 +1996,16 @@ void UTricityDriveTestSubsystem::Tick(float DeltaTime)
 		}
 		if (!bViewShot && ViewT >= V.SettleS + V.MeasureS)
 		{
+			if (V.PostSettleCommands.Num() > 0)
+			{
+				if (APlayerController* PCV = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr)
+				{
+					for (const FString& Cmd : V.PostSettleCommands)
+					{
+						PCV->ConsoleCommand(Cmd.Replace(TEXT("{out}"), *OutDir).Replace(TEXT("{view}"), *FString::Printf(TEXT("view_%02d_%s"), ViewIdx, *V.Name)), true);
+					}
+				}
+			}
 			Shot(FString::Printf(TEXT("view_%02d_%s"), ViewIdx, *V.Name), false);
 			bViewShot = true;
 			ViewShotT = ViewT;
@@ -1843,6 +2244,36 @@ void UTricityDriveTestSubsystem::Tick(float DeltaTime)
 					PC->ConsoleCommand(Ev.RightChop(8), true);
 				}
 			}
+			else if (Ev.StartsWith(TEXT("interior_retain:")))
+			{
+				if (UTricityPortalSubsystem* PSub = GetWorld()->GetSubsystem<UTricityPortalSubsystem>())
+				{
+					if (ATricityBuildingInterior* Interior = PSub->FindInterior(Ev.RightChop(16)))
+					{
+						Interior->AddRetainRequest(TEXT("DriveTestCapture"));
+						Interior->RequestInteriorNow();
+					}
+				}
+			}
+			else if (Ev.StartsWith(TEXT("walk_to:")))
+			{
+				TArray<FString> Parts;
+				Ev.RightChop(8).ParseIntoArray(Parts, TEXT(","));
+				if (Parts.Num() >= 2)
+				{
+					WalkTarget = FVector2D(FCString::Atod(*Parts[0]), FCString::Atod(*Parts[1]));
+					bWalkActive = true;
+				}
+			}
+			else if (Ev == TEXT("walk_stop"))
+			{
+				bWalkActive = false;
+			}
+			else if (Ev.StartsWith(TEXT("probe_grid:")))
+			{
+				APlayerController* GPC = GetPC();
+				RunLandingProbeGrid(GetWorld(), GPC ? GPC->GetPawn() : nullptr, OutDir, Ev.RightChop(11));
+			}
 			else if (Ev.StartsWith(TEXT("portal_teleport:")))
 			{
 				TArray<FString> Parts;
@@ -1942,8 +2373,46 @@ void UTricityDriveTestSubsystem::Tick(float DeltaTime)
 					}
 				}
 			}
+			else if (Ev.StartsWith(TEXT("actor_yaw:")))
+			{
+				// kit review actuator: swing tagged actors (gate leaves) to an absolute yaw over N seconds
+				TArray<FString> Parts;
+				Ev.RightChop(10).ParseIntoArray(Parts, TEXT(","));
+				if (Parts.Num() >= 2)
+				{
+					const FName Tag(*Parts[0]);
+					int32 Found = 0;
+					for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+					{
+						if (It->ActorHasTag(Tag))
+						{
+							FTricityActorYaw Y;
+							Y.Actor = *It;
+							Y.Yaw0 = It->GetActorRotation().Yaw;
+							Y.Yaw1 = FCString::Atod(*Parts[1]);
+							Y.T0 = T;
+							Y.Dur = Parts.Num() >= 3 ? FCString::Atod(*Parts[2]) : 0.0;
+							ActorYaws.RemoveAll([&Y](const FTricityActorYaw& O) { return O.Actor == Y.Actor; });
+							ActorYaws.Add(Y);
+							++Found;
+						}
+					}
+					UE_LOG(LogTricityDrive, Display, TEXT("[TricityDrive] actor_yaw %s -> %s deg: %d actor(s)"), *Parts[0], *Parts[1], Found);
+				}
+			}
 			UE_LOG(LogTricityDrive, Display, TEXT("[TricityDrive] event %s at t=%.2f"), *Ev, T);
 			++EventsDone;
+		}
+		for (int32 i = ActorYaws.Num() - 1; i >= 0; --i)
+		{
+			FTricityActorYaw& Y = ActorYaws[i];
+			AActor* A = Y.Actor.Get();
+			if (!A) { ActorYaws.RemoveAt(i); continue; }
+			const double Alpha = FMath::Clamp((T - Y.T0) / FMath::Max(0.001, Y.Dur), 0.0, 1.0);
+			const double Smooth = Alpha * Alpha * (3.0 - 2.0 * Alpha);
+			const double Yaw = Y.Yaw0 + FMath::FindDeltaAngleDegrees(Y.Yaw0, Y.Yaw1) * Smooth;
+			A->SetActorRotation(FRotator(0.0, Yaw, 0.0), ETeleportType::None);
+			if (Alpha >= 1.0) { ActorYaws.RemoveAt(i); }
 		}
 		if (bCamRotInterp)
 		{
@@ -1965,6 +2434,7 @@ void UTricityDriveTestSubsystem::Tick(float DeltaTime)
 			}
 			UE_LOG(LogTricityDrive, Display, TEXT("[TricityDrive] triggered profilegpu at t=%.2f"), T);
 		}
+		UpdateFootWalk(T);
 		if (Sc.Path.Num() > 1 && !bPathDone)
 		{
 			ApplyAutopilot(T);

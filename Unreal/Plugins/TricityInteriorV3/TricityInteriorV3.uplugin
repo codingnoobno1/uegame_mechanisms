@@ -1,0 +1,26 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "Tricity Interior V3",
+	"Description": "Hybrid interiors (Mode C): unit templates loaded at their real floor, real balconies, native falls, per-player transition state machine, refcounted exterior reservations, GMADA tile/sector integration. Feature-flagged (tiv3.Enable). Design: design/InteriorV3/01_ARCHITECTURE.md",
+	"Category": "Tricity|World",
+	"CanContainContent": false,
+	"EnabledByDefault": false,
+	"Modules": [
+		{
+			"Name": "TricityInteriorV3",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "TricityInteriorV3Editor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{ "Name": "GMADAWorldCore", "Enabled": true },
+		{ "Name": "TricityWorldRuntime", "Enabled": true }
+	]
+}

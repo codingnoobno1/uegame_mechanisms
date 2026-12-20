@@ -16,7 +16,37 @@ enum class ETricityWeatherPreset : uint8
 	OvercastMonsoon    UMETA(DisplayName = "3. Overcast Monsoon"),
 	ActiveMonsoonRain  UMETA(DisplayName = "4. Active Monsoon Rain"),
 	WinterFog          UMETA(DisplayName = "5. Winter Fog"),
-	GoldenHourEvening  UMETA(DisplayName = "6. Golden Hour & Evening")
+	GoldenHourEvening  UMETA(DisplayName = "6. Golden Hour & Evening"),
+	ClearNight         UMETA(DisplayName = "7. Clear Night"),  // 2026-11-28: moonlight + lamp pools + headlights
+	/** 2026-11-28 daylight calibration: isolated PHYSICAL (lux + EV100) preset. Experimental, not in any menu,
+	 *  never auto-selected; reached only by name (tricity.weather ExpPhysicalDaylight / -TricityWeather=). */
+	ExpPhysicalDaylight UMETA(DisplayName = "EXP. Physical Daylight v1 (calibration only)")
+};
+
+/**
+ * How a weather state's light values are to be read (preset schema v2, 2026-11-28).
+ * LegacyArtistic: SunIntensity is a small artist value (0..50, "11.5" for a clear day) tuned against a
+ *   bounded auto-exposure of roughly EV100 -1..3. Every preset authored before schema v2 is legacy.
+ * PhysicalLux: SunIlluminanceLux is a real illuminance (clear-sky direct sun ~60 000..110 000 lux) paired
+ *   with a matching EV100 exposure (sunny-16 is ~EV100 15). LowerHemisphereBounceColor is read as a ground
+ *   ALBEDO and turned into radiance from the sun, because a fixed 0.09 radiance vanishes at EV100 14.
+ * The two are never mixed field-by-field; blending between them happens in log-luminance/EV space.
+ */
+UENUM(BlueprintType)
+enum class ETricityLightingCalibration : uint8
+{
+	LegacyArtistic UMETA(DisplayName = "Legacy artistic (SunIntensity <= 50, low EV100)"),
+	PhysicalLux    UMETA(DisplayName = "Physical (sun lux + EV100 exposure)")
+};
+
+/** Exposure policy for a weather state. */
+UENUM(BlueprintType)
+enum class ETricityExposureMode : uint8
+{
+	/** Histogram auto exposure clamped to [AutoExposureMinEV100, AutoExposureMaxEV100] (pre-v2 behaviour). */
+	AutoBounded UMETA(DisplayName = "Auto (bounded EV100 range)"),
+	/** Histogram with min == max == FixedExposureEV100: deterministic exposure for calibration and captures. */
+	FixedEV100  UMETA(DisplayName = "Fixed EV100 (calibration)")
 };
 
 /** Platform & scalability environment profiles (Phase 7). */
@@ -191,6 +221,68 @@ struct AMITYHORROR_API FTricityWeatherState
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Audio", meta = (ClampMin = "0.0", ClampMax = "12.0"))
 	float ThunderEventsPerMinute = 0.0f;
 
+	// --- Calibration / preset schema v2 (2026-11-28) ---
+	// Every default below reproduces the pre-v2 behaviour exactly, so DataAssets saved before v2 (which carry no
+	// tags for these fields) load as schema 1 / LegacyArtistic and render as before. Nothing is rescaled.
+
+	/** 1 = pre-calibration preset (legacy), 2 = carries explicit calibration fields. Informational + dump only. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Calibration", meta = (ClampMin = "1", ClampMax = "2"))
+	int32 PresetSchemaVersion = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Calibration")
+	ETricityLightingCalibration CalibrationMode = ETricityLightingCalibration::LegacyArtistic;
+
+	/** Direct sun illuminance in lux. Used ONLY when CalibrationMode == PhysicalLux (SunIntensity stays legacy). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Calibration", meta = (ClampMin = "0.0", ClampMax = "150000.0", EditCondition = "CalibrationMode == ETricityLightingCalibration::PhysicalLux"))
+	float SunIlluminanceLux = 0.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Calibration")
+	ETricityExposureMode ExposureMode = ETricityExposureMode::AutoBounded;
+
+	/** Exposure used when ExposureMode == FixedEV100 (min = max = this). Sunny-16 daylight is ~EV100 15. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Calibration", meta = (ClampMin = "-4.0", ClampMax = "20.0"))
+	float FixedExposureEV100 = 14.0f;
+
+	/** true: drive SkyAtmosphere with the UE 5.3 USkyAtmosphereComponent CDO values instead of the four scale fields above. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Calibration")
+	bool bUseNativeAtmosphereDefaults = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PostProcess", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float LocalExposureHighlightContrastScale = 0.82f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PostProcess", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float LocalExposureShadowContrastScale = 0.85f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PostProcess", meta = (ClampMin = "0.0", ClampMax = "4.0"))
+	float LocalExposureDetailStrength = 1.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PostProcess", meta = (ClampMin = "0.02", ClampMax = "20.0"))
+	float AutoExposureSpeedUp = 2.5f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PostProcess", meta = (ClampMin = "0.02", ClampMax = "20.0"))
+	float AutoExposureSpeedDown = 1.5f;
+
+	/** Added to ExposureCompensationEV only for PhysicalLux states while Lumen GI is the EFFECTIVE GI method
+	 *  (r.DynamicGlobalIlluminationMethod == 1, whatever set it: profile or the player's menu). Lumen adds real bounce light,
+	 *  so the same physical scene needs less compensation than on non-GI tiers. 0 = no tier difference (pre-2026-12-03). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Calibration", meta = (ClampMin = "-4.0", ClampMax = "4.0"))
+	float LumenExposureCompensationDeltaEV = 0.0f;
+
+	/** < 0 leaves motion blur to the graphics profile (pre-v2 behaviour); >= 0 overrides MotionBlurAmount (0 for review captures). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PostProcess", meta = (ClampMin = "-1.0", ClampMax = "1.0"))
+	float MotionBlurAmount = -1.0f;
+
+	/** Sun value actually sent to the DirectionalLight (lux in PhysicalLux, legacy units otherwise). */
+	float GetDirectionalLightValue() const { return CalibrationMode == ETricityLightingCalibration::PhysicalLux ? SunIlluminanceLux : SunIntensity; }
+	/** Effective histogram clamp after ExposureMode is applied. */
+	float GetEffectiveMinEV100() const { return ExposureMode == ETricityExposureMode::FixedEV100 ? FixedExposureEV100 : AutoExposureMinEV100; }
+	float GetEffectiveMaxEV100() const { return ExposureMode == ETricityExposureMode::FixedEV100 ? FixedExposureEV100 : AutoExposureMaxEV100; }
+
+	/**
+	 * Legacy <-> legacy: per-field linear blend (unchanged pre-v2 behaviour).
+	 * Any blend touching a PhysicalLux state: the sun value is blended in log2 space and the exposure clamp in EV,
+	 * so the EXPOSED brightness moves monotonically instead of flashing; the result is PhysicalLux/AutoBounded.
+	 */
 	static FTricityWeatherState Lerp(const FTricityWeatherState& A, const FTricityWeatherState& B, float Alpha);
 };
 

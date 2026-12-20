@@ -954,7 +954,7 @@ void ATricityPortalWindow::ConfigureCapturePostProcess(int32 Mode)
 
 void ATricityPortalWindow::TryHideExteriorBuildingActor()
 {
-	if (bExteriorActorResolved || !Capture)
+	if (bBalconyBackdrop || bExteriorActorResolved || !Capture)
 	{
 		return;
 	}
@@ -1119,6 +1119,11 @@ void ATricityPortalWindow::BeginPlay()
 		Mid = UMaterialInstanceDynamic::Create(PortalMaterial, this);
 		Surface->SetMaterial(0, Mid);
 	}
+	if (bBalconyBackdrop)
+	{
+		BuildBalconyReturns();
+		SetPortalSurfacesVisible(false);
+	}
 	ConfigureCapturePostProcess(CVarPortalCaptureSourceMode.GetValueOnGameThread());
 	TryHideExteriorBuildingActor();
 
@@ -1134,6 +1139,47 @@ void ATricityPortalWindow::BeginPlay()
 			Sub->RegisterWindow(this);
 		}
 	}
+}
+
+void ATricityPortalWindow::BuildBalconyReturns()
+{
+	if (!Mid || !Surface->GetStaticMesh()) return;
+	const float Depth = BalconyReturnDepthCm;
+	const float HalfWidth = ApertureCm.X * 0.5f;
+	const float HalfHeight = ApertureCm.Y * 0.5f;
+	auto AddReturn = [&](FVector Centre, FQuat Rotation, float Width, float Height)
+	{
+		UStaticMeshComponent* Return = NewObject<UStaticMeshComponent>(this);
+		Return->SetupAttachment(RootComponent);
+		Return->SetStaticMesh(Surface->GetStaticMesh());
+		Return->SetMaterial(0, Mid);
+		Return->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Return->SetCastShadow(false);
+		Return->bReceivesDecals = false;
+		Return->bAffectDynamicIndirectLighting = false;
+		Return->bAffectDistanceFieldLighting = false;
+		Return->bVisibleInRayTracing = false;
+		Return->SetRelativeTransform(FTransform(Rotation, Centre, FVector((Width + 4.f) / 100.f, (Height + 4.f) / 100.f, 1.f)));
+		Return->SetVisibility(false);
+		Return->RegisterComponent();
+		BalconyReturns.Add(Return);
+	};
+	for (float Side : {-1.f, 1.f})
+	{
+		AddReturn(FVector(-Depth * 0.5f, Side * HalfWidth, 0.f),
+			FQuat(FVector::ForwardVector, Side * HALF_PI), Depth, ApertureCm.Y);
+	}
+	AddReturn(FVector(-Depth * 0.5f, 0.f, -HalfHeight), FQuat::Identity, Depth, ApertureCm.X);
+	AddReturn(FVector(-Depth * 0.5f, 0.f, HalfHeight), FQuat(FVector::ForwardVector, PI), Depth, ApertureCm.X);
+	Surface->bAffectDynamicIndirectLighting = false;
+	Surface->bAffectDistanceFieldLighting = false;
+	Surface->bVisibleInRayTracing = false;
+}
+
+void ATricityPortalWindow::SetPortalSurfacesVisible(bool bVisible)
+{
+	Surface->SetVisibility(bVisible);
+	for (UStaticMeshComponent* Return : BalconyReturns) Return->SetVisibility(bVisible);
 }
 
 void ATricityPortalWindow::ReleaseResourcesAndRetention(const TCHAR* Reason)
@@ -1215,12 +1261,13 @@ void ATricityPortalWindow::Tick(float DeltaSeconds)
 	const bool bBenchAllowed = !bBenchmarkOnly || (CVarPortalEnableBenchmarkWindows.GetValueOnGameThread() != 0);
 	const bool bForceDisabled = (CVarPortalDisableAllWindows.GetValueOnGameThread() != 0);
 	const bool bShowSurface = bBenchAllowed && !bForceDisabled;
-	if (Surface && Surface->IsVisible() != bShowSurface)
+	if (!bBalconyBackdrop && Surface && Surface->IsVisible() != bShowSurface)
 	{
 		Surface->SetVisibility(bShowSurface, true);
 	}
 	if (!bShowSurface)
 	{
+		if (bBalconyBackdrop) SetPortalSurfacesVisible(false);
 		if (bRetainingExterior && Src)
 		{
 			Src->SetRetain(GetRetainRequestId(), false);
@@ -1233,6 +1280,11 @@ void ATricityPortalWindow::Tick(float DeltaSeconds)
 	APlayerController* PC = GEngine ? GEngine->GetFirstLocalPlayerController(World) : nullptr;
 	if (!PC || !PC->PlayerCameraManager || !GEngine->GameViewport || !GEngine->GameViewport->Viewport)
 	{
+		if (bBalconyBackdrop && (bActive || bRetainingExterior))
+		{
+			SetPortalSurfacesVisible(false);
+			ReleaseResourcesAndRetention(TEXT("viewport_unavailable"));
+		}
 		return;
 	}
 
@@ -1259,7 +1311,10 @@ void ATricityPortalWindow::Tick(float DeltaSeconds)
 		bVisible = true;
 		SinceProbe = 0.f;
 	}
-	const bool bWant = bInFront && Dist < MaxActiveDistanceCm && bVisible;
+	const bool bWant = bBalconyBackdrop
+		? bInFront && LastCamLocal.X > -BalconyReturnDepthCm && FMath::Abs(LastCamLocal.Y) < ApertureCm.X * .5f
+			&& FMath::Abs(LastCamLocal.Z) < ApertureCm.Y * .5f && Mid && Src
+		: bInFront && Dist < MaxActiveDistanceCm && bVisible;
 
 	if (Src)
 	{
@@ -1270,9 +1325,10 @@ void ATricityPortalWindow::Tick(float DeltaSeconds)
 		}
 	}
 	const bool bWasActive = bActive;
-	bActive = bWant;
+	bActive = bWant && (!bBalconyBackdrop || Src->IsExteriorStreamingCompleted());
 	if (!bActive)
 	{
+		if (bBalconyBackdrop) SetPortalSurfacesVisible(false);
 		return;
 	}
 	if (!bWasActive)
@@ -1324,6 +1380,7 @@ void ATricityPortalWindow::Tick(float DeltaSeconds)
 		SinceCapture = 0.f;
 		const double CapT0 = FPlatformTime::Seconds();
 		Capture->CaptureScene();
+		if (bBalconyBackdrop) SetPortalSurfacesVisible(true);
 		const double CapMs = (FPlatformTime::Seconds() - CapT0) * 1000.0;
 		LastCaptureCpuMs = CapMs;
 		TotalCaptureCpuMs += CapMs;
@@ -1878,8 +1935,15 @@ bool ATricityPortalEntrance::TryTransfer(APawn* Pawn)
 	// Compute mapped destination transform
 	const FTransform Self(GetActorRotation(), GetActorLocation());
 	const FTransform To(Dest->GetActorRotation(), Dest->GetActorLocation());
-	const FTransform NewT = Pawn->GetActorTransform().GetRelativeTransform(Self) * To;
-	const FQuat Delta = To.GetRotation() * Self.GetRotation().Inverse();
+	FTransform NewT = Pawn->GetActorTransform().GetRelativeTransform(Self) * To;
+	FQuat Delta = To.GetRotation() * Self.GetRotation().Inverse();
+	if (Dest->bUseArrivalAnchor)
+	{
+		// Fixed authored landing spot + facing; control rotation and velocity turn by the same yaw the pawn turns.
+		const float ArriveYaw = Dest->GetActorRotation().Yaw + Dest->ArrivalYawLocal;
+		NewT = FTransform(FRotator(0.f, ArriveYaw, 0.f), To.TransformPosition(Dest->ArrivalAnchorLocal));
+		Delta = FRotator(0.f, ArriveYaw - Pawn->GetActorRotation().Yaw, 0.f).Quaternion();
+	}
 
 	// 3) Independent exterior streaming + collision readiness gate before exit (Requirement 7)
 	if (!bLeadsIntoInterior && Src)
@@ -1943,6 +2007,17 @@ bool ATricityPortalEntrance::TryTransfer(APawn* Pawn)
 		UE_LOG(LogTricityPortal, Error, TEXT("[TricityPortal] %s -> %s REJECTED: relocation verification failed (bMoved=%d err=%.1f cm)"),
 			*EntranceId, *Dest->EntranceId, bMoved ? 1 : 0, ActualDist);
 		return false;
+	}
+
+	// Landed outside the destination trigger (arrival anchor): no end-overlap will ever clear the suppression, so clear it
+	// now or the pawn could not use that entrance until it had walked in and out of it once.
+	{
+		const FVector L = Dest->Trigger->GetComponentTransform().InverseTransformPositionNoScale(SafeDestLoc);
+		const FVector E = Dest->Trigger->GetScaledBoxExtent() + FVector(Radius, Radius, HalfHeight);
+		if (FMath::Abs(L.X) > E.X || FMath::Abs(L.Y) > E.Y || FMath::Abs(L.Z) > E.Z)
+		{
+			Dest->ClearSuppression(Pawn);
+		}
 	}
 
 	if (AController* C = Pawn->GetController())

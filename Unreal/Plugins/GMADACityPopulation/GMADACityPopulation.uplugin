@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "GMADA City Population",
+	"Description": "Fail-closed GTA-style population admission. Zone schedules and scenario points only. Spawns nothing and does not replace TricityWorldPopulation or the traffic plugins.",
+	"Category": "GMADA|City",
+	"CanContainContent": false,
+	"EnabledByDefault": true,
+	"Modules": [
+		{
+			"Name": "GMADACityPopulation",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "GMADAWorldCore",
+			"Enabled": true
+		}
+	]
+}

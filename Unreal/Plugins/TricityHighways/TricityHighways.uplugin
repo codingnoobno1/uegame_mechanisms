@@ -1,0 +1,47 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Tricity Highways",
+	"Description": "Independent production highway corridor streaming, RLOD0-RLOD4, collision-first residency, component pooling, GMADA/GPS/Mass integration, and reversible terrain-fit plugin.",
+	"Category": "Tricity",
+	"CreatedBy": "Tricity Team",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "TricityHighways",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "TricityHighwaysEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "GMADAWorldCore",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityWorldRuntime",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityMap",
+			"Enabled": true
+		},
+		{
+			"Name": "TricityMassRoads",
+			"Enabled": true
+		}
+	]
+}
