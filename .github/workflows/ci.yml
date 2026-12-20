@@ -87,23 +87,22 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python test dependencies
-        run: python3 -m pip install --upgrade pip && pip install numpy pillow shapely
+        run: python3 -m pip install --upgrade pip && pip install numpy pillow scipy shapely jsonschema
 
       - name: Syntax-check all WorldCompiler Python modules
         run: python3 -m compileall -q WorldCompiler
 
       - name: Run self-contained WorldCompiler unit test suites
-        env:
-          PYTHONPATH: ${{ github.workspace }}/WorldCompiler
+        working-directory: WorldCompiler
         run: |
           python3 -m unittest -v \
-            WorldCompiler.tests.test_geo \
-            WorldCompiler.tests.test_hydrology_vegetation \
-            WorldCompiler.tests.test_pipeline \
-            WorldCompiler.tests.test_roads_buildings_3d \
-            WorldCompiler.tests.test_roads_v2 \
-            WorldCompiler.tests.test_sukhna \
-            WorldCompiler.tests.test_terrain
+            tests.test_geo \
+            tests.test_hydrology_vegetation \
+            tests.test_pipeline \
+            tests.test_roads_buildings_3d \
+            tests.test_roads_v2 \
+            tests.test_sukhna \
+            tests.test_terrain
 
   ue53-ubt-self-hosted:
     name: UE 5.3 Full UBT Compile (Self-Hosted Windows Runner)
